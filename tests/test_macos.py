@@ -1161,3 +1161,22 @@ def test_app_watches_the_wheel_while_the_overlay_is_shown_only_with_the_option()
     app.s.wheel_adjust = False
     app._watch_wheel(True)                                       # option off: the wheel is never held
     assert calls == [True, False, False]
+
+
+def test_wheel_on_the_word_says_when_macos_refuses_it():
+    """Without the Accessibility permission the wheel cannot be held: scrolling on the word would close the
+    overlay without a word of explanation. The user is told once."""
+    from ukiyomi.app import App
+    from ukiyomi.config import Settings
+    told = []
+    app = App.__new__(App)
+    app.s, app.scroll_watch = Settings(wheel_adjust=True), keys.ScrollWatcher(lambda: None)
+    app.layer = type("L", (), {"watch_wheel": lambda self, on: False, "denied": True,
+                               "denied_reason": "not trusted", "ask_permission": staticmethod(lambda: False),
+                               "permission_text": staticmethod(lambda: "Accessibility")})()
+    app.beat_timer = type("T", (), {"start": lambda self: told.append("beat")})()
+    app.notify = lambda text, error=False: told.append((text, error))
+    app._watch_wheel(True)
+    app._watch_wheel(False)
+    app._watch_wheel(True)                                       # next overlay: not said again
+    assert told == [("Accessibility", True)]

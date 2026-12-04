@@ -338,6 +338,9 @@ class App:
                 close=self._close_label()))
         log.info("démarré (raccourcis %s / %s, zone : %s)", self.s.hotkey, self.s.region_hotkey,
                  self.s.capture_mode)
+        trusted = getattr(self.layer, "trusted", None)
+        if trusted is not None and (self.s.wheel_adjust or self.s.mouse_layer):   # Mac: for bug reports
+            log.info("autorisation Accessibilité : %s", "accordée" if trusted() else "absente")
         from .native import screen_readable
         if not screen_readable():
             # Mac without the "Screen Recording" permission: the capture would contain no text.
@@ -985,7 +988,10 @@ class App:
     def _on_scrolled(self) -> None:
         """The page scrolls (trackpad, wheel): the text read is no longer in place, the overlay closes."""
         if self.overlay.isVisible():
-            log.info("défilement : calque retiré")
+            # with "wheel on the word": was the wheel held, and was the pointer on the word (for bug reports)
+            log.info("défilement : calque retiré (molette sur le mot : %s, zone du mot : %s)",
+                     "tenue" if getattr(self.layer, "wheel_only", False) else "non tenue",
+                     getattr(self.layer, "wheel_zone", None))
             self._scroll_closing = True
             QTimer.singleShot(0, self.close_overlay)   # after the current event (the watch stops inside it)
 
@@ -1376,9 +1382,25 @@ class App:
         if on and self.s.wheel_adjust:
             if watch(True):
                 self.beat_timer.start()   # heartbeat: without it, the wheel is released (WATCHDOG_S)
+                if not self._wheel_ready_logged:
+                    self._wheel_ready_logged = True
+                    log.info("molette sur le mot : prête")
+            elif not self._wheel_denied_told:
+                # without the Accessibility permission the wheel cannot be held: scrolling on the word reaches
+                # the page, which closes the overlay. Said once, not left for the user to guess.
+                self._wheel_denied_told = True
+                log.warning("molette sur le mot indisponible : %s",
+                            getattr(self.layer, "denied_reason", "") or "crochet de la molette refusé")
+                if getattr(self.layer, "denied", False):
+                    # macOS's own dialog: it adds this very app to the Accessibility list (an entry added by
+                    # hand with + can be an older Ukiyomi of the same name), then opens the settings
+                    self._ask_layer_permission()
         else:
             watch(False)
             self._zone = (None, 0.0)
+
+    _wheel_denied_told = False   # "wheel on the word" refused by macOS: said once per launch
+    _wheel_ready_logged = False
 
     _wheel = 0   # wheel notches in progress (fine wheels: less than 120 per event)
 

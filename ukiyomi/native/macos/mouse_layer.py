@@ -131,6 +131,7 @@ class MouseLayer(threading.Thread):
         self._last_scroll = 0.0
         self._last_where = (0.0, 0.0)
         self.denied = False            # macOS refused the tap: no Accessibility permission
+        self.denied_reason = ""        # why, for the log (in French, like the log)
         self._lock = threading.Lock()
         self._ready = threading.Event()
         self._loop = None
@@ -209,6 +210,7 @@ class MouseLayer(threading.Thread):
         return False
 
     permission_text = staticmethod(permission_text)
+    trusted = staticmethod(trusted)
 
     def engage(self, start: Point, bounds: Rect, hide_cursor: bool = True, timeout: float = 2.0) -> bool:
         """Holds the mouse back; the virtual pointer starts at `start` and stays in `bounds` (physical pixels)."""
@@ -328,15 +330,15 @@ class MouseLayer(threading.Thread):
         """An event tap for these events, in the tap thread, off (None without the Accessibility permission)."""
         import Quartz
         if not trusted():
-            self.denied = True
+            self.denied, self.denied_reason = True, "pas d'autorisation Accessibilité"
             return None
         mask = 0
         for kind in types:
             mask |= Quartz.CGEventMaskBit(kind)
         tap = Quartz.CGEventTapCreate(Quartz.kCGSessionEventTap, Quartz.kCGHeadInsertEventTap,
                                       Quartz.kCGEventTapOptionDefault, mask, callback, None)
-        if tap is None:
-            self.denied = True
+        if tap is None:                                   # trusted, yet refused
+            self.denied, self.denied_reason = True, "crochet refusé malgré l'autorisation"
             return None
         Quartz.CGEventTapEnable(tap, False)              # on only while needed
         source = Quartz.CFMachPortCreateRunLoopSource(None, tap, 0)
