@@ -78,8 +78,9 @@ API = {
     "install_bridge": "browsers",     # -> list of browsers done
     "bridge_registered": "browsers",  # -> {browser: description file or None}
     "uninstall_bridge": "browsers",
+    "refresh_bridge": "browsers",     # at launch: our bridge starts this Python if the project moved (optional)
 }
-OPTIONAL = {"MouseLayer", "ScrollWatcher"}
+OPTIONAL = {"MouseLayer", "ScrollWatcher", "refresh_bridge"}
 __all__ = ["PLATFORM", *API]
 
 

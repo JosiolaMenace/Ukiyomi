@@ -38,7 +38,7 @@ from .overlay import Overlay
 from .pipeline import ocr_image
 from .native import (VK, HotkeyThread, MouseLayer, ScrollWatcher, Toaster, allow_foreground, autostart_enabled,
                      cursor_pos, key_down, mask_menu_key, other_key_down, play_audio, refresh_autostart,
-                     set_autostart, single_instance, window_rect_at)
+                     refresh_bridge, set_autostart, single_instance, window_rect_at)
 from .source import builtin, make_source, term_dictionary_names
 from .yomitan import YomitanError
 
@@ -1874,6 +1874,12 @@ def run(selftest: bool = False, image: Optional[str] = None, dev: bool = False) 
             refresh_autostart()  # démarrage avec Windows : chemin à jour si le dossier a été renommé
         except OSError as e:
             log.warning("démarrage avec Windows non mis à jour : %s", e)
+        try:   # Mac : dossier déplacé ou recloné, sinon le navigateur lancerait le pont de l'ancien dossier
+            if refresh_bridge is not None and refresh_bridge():
+                log.info("pont Yomitan : lanceur mis à jour pour ce dossier (actif au prochain lancement du "
+                         "navigateur)")
+        except OSError as e:
+            log.warning("pont Yomitan non mis à jour : %s", e)
     fresh = False
     try:   # raccourci du menu Démarrer : nom et lanterne des notifications (à jour si le dossier a bougé)
         from .icon import ICO_FILE

@@ -102,6 +102,22 @@ def test_bridge_is_registered_with_the_browsers_used_on_this_mac(tmp_path):
     assert not launcher.exists()
 
 
+def test_bridge_follows_the_project_to_its_new_folder(tmp_path):
+    from ukiyomi.runtime import bridge_command
+    home, folder = tmp_path / "home", tmp_path / "host"
+    (home / "Library" / "Application Support" / "Mozilla").mkdir(parents=True)
+    launcher = folder / browsers.LAUNCHER
+    assert not browsers.refresh_bridge(folder=folder) and not launcher.exists()      # not installed: nothing
+    browsers.install_bridge(folder=folder, home=home, python=Path("/old/place/.venv/bin/python"))
+    description = browsers.hosts_dir("firefox", home) / f"{browsers.HOST_NAME}.json"
+    before = description.read_bytes()
+    # the project now lives elsewhere: the browser must start this folder's bridge, not the old one
+    assert browsers.refresh_bridge(folder=folder)
+    assert launcher.read_text() == browsers.launcher_text(*bridge_command())
+    assert launcher.stat().st_mode & 0o111 and description.read_bytes() == before    # browsers untouched
+    assert not browsers.refresh_bridge(folder=folder)                                 # up to date: nothing
+
+
 def page_image():
     from PIL import Image, ImageDraw, ImageFont
     if not HIRAGINO.exists():

@@ -62,6 +62,29 @@ def install_bridge(browsers=tuple(BROWSERS), folder: Optional[Path] = None, key_
     return done
 
 
+def refresh_bridge(folder: Optional[Path] = None, python: Optional[Path] = None) -> bool:
+    """At launch: if the bridge is installed but its launcher starts another Python (project folder moved or
+    cloned elsewhere, .venv rebuilt), point it at this one. Otherwise the browser keeps starting the old
+    folder's bridge, an older version, while the setup check sees Yomitan answer and says all is well. Only the
+    launcher changes: the browsers' description files already point at it. Returns True if it was rewritten
+    (the bridge running now is replaced when the browser restarts)."""
+    from ...runtime import FROZEN, bridge_command
+    if FROZEN and python is None:
+        return False
+    launcher = (folder or bridge.host_dir()) / LAUNCHER
+    try:
+        old = launcher.read_text(encoding="utf-8")
+    except (OSError, UnicodeDecodeError):
+        return False                         # no bridge installed: the setup check offers it
+    target, arguments = (python, "-u -m ukiyomi bridge") if python else bridge_command()
+    new = launcher_text(target, arguments)
+    if old == new:
+        return False
+    launcher.write_text(new, encoding="utf-8")
+    launcher.chmod(0o755)
+    return True
+
+
 def bridge_registered(key_prefix: str = "", home: Optional[Path] = None) -> dict[str, Optional[Path]]:
     """Browser -> description file of the registered bridge (ours or yomitan-api's), or None."""
     out: dict[str, Optional[Path]] = {}
