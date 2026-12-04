@@ -46,35 +46,158 @@ select. If you can see it on your screen, you can look it up.
 - English and French interface (**Settings › General**), more languages welcome (see
   [CONTRIBUTING.md](CONTRIBUTING.md)).
 
-## Requirements
+## What you need
 
-- **Windows 10 or 11**, 64-bit.
-- **Text recognition**: Ukiyomi uses the text recognition of Windows 11's **Snipping Tool** (fast and very
-  accurate). Without it, it falls back to Windows' own text recognition (Windows 10 / 11, Japanese language with
-  its *Optical character recognition* feature installed), which makes more mistakes.
+- **A computer with one of these systems:**
+  - **Windows 10 or 11** (64-bit): ready-made installer, nothing else to install.
+  - **macOS 13 Ventura or later**: no ready-made app yet, Ukiyomi is installed from its
+    source code in a few Terminal commands (step by step below, no programming knowledge needed).
 - **At least one dictionary** in Yomitan's format (a `.zip` file), for example [Jitendex](https://jitendex.org/)
-  (Japanese → English). Free dictionaries are listed on [Yomitan's dictionary page](https://yomitan.wiki/dictionaries/):
-  also KANJIDIC (kanji readings and meanings), frequency lists, JMdict in other languages.
+  (Japanese → English). You download it during the installation, see [First steps](#first-steps). Free
+  dictionaries are listed on [Yomitan's dictionary page](https://yomitan.wiki/dictionaries/): also KANJIDIC (kanji
+  readings and meanings), frequency lists, JMdict in other languages.
 - Optional: **[Anki](https://apps.ankiweb.net/)** with the **[AnkiConnect](https://ankiweb.net/shared/info/2055492159)**
-  add-on, to add cards.
+  add-on, to make flashcards.
 - Optional: **a browser with [Yomitan](https://yomitan.wiki/)** (Firefox and forks such as Zen, Chrome, Edge, Brave),
-  only if you prefer looking words up through it (see below).
+  only if you prefer looking words up through it (see [below](#using-yomitan-in-your-browser-instead)).
 
-## Installation
+**Text recognition** comes with your system, nothing to download: on Windows 11, the one of the **Snipping Tool**
+(fast and very accurate; without it, Ukiyomi falls back to Windows' own text recognition, which makes more
+mistakes); on a Mac, **Live Text**.
 
-1. Download **`Ukiyomi-<version>-setup.exe`** from the [latest release](../../releases/latest) and run it. No
-   administrator rights are needed. (A portable `.zip` is also available.)
-2. Start Ukiyomi: its lantern icon appears next to the clock, and the **Setup check** window opens by itself the
-   first time.
-3. Click **Get dictionaries** and download the `.zip` of at least one dictionary (Jitendex, for example; KANJIDIC
-   and a frequency list are nice additions). Do not unzip it. Back in the setup check, click
-   **Import dictionaries…** and choose the `.zip` files: about a minute for Jitendex, once.
-4. Optional: open Anki with AnkiConnect installed. The *Ukiyomi* note type and deck are created at your first
-   card.
-5. Press **Alt+S** over some Japanese text, then rest the mouse on a word: its card appears after 0.2 s.
+## Installation on Windows
 
-The setup check is also in the icon's right-click menu (**Setup check…**), with a ✓ / ! / ✗ for each piece and a
-button to fix it. More dictionaries can be imported, ordered or removed in **Settings › Dictionary**.
+1. Open the [latest release](../../releases/latest). Under **Assets**, click
+   **`Ukiyomi-<version>-setup.exe`** to download it. (The **`-portable.zip`** is the same program without an
+   installer: unzip it anywhere and double-click `Ukiyomi.exe`. The **Source code** files are for macOS and for
+   developers: you don't need them.)
+2. Double-click the downloaded file. If Windows shows **"Windows protected your PC"**, click **More info**, then
+   **Run anyway**: Ukiyomi is not code-signed yet (see the [FAQ](#faq)). No administrator rights are needed.
+3. Follow the installer. Keep **Start Ukiyomi when signing in to Windows** checked if you want it ready every time,
+   and leave **Start Ukiyomi now** checked at the end.
+4. Ukiyomi's **lantern icon** appears next to the clock (if you don't see it, click the small **^** arrow next to
+   the clock). The first time, the **Setup check** window opens by itself.
+5. In the setup check, look at the **Text recognition** line. If it shows ✗ or !, click **Copy the files** (or
+   **Get Snipping Tool** if it is missing, then **Check again**).
+6. Continue with **[First steps](#first-steps)** below.
+
+To uninstall: Windows **Settings › Apps**, find **Ukiyomi** in the list, then **Uninstall**.
+
+## Installation on macOS
+
+There is no ready-made Mac app yet: you install Ukiyomi from its source code. It takes about ten minutes, most of
+it waiting for downloads. You will type a few commands in the **Terminal** app: open it with **Spotlight**
+(⌘ Space, type `Terminal`, press Return). For each command below, copy the line, paste it in the Terminal
+(⌘V) and press **Return**, then wait until the Terminal shows its prompt again before the next one.
+
+**Step 1: check your macOS version.** **Apple menu** (top left of the screen) › **About This Mac**: you need
+**macOS 13 Ventura** or later.
+
+**Step 2: install Apple's command line tools** (they bring `git`, used to download Ukiyomi, and the compiler that
+builds the Ukiyomi app):
+
+```
+xcode-select --install
+```
+
+A window asks to install the *command line developer tools*: click **Install** and wait until it is done (a few
+minutes). If the Terminal answers that they are *already installed*, go on.
+
+**Step 3: install Python 3.11 or later.** The `python3` that comes with macOS is too old (3.9). Download the
+**macOS installer** of the latest Python from [python.org/downloads](https://www.python.org/downloads/), open the
+`.pkg` file and follow its steps. Then **quit the Terminal (⌘Q) and open it again**, and check:
+
+```
+python3 --version
+```
+
+It must answer **Python 3.11** or a higher number (3.12, 3.13…). If you use [Homebrew](https://brew.sh/),
+`brew install python` works too.
+
+**Step 4: download Ukiyomi** into your home folder (this creates a folder named **Ukiyomi** there):
+
+```
+cd ~ && git clone https://github.com/JosiolaMenace/Ukiyomi.git
+```
+
+Leave this folder where it is: the Ukiyomi app made at step 6 runs Ukiyomi from it. (Without git, you can also
+download **Source code (zip)** from the [latest release](../../releases/latest), unzip it, rename the folder to
+`Ukiyomi` and move it to your home folder; updating is easier with git.)
+
+**Step 5: install what Ukiyomi needs** (a private copy of Python for Ukiyomi, in the `.venv` folder, with the
+libraries it uses; a few minutes, about 400 MB on disk):
+
+```
+cd ~/Ukiyomi && python3 -m venv .venv && .venv/bin/python -m pip install -e .
+```
+
+Near the end it says *Successfully installed … ukiyomi-…* (a notice about a newer pip can be ignored).
+
+**Step 6: make the Ukiyomi app:**
+
+```
+cd ~/Ukiyomi && sh packaging/make_mac_launcher.sh
+```
+
+This creates **Ukiyomi.app** in the **Applications** folder of your home folder (`~/Applications`), and prints its
+path. From now on, you start Ukiyomi like any app: Spotlight (⌘ Space, `Ukiyomi`), Launchpad, or drag it to the
+Dock. You can quit the Terminal.
+
+**Step 7: start Ukiyomi and allow it to read the screen.** Open **Ukiyomi**: it has no Dock icon,
+its **lantern** appears in the **menu bar** at the top of the screen, and the **Setup check** window opens.
+macOS lets an app see the content of other windows only with the **Screen Recording** permission:
+
+1. On the **Text recognition** line, click **Allow screen access**.
+2. In **System Settings › Privacy & Security › Screen & System Audio Recording**, turn on **Ukiyomi** (if it is
+   not in the list, click **+** and choose **Ukiyomi** in your home folder's **Applications** folder).
+3. Restart Ukiyomi: click the lantern › **Quit**, then open Ukiyomi again (if macOS offers **Quit & Reopen**, that
+   does it too).
+
+If macOS asks for **Input Monitoring** (to know which keys are held), allow it the same way.
+
+**Step 8:** continue with **[First steps](#first-steps)** below. On a Mac, **Alt is the ⌥ Option key**: **⌥S**
+reads the screen, **⌥⇧S** draws a fixed area, **⌥A** adds a card to Anki.
+
+**Mac differences.** Scrolling the page (trackpad or wheel) closes the overlay. Two options use macOS's
+**Accessibility** permission, asked when you turn them on (allow **Ukiyomi** in **System Settings › Privacy &
+Security › Accessibility**, then restart it): **On a highlighted word, the wheel changes its length**, and **Mouse
+on the overlay** (for games), both in **Settings › Mouse**. Ukiyomi's messages appear briefly under the menu bar.
+
+**Updating** (when a new version is out): quit Ukiyomi (lantern › **Quit**), then in the Terminal:
+
+```
+cd ~/Ukiyomi && git pull && .venv/bin/python -m pip install -e .
+```
+
+and open Ukiyomi again. No need to make the app again (step 6), unless you moved the Ukiyomi folder or installed
+another Python version. If you do, macOS sees a new app: allow **Screen Recording** (and **Accessibility**)
+again, first removing the old **Ukiyomi** entry with **−**.
+
+**Uninstalling:** quit Ukiyomi; in **Settings › General**, turn off opening at login first if you had turned it
+on. Then move to the Trash **Ukiyomi.app** (in your home folder's **Applications** folder), the **Ukiyomi** folder
+of your home folder, and `~/Library/Application Support/Ukiyomi` (settings and imported dictionaries: in Finder,
+**Go › Go to Folder…** and paste that path). Remove **Ukiyomi** from **Screen & System Audio Recording** and
+**Accessibility** in **System Settings › Privacy & Security** with **−**.
+
+## First steps
+
+The same on Windows and Mac, once Ukiyomi runs (its lantern is next to the clock on Windows, in the menu bar on a
+Mac).
+
+1. **Import a dictionary.** In the **Setup check** window (it opens by itself the first time; later: right-click the
+   lantern, or click it on a Mac › **Setup check…**), click **Get dictionaries**. On the page that opens, download
+   the `.zip` of at least one dictionary: **Jitendex** (Japanese → English) is a good start; **KANJIDIC** (kanji
+   readings) and a frequency list are nice additions. **Do not unzip them.** Back in the setup check, click **Import
+   dictionaries…** and choose the `.zip` files. Importing Jitendex takes about a minute, once.
+2. **Try it.** Open some Japanese text (a web page, a game, an image), press **Alt+S** (**⌥S** on a Mac), then
+   rest the mouse on a word: its card appears after 0.2 s. Press **Esc** or click outside the card to close it.
+3. **Optional: Anki.** Install [Anki](https://apps.ankiweb.net/) and its
+   [AnkiConnect](https://ankiweb.net/shared/info/2055492159) add-on (in Anki: **Tools › Add-ons › Get Add-ons…**,
+   code `2055492159`, then restart Anki). Keep Anki open while you read: **Alt+A** (or **＋** on the card) adds
+   the word. The *Ukiyomi* note type and deck are created at your first card.
+
+The setup check shows a ✓ / ! / ✗ for each piece, with a button to fix it. More dictionaries can be imported,
+ordered or removed in **Settings › Dictionary** (lantern menu › **Settings…**).
 
 ### Using Yomitan in your browser instead
 
@@ -87,23 +210,9 @@ then be open while you read):
 3. Open **Setup check…**, click **Install the bridge** (the small program that lets Ukiyomi talk to Yomitan),
    then restart your browser.
 
-### macOS (from source)
-
-macOS 13 Ventura or later. Text is read by Live Text, built into macOS (vertical text included): nothing to
-install. There is no packaged app yet:
-
-1. `python3 -m venv .venv && .venv/bin/python -m pip install -e .` in the project folder.
-2. `sh packaging/make_mac_launcher.sh` makes **Ukiyomi.app** in `~/Applications`, to open from Spotlight,
-   Launchpad or the Dock (it needs Apple's command line tools: `xcode-select --install`).
-3. Open Ukiyomi.app and allow **Screen Recording** for Ukiyomi when the setup check asks, restart it, then
-   follow steps 3 to 5 above. The lantern is in the menu bar; Alt is the Option key (**⌥S** reads the screen).
-
-Scrolling the page (trackpad or wheel) closes the overlay (an option, off by default, keeps the wheel on a
-highlighted word to change its length; it needs the Accessibility permission); Ukiyomi's messages appear briefly
-under the menu bar. **Mouse on the overlay** (for games) needs the *Accessibility* permission too, asked when you
-turn it on; its two options in **Settings › Mouse** then decide what the click and the wheel do, as on Windows.
-
 ## Usage
+
+On a Mac, **Alt** is the **⌥ Option** key (⌥S, ⌥⇧S, ⌥A).
 
 | Keys | Action |
 |---|---|
@@ -116,7 +225,8 @@ turn it on; its two options in **Settings › Mouse** then decide what the click
 | **Alt+Shift+S** | Draw a fixed area to read (for example a game's dialogue box) |
 
 All keys can be changed in **Settings**. The **left click** on the icon opens a quick menu (lookup key, mouse on
-the overlay, area to read, connection status); the **right click** opens the full menu.
+the overlay, area to read, connection status); the **right click** opens the full menu. On a Mac, a click on the
+lantern in the menu bar opens one menu with everything.
 
 **Areas to read**: the window under the mouse (default), around the mouse, the whole screen, or a fixed area.
 
@@ -124,7 +234,7 @@ the overlay, area to read, connection status); the **right click** opens the ful
 the text changes), **Mouse** (click and wheel, mouse on the overlay for games), **Dictionary** (built-in or
 Yomitan, imported dictionaries), **Card** (dictionaries, an optional line in a second language, text size, dark
 or light theme, ▶ button), **Shortcuts**, **Anki** (card model, deck, which decks count as "already known",
-pronunciation), **General** (language, start with Windows, silent start).
+pronunciation), **General** (language, start with Windows or open at login on a Mac, silent start).
 
 ## FAQ
 
@@ -172,8 +282,8 @@ never web pages. Settings are in `%APPDATA%\Ukiyomi`, the log in `%LOCALAPPDATA%
 
 ## Reporting a problem
 
-Right-click the icon › **Copy the diagnostic**, then paste it into a
-[new issue](../../issues/new/choose). The diagnostic lists your Windows version, Ukiyomi's settings and the
+Right-click the lantern (on a Mac, click it) › **Copy the diagnostic (for a bug report)**, then paste it into a
+[new issue](../../issues/new/choose). The diagnostic lists your Windows or macOS version, Ukiyomi's settings and the
 state of each piece; it contains no text you read and no user name.
 
 ## Support Ukiyomi
