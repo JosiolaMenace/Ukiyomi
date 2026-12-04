@@ -1,4 +1,4 @@
-"""Ukiyomi from source or as an installed application (Ukiyomi.exe): files and launch commands."""
+"""Ukiyomi from source or as an installed application (Ukiyomi.exe, Ukiyomi.app): files and launch commands."""
 import json
 import sys
 from pathlib import Path
@@ -19,7 +19,11 @@ def test_from_sources_python_of_the_project_is_used():
 
 
 def test_installed_app_runs_its_own_executables(tmp_path, monkeypatch):
+    """Windows' installed app (the Mac app: test_macos.py)."""
     monkeypatch.setattr(runtime, "FROZEN", True)
+    monkeypatch.setattr(runtime, "MAC", False)
+    monkeypatch.setattr(runtime, "APP_EXE", "Ukiyomi.exe")
+    monkeypatch.setattr(runtime, "BRIDGE_EXE", "ukiyomi-bridge.exe")
     monkeypatch.setattr(sys, "executable", str(tmp_path / "Ukiyomi.exe"))
     monkeypatch.setattr(sys, "_MEIPASS", str(tmp_path / "_internal"), raising=False)
     assert runtime.app_command("run") == (tmp_path / "Ukiyomi.exe", "")

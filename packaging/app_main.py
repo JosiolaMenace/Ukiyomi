@@ -1,4 +1,4 @@
-"""Entry point of Ukiyomi.exe: without arguments, launches the application (otherwise, same commands as python -m ukiyomi)."""
+"""Entry point of Ukiyomi.exe (Windows) and Ukiyomi.app (Mac): without arguments, launches the application (otherwise, same commands as python -m ukiyomi)."""
 import sys
 
 from ukiyomi.__main__ import main

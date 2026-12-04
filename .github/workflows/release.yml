@@ -1,5 +1,5 @@
 # On a version tag (v1.0.0…): build Ukiyomi.exe, the portable zip and the installer, and attach them to a
-# draft GitHub release, to check and publish by hand.
+# draft GitHub release, to check and publish by hand; then the Mac app (.dmg), added to the same draft.
 name: Release
 on:
   push:
@@ -24,3 +24,18 @@ jobs:
           files: |
             dist/*-setup.exe
             dist/*-portable.zip
+  # after the Windows job, which creates the draft release: the .dmg is added to it (Apple silicon runner)
+  build-mac:
+    needs: build
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m venv .venv
+      - run: .venv/bin/python -m pip install -e ".[build]"
+      - run: sh packaging/make_mac_app.sh
+      - run: gh release upload "$GITHUB_REF_NAME" dist/*.dmg --clobber
+        env:
+          GH_TOKEN: ${{ github.token }}

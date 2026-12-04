@@ -107,7 +107,7 @@ where they are displayed). Translations live in `ukiyomi/locale/<language>.po`, 
 
 The dictionary card itself stays in English, like the dictionaries it shows.
 
-## Building the installer
+## Building the installer and the Mac app
 
 ```
 .venv\Scripts\python -m pip install -e ".[build]"
@@ -123,6 +123,20 @@ This builds `dist\app\Ukiyomi\` (`Ukiyomi.exe`, and `ukiyomi-bridge.exe` started
 To try a build as on a new PC, `powershell -ExecutionPolicy Bypass -File packaging\sandbox.ps1` opens Windows
 Sandbox (Windows Pro, feature to turn on once) with `dist\` on its desktop, read-only. The sandbox has no Snipping
 Tool, so it also tests the Windows OCR fallback.
+
+### The Mac app
+
+```
+.venv/bin/python -m pip install -e ".[build]"
+sh packaging/make_mac_app.sh
+```
+
+This builds `dist/app/Ukiyomi.app` (Python, Qt and Ukiyomi inside; one program, also the Yomitan bridge when the
+browser starts it with `bridge`) and `dist/Ukiyomi-<version>-macOS-apple-silicon.dmg` (`-intel` when built on an
+Intel Mac). The recipe is `packaging/ukiyomi_mac.spec`. The app is signed ad hoc, not with an Apple Developer ID:
+on another Mac, Gatekeeper asks once to confirm the opening (**Open Anyway**), and each build is a new app for the
+permissions. On a version tag, `.github/workflows/release.yml` builds the `.dmg` on GitHub's Apple silicon runner
+and adds it to the draft release.
 
 ## License
 

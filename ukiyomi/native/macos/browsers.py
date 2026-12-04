@@ -39,17 +39,17 @@ def install_bridge(browsers=tuple(BROWSERS), folder: Optional[Path] = None, key_
                    python: Optional[Path] = None, home: Optional[Path] = None) -> list[str]:
     """Installs the bridge for these browsers (replaces another install of yomitan-api). Only for the browsers
     that have been used on this Mac (their folder exists), or all of them if none has. Returns the browsers done.
-    `key_prefix` is the Windows version's (registry), unused here; `home`: for the tests."""
-    from ...runtime import FROZEN, bridge_command
+    `key_prefix` is the Windows version's (registry), unused here; `home`: for the tests.
+    The browser starts a small script of Ukiyomi's folder, in both cases: from the sources it runs Ukiyomi's
+    Python in bridge mode; in Ukiyomi.app, the app's own program with "bridge" (a description file cannot give
+    arguments). If Ukiyomi moves, refresh_bridge() only rewrites the script."""
+    from ...runtime import bridge_command
     folder = folder or bridge.host_dir()
     folder.mkdir(parents=True, exist_ok=True)
-    if FROZEN and python is None:            # installed app: the browser starts ukiyomi-bridge
-        launcher = bridge_command()[0]
-    else:
-        launcher = folder / LAUNCHER
-        target, arguments = (python, "-u -m ukiyomi bridge") if python else bridge_command()
-        launcher.write_text(launcher_text(target, arguments), encoding="utf-8")
-        launcher.chmod(0o755)
+    launcher = folder / LAUNCHER
+    target, arguments = (python, "-u -m ukiyomi bridge") if python else bridge_command()
+    launcher.write_text(launcher_text(target, arguments), encoding="utf-8")
+    launcher.chmod(0o755)
     used = [b for b in browsers if hosts_dir(b, home).parent.is_dir()]
     done = []
     for browser in used or browsers:
@@ -63,14 +63,12 @@ def install_bridge(browsers=tuple(BROWSERS), folder: Optional[Path] = None, key_
 
 
 def refresh_bridge(folder: Optional[Path] = None, python: Optional[Path] = None) -> bool:
-    """At launch: if the bridge is installed but its launcher starts another Python (project folder moved or
-    cloned elsewhere, .venv rebuilt), point it at this one. Otherwise the browser keeps starting the old
+    """At launch: if the bridge is installed but its launcher starts another Python or app (project folder moved
+    or cloned elsewhere, .venv rebuilt, Ukiyomi.app moved or replaced by the sources), point it at this one. Otherwise the browser keeps starting the old
     folder's bridge, an older version, while the setup check sees Yomitan answer and says all is well. Only the
     launcher changes: the browsers' description files already point at it. Returns True if it was rewritten
     (the bridge running now is replaced when the browser restarts)."""
-    from ...runtime import FROZEN, bridge_command
-    if FROZEN and python is None:
-        return False
+    from ...runtime import bridge_command
     launcher = (folder or bridge.host_dir()) / LAUNCHER
     try:
         old = launcher.read_text(encoding="utf-8")

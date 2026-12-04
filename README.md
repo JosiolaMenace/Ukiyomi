@@ -50,8 +50,9 @@ select. If you can see it on your screen, you can look it up.
 
 - **A computer with one of these systems:**
   - **Windows 10 or 11** (64-bit): ready-made installer, nothing else to install.
-  - **macOS 13 Ventura or later**: no ready-made app yet, Ukiyomi is installed from its
-    source code in a few Terminal commands (step by step below, no programming knowledge needed).
+  - **macOS 13 Ventura or later**, on a Mac with an Apple chip (M1 or later): ready-made app, nothing else to
+    install. On a Mac with an Intel processor, Ukiyomi is installed from its source code in a few Terminal
+    commands (step by step below, no programming knowledge needed).
 - **At least one dictionary** in Yomitan's format (a `.zip` file), for example [Jitendex](https://jitendex.org/)
   (Japanese → English). You download it during the installation, see [First steps](#first-steps). Free
   dictionaries are listed on [Yomitan's dictionary page](https://yomitan.wiki/dictionaries/): also KANJIDIC (kanji
@@ -69,8 +70,8 @@ mistakes); on a Mac, **Live Text**.
 
 1. Open the [latest release](../../releases/latest). Under **Assets**, click
    **`Ukiyomi-<version>-setup.exe`** to download it. (The **`-portable.zip`** is the same program without an
-   installer: unzip it anywhere and double-click `Ukiyomi.exe`. The **Source code** files are for macOS and for
-   developers: you don't need them.)
+   installer: unzip it anywhere and double-click `Ukiyomi.exe`. The **`.dmg`** is the Mac app; the **Source code**
+   files are for developers: you don't need them.)
 2. Double-click the downloaded file. If Windows shows **"Windows protected your PC"**, click **More info**, then
    **Run anyway**: Ukiyomi is not code-signed yet (see the [FAQ](#faq)). No administrator rights are needed.
 3. Follow the installer. Keep **Start Ukiyomi when signing in to Windows** checked if you want it ready every time,
@@ -85,10 +86,53 @@ To uninstall: Windows **Settings › Apps**, find **Ukiyomi** in the list, then 
 
 ## Installation on macOS
 
-There is no ready-made Mac app yet: you install Ukiyomi from its source code. It takes about ten minutes, most of
-it waiting for downloads. You will type a few commands in the **Terminal** app: open it with **Spotlight**
-(⌘ Space, type `Terminal`, press Return). For each command below, copy the line, paste it in the Terminal
-(⌘V) and press **Return**, then wait until the Terminal shows its prompt again before the next one.
+For a Mac with an **Apple chip** (M1 or later: Apple menu › **About This Mac** shows *Chip Apple M…*) and **macOS 13
+Ventura** or later. With an Intel processor, see [from the source code](#installing-from-the-source-code) below.
+
+1. Open the [latest release](../../releases/latest). Under **Assets**, click
+   **`Ukiyomi-<version>-macOS-apple-silicon.dmg`** to download it.
+2. Double-click the downloaded `.dmg`: a window opens with **Ukiyomi** and the **Applications** folder. Drag
+   **Ukiyomi** onto **Applications**, then close the window (and eject the *Ukiyomi* disk in Finder's sidebar).
+3. Open **Ukiyomi** from your **Applications** folder (or with Spotlight: ⌘ Space, type `Ukiyomi`). The first
+   time, macOS refuses: Ukiyomi is not signed by an Apple developer yet. Click **Done** (or **OK**), then open
+   **System Settings › Privacy & Security**, scroll down to **Security**, and next to *"Ukiyomi" was blocked…*
+   click **Open Anyway**, then confirm (with your password or Touch ID). This is needed once only.
+4. Ukiyomi has no Dock icon: its **lantern** appears in the **menu bar** at the top of the screen, and the
+   **Setup check** window opens. macOS lets an app see the content of other windows only with the **Screen
+   Recording** permission:
+   1. On the **Text recognition** line, click **Allow screen access**.
+   2. In **System Settings › Privacy & Security › Screen & System Audio Recording**, turn on **Ukiyomi** (if it
+      is not in the list, click **+** and choose **Ukiyomi** in **Applications**).
+   3. Restart Ukiyomi: click the lantern › **Quit**, then open Ukiyomi again (if macOS offers **Quit &
+      Reopen**, that does it too).
+
+   If macOS asks for **Input Monitoring** (to know which keys are held), allow it the same way.
+5. Continue with **[First steps](#first-steps)** below. On a Mac, **Alt is the ⌥ Option key**: **⌥S** reads
+   the screen, **⌥⇧S** draws a fixed area, **⌥A** adds a card to Anki.
+
+**Mac differences.** Scrolling the page (trackpad or wheel) closes the overlay. Two options use macOS's
+**Accessibility** permission, asked when you turn them on (allow **Ukiyomi** in **System Settings › Privacy &
+Security › Accessibility**, then restart it): **On a highlighted word, the wheel changes its length**, and **Mouse
+on the overlay** (for games), both in **Settings › Mouse**. Ukiyomi's messages appear briefly under the menu bar.
+
+**Updating:** quit Ukiyomi (lantern › **Quit**), download the new `.dmg` and drag **Ukiyomi** onto
+**Applications** again (choose **Replace**). Your settings and dictionaries are kept. macOS sees each new version
+as a new app: confirm the opening again (step 3) and turn **Screen Recording** (and **Accessibility**, if you use
+it) on again, first removing the old **Ukiyomi** entry with **−**.
+
+**Uninstalling:** quit Ukiyomi; in **Settings › General**, turn off opening at login first if you had turned it
+on. Then move to the Trash **Ukiyomi** from **Applications**, and `~/Library/Application Support/Ukiyomi`
+(settings and imported dictionaries: in Finder, **Go › Go to Folder…** and paste that path). Remove **Ukiyomi**
+from **Screen & System Audio Recording** and **Accessibility** in **System Settings › Privacy & Security** with
+**−**. (Installed from the source code: also move the **Ukiyomi** folder of your home folder to the Trash, and
+the app is in your home folder's **Applications** folder.)
+
+### Installing from the source code
+
+For a Mac with an Intel processor (or to follow Ukiyomi's development): you install Ukiyomi from its source code. It
+takes about ten minutes, most of it waiting for downloads. You will type a few commands in the **Terminal** app:
+open it with **Spotlight** (⌘ Space, type `Terminal`, press Return). For each command below, copy the line, paste it
+in the Terminal (⌘V) and press **Return**, then wait until the Terminal shows its prompt again before the next one.
 
 **Step 1: check your macOS version.** **Apple menu** (top left of the screen) › **About This Mac**: you need
 **macOS 13 Ventura** or later.
@@ -155,15 +199,10 @@ macOS lets an app see the content of other windows only with the **Screen Record
 
 If macOS asks for **Input Monitoring** (to know which keys are held), allow it the same way.
 
-**Step 8:** continue with **[First steps](#first-steps)** below. On a Mac, **Alt is the ⌥ Option key**: **⌥S**
-reads the screen, **⌥⇧S** draws a fixed area, **⌥A** adds a card to Anki.
+**Step 8:** continue with **[First steps](#first-steps)** below.
 
-**Mac differences.** Scrolling the page (trackpad or wheel) closes the overlay. Two options use macOS's
-**Accessibility** permission, asked when you turn them on (allow **Ukiyomi** in **System Settings › Privacy &
-Security › Accessibility**, then restart it): **On a highlighted word, the wheel changes its length**, and **Mouse
-on the overlay** (for games), both in **Settings › Mouse**. Ukiyomi's messages appear briefly under the menu bar.
-
-**Updating** (when a new version is out): quit Ukiyomi (lantern › **Quit**), then in the Terminal:
+**Updating** an installation from the source code (when a new version is out): quit Ukiyomi (lantern › **Quit**),
+then in the Terminal:
 
 ```
 cd ~/Ukiyomi && git pull && .venv/bin/python -m pip install -e .
@@ -172,12 +211,6 @@ cd ~/Ukiyomi && git pull && .venv/bin/python -m pip install -e .
 and open Ukiyomi again. No need to make the app again (step 6), unless you moved the Ukiyomi folder or installed
 another Python version. If you do, macOS sees a new app: allow **Screen Recording** (and **Accessibility**)
 again, first removing the old **Ukiyomi** entry with **−**.
-
-**Uninstalling:** quit Ukiyomi; in **Settings › General**, turn off opening at login first if you had turned it
-on. Then move to the Trash **Ukiyomi.app** (in your home folder's **Applications** folder), the **Ukiyomi** folder
-of your home folder, and `~/Library/Application Support/Ukiyomi` (settings and imported dictionaries: in Finder,
-**Go › Go to Folder…** and paste that path). Remove **Ukiyomi** from **Screen & System Audio Recording** and
-**Accessibility** in **System Settings › Privacy & Security** with **−**.
 
 ## First steps
 
@@ -301,7 +334,7 @@ Not in a tipping mood? A ⭐ on this page, a bug report, or a word to a fellow l
 
 ## Building from source
 
-See [CONTRIBUTING.md](CONTRIBUTING.md): running from source, tests, translations, building the installer.
+See [CONTRIBUTING.md](CONTRIBUTING.md): running from source, tests, translations, building the installer and the Mac app.
 
 ## License and credits
 

@@ -248,10 +248,11 @@ def launcher_app() -> Optional[Path]:
 
 
 def autostart_plist() -> dict:
-    """launchd job started at login. Through Ukiyomi.app when there is one, so that macOS keeps the permissions
-    given to "Ukiyomi" (Screen Recording…); else Python itself (python -m ukiyomi run, or the installed app)."""
-    from ...runtime import FROZEN, app_command
-    app = None if FROZEN else launcher_app()
+    """launchd job started at login. Through Ukiyomi.app when there is one (the downloaded app, or the launcher
+    of the sources), so that macOS keeps the permissions given to "Ukiyomi" (Screen Recording…); else Python
+    itself (python -m ukiyomi run)."""
+    from ...runtime import FROZEN, app_bundle, app_command
+    app = app_bundle() if FROZEN else launcher_app()
     if app is not None:
         command = ["/usr/bin/open", str(app)]
     else:

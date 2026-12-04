@@ -538,6 +538,30 @@ def test_login_item_opens_the_launcher_app_when_there_is_one(tmp_path, monkeypat
         assert system.autostart_plist()["ProgramArguments"][1:] == ["-m", "ukiyomi", "run"]
 
 
+def test_downloaded_app_starts_itself_at_login_and_as_the_bridge(tmp_path, monkeypatch):
+    """Ukiyomi.app made by make_mac_app.sh (PyInstaller): one program, also the bridge with "bridge"."""
+    from ukiyomi import runtime
+    app = tmp_path / "Ukiyomi.app"
+    exe = app / "Contents" / "MacOS" / "Ukiyomi"
+    exe.parent.mkdir(parents=True)
+    exe.write_text("")
+    monkeypatch.setattr(runtime, "FROZEN", True)
+    monkeypatch.setattr(runtime.sys, "executable", str(exe))
+    assert runtime.app_bundle() == app.resolve()
+    assert runtime.bridge_command() == (exe.resolve(), "bridge")
+    assert system.autostart_plist()["ProgramArguments"] == ["/usr/bin/open", str(app.resolve())]
+    home, folder = tmp_path / "home", tmp_path / "host"
+    (home / "Library" / "Application Support" / "Mozilla").mkdir(parents=True)
+    browsers.install_bridge(folder=folder, home=home)
+    description = json.loads((browsers.hosts_dir("firefox", home) / f"{browsers.HOST_NAME}.json").read_text())
+    assert description["path"] == str(folder / browsers.LAUNCHER)              # a script: it gives the argument
+    assert (folder / browsers.LAUNCHER).read_text() == f"#!/bin/sh\nexec {exe.resolve()} bridge\n"
+    moved = tmp_path / "Applications" / "Ukiyomi.app" / "Contents" / "MacOS" / "Ukiyomi"   # app moved: followed
+    monkeypatch.setattr(runtime.sys, "executable", str(moved))
+    assert browsers.refresh_bridge(folder=folder)
+    assert (folder / browsers.LAUNCHER).read_text() == f"#!/bin/sh\nexec {moved} bridge\n"
+
+
 def test_captures_of_other_pixel_formats_become_bgrx():
     import Quartz
     from PIL import Image

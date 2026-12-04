@@ -1,5 +1,5 @@
 """How Ukiyomi runs: from its source (the project's Python, .venv folder) or as an installed application
-(Ukiyomi.exe built by PyInstaller, see packaging/). Only this module makes the difference: the rest of the code
+(Ukiyomi.exe or, on a Mac, Ukiyomi.app, built by PyInstaller, see packaging/). Only this module makes the difference: the rest of the code
 asks it where its files are and which command relaunches the application or the Yomitan bridge.
 """
 from __future__ import annotations
@@ -8,7 +8,9 @@ import sys
 from pathlib import Path
 
 FROZEN = bool(getattr(sys, "frozen", False))
-APP_EXE, BRIDGE_EXE = "Ukiyomi.exe", "ukiyomi-bridge.exe"
+MAC = sys.platform == "darwin"
+# Windows: two programs. Mac: one, inside Ukiyomi.app (Contents/MacOS/Ukiyomi), also the bridge with "bridge".
+APP_EXE, BRIDGE_EXE = ("Ukiyomi", "Ukiyomi") if MAC else ("Ukiyomi.exe", "ukiyomi-bridge.exe")
 SOURCE_ROOT = Path(__file__).resolve().parent.parent
 
 
@@ -20,6 +22,14 @@ def resources() -> Path:
 def app_dir() -> Path:
     """Application folder: the project's, or the one where Ukiyomi.exe is installed."""
     return Path(sys.executable).resolve().parent if FROZEN else SOURCE_ROOT
+
+
+def app_bundle() -> Path | None:
+    """Mac: the Ukiyomi.app that runs now (built by packaging/make_mac_app.sh), None from the sources."""
+    if not (FROZEN and MAC):
+        return None
+    exe = Path(sys.executable).resolve()                 # .../Ukiyomi.app/Contents/MacOS/Ukiyomi
+    return exe.parents[2] if exe.parents[2].suffix == ".app" else None
 
 
 def _venv_python(windowed: bool) -> Path:
@@ -42,7 +52,7 @@ def bridge_command() -> tuple[Path, str]:
     """(program, arguments) of the Yomitan bridge, launched by the browser (console program: it talks through
     standard input and output; the browser shows no window)."""
     if FROZEN:
-        return app_dir() / BRIDGE_EXE, ""
+        return app_dir() / BRIDGE_EXE, "bridge" if MAC else ""
     return _venv_python(windowed=False), "-u -m ukiyomi bridge"
 
 
