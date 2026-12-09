@@ -470,33 +470,9 @@ msgstr "La reconnaissance de texte japonais de Windows n'est pas installée : da
 msgid "Using Windows' text recognition, which is less accurate. For better results, install Snipping Tool from the Microsoft Store, then restart Ukiyomi."
 msgstr "Ukiyomi utilise la reconnaissance de texte de Windows, moins précise. Pour de meilleurs résultats, installez l'Outil Capture depuis le Microsoft Store, puis relancez Ukiyomi."
 
-#: native/windows/ocr.py:212
-msgid "Ready (files of Windows' Snipping Tool)."
-msgstr "Prête (fichiers de l'Outil Capture de Windows)."
-
-#: native/windows/ocr.py:216
-msgid "Ready (Windows' own text recognition; the Snipping Tool's, more accurate, needs Windows 11)."
-msgstr "Prête (reconnaissance de texte de Windows ; celle de l'Outil Capture, plus précise, demande Windows 11)."
-
-#: native/windows/ocr.py:219
-msgid "On Windows 10, Ukiyomi reads the screen with Windows' own text recognition, which needs the Japanese language: in Windows settings › Time & Language › Language, add Japanese with its “Optical character recognition” feature, then click Check again."
-msgstr "Sous Windows 10, Ukiyomi lit l'écran avec la reconnaissance de texte de Windows, qui demande la langue japonaise : dans les paramètres de Windows › Heure et langue › Langue, ajoutez le japonais avec sa fonctionnalité « Reconnaissance optique de caractères », puis cliquez sur Vérifier à nouveau."
-
 #: native/windows/ocr.py:222
 msgid "Language settings"
 msgstr "Paramètres de langue"
-
-#: native/windows/ocr.py:231
-msgid "Ukiyomi uses the text recognition of Windows' Snipping Tool; its files are not copied yet."
-msgstr "Ukiyomi utilise la reconnaissance de texte de l'Outil Capture de Windows ; ses fichiers ne sont pas encore copiés."
-
-#: native/windows/ocr.py:234
-msgid "Meanwhile, Windows' own text recognition is used: it works, but makes more mistakes."
-msgstr "En attendant, la reconnaissance de texte de Windows prend le relais : elle fonctionne, mais fait plus d'erreurs."
-
-#: native/windows/ocr.py:236
-msgid "Copy the files"
-msgstr "Copier les fichiers"
 
 #: native/windows/ocr.py:237
 msgid "Get Snipping Tool"
@@ -1065,3 +1041,21 @@ msgstr "L'API Yomitan a répondu par une erreur ({error})."
 #: yomitan.py:66
 msgid "Yomitan's API sent an unreadable answer: {error}"
 msgstr "L'API Yomitan a envoyé une réponse illisible : {error}"
+
+msgid "The OCR test text was not recognized."
+msgstr "Le moteur n’a pas reconnu le texte de test."
+
+msgid "Installing Japanese OCR…"
+msgstr "Installation de l’OCR japonais…"
+
+msgid "Restart Windows to finish installing Japanese OCR."
+msgstr "Redémarrez Windows pour terminer l’installation de l’OCR japonais."
+
+msgid "Installation failed or was cancelled (code {code})."
+msgstr "Installation annulée ou en échec (code {code})."
+
+msgid "Japanese Windows OCR"
+msgstr "OCR japonais de Windows"
+
+msgid "Install Japanese OCR"
+msgstr "Installer l’OCR japonais"
