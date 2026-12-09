@@ -12,6 +12,8 @@
   recognition (Windows asks for administrator permission).
 - Two screens with different scaling (for example 100 % and 150 %) on Windows: the overlay and the card now show
   on the screen that was read.
+- OneOCR now and then crashed while starting, and Ukiyomi then read with Windows' less accurate recognition until
+  the next restart: it now tries OneOCR once more, and goes back to it when the setup check finds it working.
 
 Thanks to @Beurreboule for these three contributions.
 

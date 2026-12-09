@@ -15,7 +15,7 @@ from typing import Optional
 
 from PIL import Image
 
-from ...engines import OcrError, RawLine, RawWord
+from ...engines import EngineStartError, OcrError, RawLine, RawWord
 from ...i18n import tr
 from ...model import Box
 
@@ -77,7 +77,7 @@ class OneOcrEngine:
         try:
             self._engine = oneocr.OcrEngine()
         except Exception as e:  # noqa: BLE001
-            raise OcrError(tr("OneOCR could not start: {error}").format(error=e)) from e
+            raise EngineStartError(tr("OneOCR could not start: {error}").format(error=e)) from e
 
     def recognize(self, image: Image.Image) -> list[RawLine]:
         img = image.convert("RGB") if image.mode != "RGB" else image

@@ -261,6 +261,7 @@ class App:
         self.anki_pool = Pool(1, "anki")
         self.audio_pool = Pool(1, "audio")   # ▶ button: downloading the pronunciation
         self.engine = None
+        self._engine_fallback = False   # True while a weaker engine reads because the best one did not start
         # source of words: Yomitan (browser) or built-in dictionary, from the settings (see _apply_source)
         self.yomitan = make_source(settings, timeout=2.0)
         self.adder = AnkiAdder(make_source(settings, timeout=15.0), format_name=settings.anki_format,
@@ -714,6 +715,12 @@ class App:
 
     def _on_setup_closed(self, dlg) -> None:
         self._setup_dlg = None
+        # the setup check has just read a sample text: if the best engine works again (OneOCR crashed at
+        # startup, then started fine in the check), reading goes back to it
+        if self._engine_fallback and any(r.key == "ocr" and r.state == "ok" for r in getattr(dlg, "rows", [])):
+            log.info("text recognition works in the setup check: OCR engine reopened")
+            self.engine = None
+            self.ocr_pool.submit(self._start_engine)
         dlg.deleteLater()
         self._check_links()
 
@@ -831,6 +838,7 @@ class App:
         if self.engine is None:
             t = time.perf_counter()
             engine, fallback = open_engine(self.s.engine)
+            self._engine_fallback = bool(fallback)
             if fallback:   # Windows: no Snipping Tool; Mac: no Live Text (a weaker engine)
                 log.warning("best OCR engine unavailable (%s): %s instead", fallback, engine.name)
                 from .native import ocr_fallback_note

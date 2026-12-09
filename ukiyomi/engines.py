@@ -7,6 +7,7 @@ Each engine returns RawLines (text, box, words) in pixels of the given image.
 from __future__ import annotations
 
 import sys
+import time
 from dataclasses import dataclass, field
 from typing import Optional, Protocol
 
@@ -18,6 +19,14 @@ from .model import Box
 
 class OcrError(RuntimeError):
     pass
+
+
+class EngineStartError(OcrError):
+    """The engine's files are there but it crashed while starting: OneOCR does this now and then
+    (access violation), and starts fine the next time."""
+
+
+START_RETRY_DELAY = 0.5   # seconds before the second try of an engine that crashed while starting
 
 
 @dataclass
@@ -107,6 +116,14 @@ def open_engine(name: str = "oneocr") -> tuple[OcrEngine, Optional[str]]:
         name = next(iter(natives))
     try:
         return get_engine(name), None
+    except EngineStartError:
+        time.sleep(START_RETRY_DELAY)   # a crash at start is often a one-off: one more try before the fallback
+        try:
+            return get_engine(name), None
+        except (OcrError, ImportError, OSError) as e:
+            if name not in natives:
+                raise
+            first = e
     except (OcrError, ImportError, OSError) as e:
         if name not in natives:
             raise

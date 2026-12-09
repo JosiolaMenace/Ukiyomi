@@ -68,3 +68,31 @@ def test_an_old_snipping_tool_without_ocr_gets_a_clear_message(tmp_path, monkeyp
     with pytest.raises(engines.OcrError, match="Microsoft Store"):
         engines.ensure_oneocr_files()
     assert not (tmp_path / "copy").exists()
+
+
+def test_an_engine_that_crashes_while_starting_is_tried_once_more(monkeypatch):
+    starts = []
+
+    class Flaky:
+        name = "oneocr"
+
+        def __init__(self):
+            starts.append(1)
+            if len(starts) == 1:
+                raise engines.EngineStartError("OneOCR could not start: access violation")
+
+    class FakeWindows:
+        name = "windows"
+
+    import ukiyomi.engines as core
+    monkeypatch.setattr(core, "START_RETRY_DELAY", 0)
+    monkeypatch.setitem(engines.ENGINES, "oneocr", Flaky)
+    monkeypatch.setitem(engines.ENGINES, "windows", FakeWindows)
+    engine, why = open_engine("oneocr")
+    assert isinstance(engine, Flaky) and why is None and len(starts) == 2   # second try: no fallback
+
+    def crashes():
+        raise engines.EngineStartError("access violation")
+    monkeypatch.setitem(engines.ENGINES, "oneocr", crashes)
+    engine, why = open_engine("oneocr")
+    assert isinstance(engine, FakeWindows) and "access violation" in why    # crashes twice: the fallback reads
