@@ -309,6 +309,9 @@ class App:
 
         self.poll = QTimer(interval=30, timeout=self._poll)
         self.watch = QTimer(interval=700, timeout=self._watch_screen)
+        # overlay closed by a click (next line of a visual novel): the same area read again a moment later
+        self.click_reread = QTimer(singleShot=True, timeout=self._reread_after_click)
+        self._click_reread_rect: Optional[tuple[int, int, int, int]] = None
         self.links: dict[str, Optional[bool]] = {"yomitan": None, "anki": None}   # None: not checked yet
         self.tray = self._make_tray()
         self.hotkeys = HotkeyThread(self.bridge.hotkey.emit)
@@ -878,10 +881,28 @@ class App:
     _auto_read = False      # read in progress started by the automatic re-read (not by Alt+S)
     _empty_reads = 0        # reads in a row without any text found
 
+    def _close_by_click(self) -> None:
+        """A click outside the card closed the overlay; with the option, the same area is read again a moment
+        later (visual novels: the click has shown the next line)."""
+        rect = self.cap_rect
+        self.close_overlay()
+        if self.s.click_reread_s and rect and rect[2] > 0:
+            self._click_reread_rect = tuple(rect)
+            self.click_reread.start(self.s.click_reread_s * 1000)
+
+    def _reread_after_click(self) -> None:
+        rect, self._click_reread_rect = self._click_reread_rect, None
+        if rect is None or self.active or self.busy:
+            return
+        log.info("read again %d s after the click", self.s.click_reread_s)
+        self._empty_reads = MAX_EMPTY_REREADS - 1   # no text (yet): nothing is shown
+        self.read_screen(rect, auto=True)
+
     def read_screen(self, rect: Optional[tuple[int, int, int, int]] = None, auto: bool = False) -> None:
         """Reads the screen (Alt+S); `rect` and `auto`: automatic re-read of the same area, without a message."""
         if self.busy:
             return
+        self.click_reread.stop()   # read by hand meanwhile: no second read
         self.busy = True
         self._reading = True
         self._auto_read = auto
@@ -1140,7 +1161,7 @@ class App:
         if getattr(layer, "take_left", None) is not None and layer.take_left():
             # click outside the card or wheel outside the word: it went to the program underneath, the overlay goes away
             log.info("mouse left the overlay: click or wheel passed on")
-            self.close_overlay()
+            self._close_by_click()
             return
         if layer.active:
             x, y = layer.pos
@@ -1176,7 +1197,7 @@ class App:
                     self._card_press = popup.selected_text()
                     popup.send_mouse("double" if double else "press", gpos)
             elif self.s.close_on_click and button in ("left", "right"):
-                self.close_overlay()
+                self._close_by_click()
         elif kind == "up" and button == "left" and self._card_press is not None:
             before, self._card_press = self._card_press, None
             popup.send_mouse("release", gpos)   # a link (＋, ↗, kanji…) reacts here
@@ -1198,7 +1219,7 @@ class App:
         if self.s.close_on_click and not self._layer_on():  # mouse on the overlay: clicks from the hook
             down = key_down(VK["lbutton"]) or key_down(VK["rbutton"])
             if down and not self._mouse_was_down and not on_card:
-                self.close_overlay()
+                self._close_by_click()
                 return
             self._mouse_was_down = down
         if not self._esc_registered and key_down(VK["esc"]):

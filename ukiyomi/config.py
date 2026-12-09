@@ -46,6 +46,9 @@ AROUND_SIZES = {"small": (N_("Small (a third of the screen)"), 1 / 3),
 # Text changed on screen (new line of dialogue, page turned…) while the overlay is shown
 TEXT_CHANGES = {"close": N_("Close the overlay"), "reread": N_("Read the text again automatically"),
                 "nothing": N_("Do nothing")}
+# a click outside the card closed the overlay (and went to the game: next line of a visual novel): read the
+# same area again after this many seconds (0: no)
+CLICK_REREADS = (0, 1, 2, 3, 5)
 HOVER_DELAYS = (0, 100, 200, 300, 500)   # plain hover: the mouse must stop this long (ms) before the card
 # keys held with the mouse: "Shift", "Ctrl", "Alt" (Mac: "⇧ Shift", "⌘ Command"…)
 LOOKUP_KEYS = {k: modifier_label(k) for k in ("shift", "ctrl", "alt")} | {"none": N_("None (simple hover)")}
@@ -150,6 +153,7 @@ class Settings:
     layer_wheel_passes: bool = True
     scroll_closes: bool = True          # Mac: scrolling the page (trackpad, wheel) closes the overlay
     text_change: str = "close"          # text changed on screen: close, reread or nothing (see TEXT_CHANGES)
+    click_reread_s: int = 0             # overlay closed by a click: read the same area again after N s (0: no)
     hover_delay_ms: int = 200           # plain hover (no key): the mouse stops before the card
     scan_length: int = 20               # characters sent for lookup from the hovered character
     engine: str = "oneocr"
@@ -193,6 +197,8 @@ class Settings:
             s.text_change = "nothing"
         if s.text_change not in TEXT_CHANGES:
             s.text_change = "close"
+        if s.click_reread_s not in CLICK_REREADS:
+            s.click_reread_s = 0
         if not isinstance(s.hover_delay_ms, int) or not 0 <= s.hover_delay_ms <= 2000:
             s.hover_delay_ms = cls.hover_delay_ms
         if s.lookup_key not in LOOKUP_KEYS:

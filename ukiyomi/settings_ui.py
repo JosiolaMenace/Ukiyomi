@@ -13,7 +13,7 @@ from PySide6.QtWidgets import (QCheckBox, QComboBox, QDialog, QDialogButtonBox, 
                                QPushButton, QTabWidget, QTreeWidget, QTreeWidgetItem, QVBoxLayout, QWidget)
 
 from .config import (AROUND_SIZES, AUTO_DICT, CAPTURE_MODES, CARD_SCALES, CARD_THEMES, CURSOR_RETURNS,
-                     DICTIONARY_SOURCES, HOVER_DELAYS, LOOKUP_KEYS, NO_DICT, SELECT_KEYS, SHORTER_KEY, TEXT_CHANGES, Settings,
+                     CLICK_REREADS, DICTIONARY_SOURCES, HOVER_DELAYS, LOOKUP_KEYS, NO_DICT, SELECT_KEYS, SHORTER_KEY, TEXT_CHANGES, Settings,
                      decks_query, follow_lookup_key, query_decks)
 from .i18n import AUTO_LANGUAGE, LANGUAGE_NAMES, available_languages, tr
 from .native import MouseLayer, ScrollWatcher, qt_to_spec
@@ -103,7 +103,7 @@ class SettingsDialog(QDialog):
     FIELDS = ("hotkey", "region_hotkey", "anki_hotkey", "shorter_hotkey", "longer_hotkey", "wheel_adjust",
               "anki_format", "anki_deck", "anki_check_duplicates", "anki_known_query", "kanji_always", "anki_audio",
               "main_dictionary", "backup_dictionary", "lookup_key", "select_key", "capture_mode", "around_size",
-              "hover_delay_ms", "mouse_layer", "cursor_return", "close_on_click", "scroll_closes", "text_change",
+              "hover_delay_ms", "mouse_layer", "cursor_return", "close_on_click", "scroll_closes", "text_change", "click_reread_s",
               "layer_click_passes", "layer_wheel_passes",
               "language", "startup_notice", "card_scale", "card_theme", "dictionary_source", "card_audio")
 
@@ -177,11 +177,21 @@ class SettingsDialog(QDialog):
                                        "same area is read again, without {read}.").format(
             read=key_label(settings.hotkey)))
 
+        self.click_reread = QComboBox()
+        for sec in CLICK_REREADS:
+            self.click_reread.addItem(tr("Nothing") if not sec else tr("Read again after {n} s").format(n=sec), sec)
+        self.click_reread.setCurrentIndex(max(self.click_reread.findData(settings.click_reread_s), 0))
+        self.click_reread.setToolTip(tr("For visual novels: the click that closes the overlay also shows the next "
+                                        "line of the game; a moment later, the same area is read again, without "
+                                        "{read}. Nothing is shown if no text is found.").format(
+            read=key_label(settings.hotkey)))
+
         area = QFormLayout()
         area.addRow(tr("Default captured area:"), self.mode)
         area.addRow(tr("Current fixed area:"), QLabel(region_text(settings.region)))
         area.addRow(tr("Size around the mouse:"), self.around)
         area.addRow(tr("When the text changes on screen:"), self.text_change)
+        area.addRow(tr("After a click closes the overlay:"), self.click_reread)
         look = QFormLayout()
         look.addRow(tr("Key to hold to look up:"), self.lookup)
         look.addRow(tr("Delay before the card (simple hover):"), self.hover_delay)
@@ -639,6 +649,7 @@ class SettingsDialog(QDialog):
         s.layer_wheel_passes = self.layer_wheel.isChecked()
         s.scroll_closes = self.scroll_close.isChecked()
         s.text_change = self.text_change.currentData()
+        s.click_reread_s = int(self.click_reread.currentData())
         s.language = self.language.currentData() or AUTO_LANGUAGE
         s.startup_notice = self.startup_notice.isChecked()
         s.card_scale = int(self.card_scale.currentData())
