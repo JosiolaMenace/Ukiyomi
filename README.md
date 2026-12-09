@@ -67,9 +67,10 @@ select. If you can see it on your screen, you can look it up.
 **Text recognition** comes with your system, nothing to download: on Windows 11, the one of the **Snipping Tool**
 (fast and very accurate; without it, Ukiyomi falls back to Windows' own text recognition, which makes more
 mistakes); on a Mac, **Live Text**. **On Windows 10**, the Snipping Tool cannot read text: Ukiyomi uses Windows'
-own text recognition, which needs the Japanese language. In Windows **Settings › Time & Language › Language**,
-click **Add a language**, choose **Japanese** and keep its **Optical character recognition** feature (the setup
-check has a button to that page, and tells you when it is missing).
+own text recognition, which needs its Japanese part. The setup check tells you when it is missing and installs it
+with its **Install Japanese OCR** button (Windows asks for administrator permission). You can also do it yourself:
+in Windows **Settings › Time & Language › Language**, click **Add a language**, choose **Japanese** and keep its
+**Optical character recognition** feature.
 
 ## Installation on Windows
 
@@ -83,9 +84,10 @@ check has a button to that page, and tells you when it is missing).
    and leave **Start Ukiyomi now** checked at the end.
 4. Ukiyomi's **lantern icon** appears next to the clock (if you don't see it, click the small **^** arrow next to
    the clock). The first time, the **Setup check** window opens by itself.
-5. In the setup check, look at the **Text recognition** line. If it shows ✗ or !, click **Copy the files** (or
-   **Get Snipping Tool** if it is missing, then **Check again**). On Windows 10, the line asks for the Japanese
-   language instead: click **Language settings**, add Japanese (see [What you need](#what-you-need)), then
+5. In the setup check, look at the **Text recognition** line: Ukiyomi tests it by reading a sample text (and
+   copies the Snipping Tool's files the first time). If it shows ✗ or !, click **Get Snipping Tool** if it is
+   missing, then **Check again**. On Windows 10, the line asks for Windows' Japanese text recognition instead:
+   click **Install Japanese OCR** (or **Language settings**, see [What you need](#what-you-need)), then
    **Check again**.
 6. Continue with **[First steps](#first-steps)** below.
 
