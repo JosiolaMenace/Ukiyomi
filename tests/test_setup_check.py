@@ -184,10 +184,60 @@ def test_dialog_shows_rows_and_runs_repairs(qtbot=None):
     def make():
         return [Row("x", OK if state["done"] else BAD, "Élément", "détail", [("Réparer", fix)])]
 
+    def settle(dlg):   # the checks run in a background thread: wait for their result
+        import time
+        end = time.monotonic() + 5
+        while dlg.checking and time.monotonic() < end:
+            app.processEvents()
+            time.sleep(0.01)
+        assert not dlg.checking
+
     dlg = SetupDialog(make)
+    assert dlg.findChild(QLabel, "status").text() == "Vérification…"     # shown at once, filled when ready
+    settle(dlg)
     button = next(b for b in dlg.findChildren(QPushButton) if b.text() == "Réparer")
     button.click()
-    app.processEvents()
+    settle(dlg)
     label = dlg.findChild(QLabel, "row_x")
     assert state["done"] and "réparé" in label.text() and dlg.rows[0].state == OK
     assert dlg.windowTitle() == "Ukiyomi — Vérification de l'installation"
+
+
+def test_a_slow_check_does_not_freeze_the_window():
+    import threading
+    import time
+    from PySide6.QtWidgets import QApplication, QLabel
+    app = QApplication.instance() or QApplication([])
+    from ukiyomi.setup_check import Row
+    release = threading.Event()
+
+    def slow():
+        release.wait(5)                       # Anki or a test read taking its time
+        return [Row("x", OK, "Élément", "prêt")]
+
+    start = time.monotonic()
+    dlg = SetupDialog(slow)
+    app.processEvents()
+    assert time.monotonic() - start < 1 and dlg.checking     # the window is there, the check still running
+    release.set()
+    end = time.monotonic() + 5
+    while dlg.checking and time.monotonic() < end:
+        app.processEvents()
+        time.sleep(0.01)
+    assert dlg.findChild(QLabel, "row_x") is not None
+
+
+def test_a_failing_check_is_shown_instead_of_crashing():
+    import time
+    from PySide6.QtWidgets import QApplication, QLabel
+    app = QApplication.instance() or QApplication([])
+
+    def broken():
+        raise OSError("disk on fire")
+
+    dlg = SetupDialog(broken)
+    end = time.monotonic() + 5
+    while dlg.checking and time.monotonic() < end:
+        app.processEvents()
+        time.sleep(0.01)
+    assert dlg.rows[0].state == BAD and "disk on fire" in dlg.findChild(QLabel, "row_error").text()

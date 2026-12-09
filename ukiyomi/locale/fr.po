@@ -3,90 +3,39 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language: fr\n"
 
-msgid "Recommended dictionaries"
-msgstr "Dictionnaires recommandés"
-
-msgid "More options"
-msgstr "Autres options"
-
-msgid "KANJIDIC — kanji readings and meanings"
-msgstr "KANJIDIC — lectures et sens des kanji"
-
-msgid "JMnedict — Japanese proper names (English)"
-msgstr "JMnedict — noms propres japonais (anglais)"
-
-msgid "JMdict — vocabulary with examples"
-msgstr "JMdict — vocabulaire avec exemples"
-
-msgid "JMdict — vocabulary"
-msgstr "JMdict — vocabulaire"
-
-msgid "Import a ZIP file…"
-msgstr "Importer un fichier ZIP…"
-
-msgid "Definition language"
-msgstr "Langue des définitions"
-
-msgid "Choose a recommended vocabulary dictionary to start looking up words offline."
-msgstr "Choisissez un dictionnaire de vocabulaire recommandé pour consulter les mots hors ligne."
-
-msgid "Download ZIP in browser"
-msgstr "Télécharger le ZIP dans le navigateur"
-
-msgid "Download and import"
-msgstr "Télécharger et importer"
-
-msgid "Incomplete download."
-msgstr "Téléchargement incomplet."
-
-msgid "Downloading {file}…"
-msgstr "Téléchargement de {file}…"
-
-msgid "Code copied. Restart Anki after installation."
-msgstr "Code copié. Relancez Anki après l’installation."
-
-msgid "In Anki, open Tools → Add-ons → Get Add-ons, paste 2055492159 and restart Anki."
-msgstr "Dans Anki, ouvrez Outils → Greffons → Acquérir des greffons, collez 2055492159 puis relancez Anki."
-
-msgid "Copy add-on code"
-msgstr "Copier le code du greffon"
-
-msgid "Finish setup"
-msgstr "Terminer la configuration"
-
-#: anki.py:59
+#: anki.py:68
 msgid "Anki does not answer in time: a window open in Anki may be blocking it."
 msgstr "Anki ne répond pas à temps : une fenêtre ouverte dans Anki le bloque peut-être."
 
-#: anki.py:60
+#: anki.py:69
 msgid "Anki is closed: open Anki (with the AnkiConnect add-on) to add cards."
 msgstr "Anki est fermé : ouvrez Anki (avec le module AnkiConnect) pour ajouter des cartes."
 
-#: anki.py:84
+#: anki.py:93
 msgid "Anki deck not found: {deck} — choose the deck in Settings (lantern icon)."
 msgstr "Paquet Anki introuvable : {deck} — choisissez le paquet dans Réglages (icône lanterne)."
 
-#: anki.py:86 anki.py:64 anki.py:66 anki.py:62
+#: anki.py:95 anki.py:73 anki.py:75 anki.py:71
 msgid "Anki: {error}"
 msgstr "Anki : {error}"
 
-#: anki.py:581
+#: anki.py:590
 msgid "No Anki card model is set up in Yomitan."
 msgstr "Aucun modèle de carte Anki n'est configuré dans Yomitan."
 
-#: anki.py:612
+#: anki.py:621
 msgid "Anki did not add the Audio field to the Ukiyomi note type: cards are added without audio. Turn the audio option off and on again to retry."
 msgstr "Anki n'a pas ajouté le champ Audio au type de note Ukiyomi : les cartes sont ajoutées sans audio. Décochez puis recochez l'option audio pour réessayer."
 
-#: anki.py:629
+#: anki.py:638
 msgid "For the audio, Ukiyomi adds an Audio field to the Ukiyomi note type. Anki may ask you to confirm it (a full sync follows): answer in the Anki window."
 msgstr "Pour l'audio, Ukiyomi ajoute un champ Audio au type de note Ukiyomi. Anki peut vous demander de le confirmer (une synchronisation complète suivra) : répondez dans la fenêtre d'Anki."
 
-#: anki.py:731
+#: anki.py:740
 msgid "The built-in dictionary does not find this word."
 msgstr "Le dictionnaire intégré ne trouve pas ce mot."
 
-#: anki.py:732
+#: anki.py:741
 msgid "Yomitan does not find this word."
 msgstr "Yomitan ne trouve pas ce mot."
 
@@ -110,167 +59,167 @@ msgstr "✓ Dictionnaire intégré"
 msgid "✗ No dictionary imported: see Settings"
 msgstr "✗ Aucun dictionnaire importé : voir les Réglages"
 
-#: app.py:331
+#: app.py:337
 msgid "Shortcut(s) already taken by another program: {keys}. Change them in Settings (lantern icon)."
 msgstr "Raccourci(s) déjà pris par un autre programme : {keys}. Changez-les dans Réglages (icône lanterne)."
 
-#: app.py:334 app.py:940 setup_check.py:111
+#: app.py:340 app.py:956 setup_check.py:122
 msgid "{key} + hover"
 msgstr "{key} + survol"
 
-#: app.py:335 setup_check.py:112
+#: app.py:341 setup_check.py:123
 msgid "hover"
 msgstr "survol"
 
-#: app.py:336
+#: app.py:342
 msgid "Ready. {read}: read ({mode}). {how}: look up. {close}: close."
 msgstr "Prêt. {read} : lire ({mode}). {how} : chercher. {close} : fermer."
 
-#: app.py:425 app.py:486
+#: app.py:431 app.py:492
 msgid "Captured area"
 msgstr "Zone lue"
 
-#: app.py:431
+#: app.py:437
 msgid "Setup check…"
 msgstr "Vérifier l'installation…"
 
-#: app.py:432
+#: app.py:438
 msgid "Copy the diagnostic (for a bug report)"
 msgstr "Copier le diagnostic (pour signaler un problème)"
 
-#: app.py:433
+#: app.py:439
 msgid "Settings…"
 msgstr "Réglages…"
 
-#: app.py:434 config.py:47
+#: app.py:440 config.py:47
 msgid "Close the overlay"
 msgstr "Fermer le calque"
 
-#: app.py:436
+#: app.py:442
 msgid "Quit"
 msgstr "Quitter"
 
-#: app.py:460
+#: app.py:466
 msgid "Mouse on the overlay"
 msgstr "Souris sur le calque"
 
-#: app.py:462
+#: app.py:468
 msgid "While reading, the game or program underneath no longer sees the mouse"
 msgstr "Pendant la lecture, le jeu ou le logiciel dessous ne voit plus la souris"
 
-#: app.py:477
+#: app.py:483
 msgid "Mouse return"
 msgstr "Retour de la souris"
 
-#: app.py:492
+#: app.py:498
 msgid "Connections"
 msgstr "Connexions"
 
-#: app.py:499
+#: app.py:505
 msgid "Lookup key"
 msgstr "Touche pour chercher"
 
-#: app.py:570
+#: app.py:576
 msgid "Read the screen ({key})"
 msgstr "Lire l'écran ({key})"
 
-#: app.py:571
+#: app.py:577
 msgid "Choose the fixed area… ({key})"
 msgstr "Choisir la zone fixe… ({key})"
 
-#: app.py:580
+#: app.py:586
 msgid "  (used to copy)"
 msgstr "  (sert à copier)"
 
-#: app.py:587
+#: app.py:593
 msgid "Ukiyomi — {key}: read ({mode})"
 msgstr "Ukiyomi — {key} : lire ({mode})"
 
-#: app.py:652
+#: app.py:658
 msgid "Fixed area saved ({w} × {h}). {key} will now read this area; change the mode from the icon (Captured area)."
 msgstr "Zone fixe enregistrée ({w} × {h}). {key} lira désormais cette zone ; changez de mode depuis l'icône (Zone lue)."
 
-#: app.py:677
+#: app.py:683
 msgid "Diagnostic copied: paste it into your bug report (it contains no text you read)."
 msgstr "Diagnostic copié : collez-le dans votre signalement (il ne contient aucun texte lu)."
 
-#: app.py:794
+#: app.py:809
 msgid "Opening at login not changed: {error}"
 msgstr "Ouverture à la connexion non modifiée : {error}"
 
-#: app.py:795
+#: app.py:810
 msgid "Start with Windows not changed: {error}"
 msgstr "Démarrage automatique non modifié : {error}"
 
-#: app.py:803
+#: app.py:818
 msgid "Shortcut(s) already taken: {keys}. Previous shortcuts restored."
 msgstr "Raccourci(s) déjà pris : {keys}. Anciens raccourcis rétablis."
 
-#: app.py:820
+#: app.py:835
 msgid "Text recognition is not available: {error}"
 msgstr "La reconnaissance de texte n'est pas disponible : {error}"
 
-#: app.py:885
+#: app.py:901
 msgid "Reading the screen…"
 msgstr "Lecture de l'écran…"
 
-#: app.py:919
+#: app.py:935
 msgid "Could not read the screen: {error}"
 msgstr "Échec de la lecture de l'écran : {error}"
 
-#: app.py:941
+#: app.py:957
 msgid "Hover"
 msgstr "Survol"
 
-#: app.py:942
+#: app.py:958
 msgid "{key} + drag: copy · "
 msgstr "{key} + glisser : copier · "
 
-#: app.py:943
+#: app.py:959
 msgid "{n} characters read · {how} to look up · {copy}{anki}: Anki · {close} to close"
 msgstr "{n} caractères lus · {how} pour chercher · {copy}{anki} : Anki · {close} pour fermer"
 
-#: app.py:948
+#: app.py:964
 msgid "No text found"
 msgstr "Aucun texte trouvé"
 
-#: app.py:981
+#: app.py:997
 msgid "{key} or scroll"
 msgstr "{key} ou défilement"
 
-#: app.py:1275 app.py:1168
+#: app.py:1291 app.py:1184
 msgid "Copied: {text}"
 msgstr "Copié : {text}"
 
-#: app.py:1430
+#: app.py:1446
 msgid "No shorter word"
 msgstr "Pas de mot plus court"
 
-#: app.py:1430
+#: app.py:1446
 msgid "No longer word"
 msgstr "Pas de mot plus long"
 
-#: app.py:1556
+#: app.py:1572
 msgid "No recording of this word on JapanesePod101."
 msgstr "Pas d'enregistrement de ce mot sur JapanesePod101."
 
-#: app.py:1558
+#: app.py:1574
 msgid "JapanesePod101 does not answer: check the Internet connection."
 msgstr "JapanesePod101 ne répond pas : vérifiez la connexion Internet."
 
-#: app.py:1560
+#: app.py:1576
 msgid "The pronunciation could not be played."
 msgstr "La prononciation n'a pas pu être jouée."
 
-#: app.py:1591
+#: app.py:1607
 msgid "This note is no longer in Anki."
 msgstr "Cette note n'est plus dans Anki."
 
-#: app.py:1893
+#: app.py:1909
 msgid "Ukiyomi is already running: its icon (a lantern) is in the menu bar."
 msgstr "Ukiyomi est déjà lancé : son icône (une lanterne) est dans la barre des menus."
 
-#: app.py:1894
+#: app.py:1910
 msgid "Ukiyomi is already running: its icon (a lantern) is next to the clock."
 msgstr "Ukiyomi est déjà lancé : son icône (une lanterne) est près de l'horloge."
 
@@ -342,43 +291,91 @@ msgstr "Yomitan (navigateur)"
 msgid "Built-in (offline)"
 msgstr "Intégré (hors ligne)"
 
-#: dictionary/local.py:86 dictionary/local.py:224
+#: dictionary/local.py:126 dictionary/local.py:264
 msgid "No dictionary is imported yet: import one in the settings (a Yomitan .zip file, such as Jitendex)."
 msgstr "Aucun dictionnaire n'est encore importé : importez-en un dans les réglages (un fichier .zip de Yomitan, comme Jitendex)."
 
-#: dictionary/local.py:97
+#: dictionary/local.py:137
 msgid "The built-in dictionary failed: {error}"
 msgstr "Le dictionnaire intégré a échoué : {error}"
 
-#: dictionary_ui.py:27
+#: dictionary_ui.py:30
 msgid "{file}: not imported ({error})"
 msgstr "{file} : pas importé ({error})"
 
-#: dictionary_ui.py:29
+#: dictionary_ui.py:32
 msgid "{title}: imported"
 msgstr "{title} : importé"
 
-#: dictionary_ui.py:38 dictionary_ui.py:49
+#: dictionary_ui.py:43
+msgid "JMdict — vocabulary"
+msgstr "JMdict — vocabulaire"
+
+#: dictionary_ui.py:45
+msgid "JMdict — vocabulary with examples"
+msgstr "JMdict — vocabulaire avec exemples"
+
+#: dictionary_ui.py:47
+msgid "KANJIDIC — kanji readings and meanings"
+msgstr "KANJIDIC — lectures et sens des kanji"
+
+#: dictionary_ui.py:48
+msgid "JMnedict — Japanese proper names (English)"
+msgstr "JMnedict — noms propres japonais (anglais)"
+
+#: dictionary_ui.py:57 setup_check.py:70
+msgid "Recommended dictionaries"
+msgstr "Dictionnaires recommandés"
+
+#: dictionary_ui.py:65
+msgid "Definition language"
+msgstr "Langue des définitions"
+
+#: dictionary_ui.py:66 settings_ui.py:124
+msgid "Dictionary"
+msgstr "Dictionnaire"
+
+#: dictionary_ui.py:76
+msgid "Download and import"
+msgstr "Télécharger et importer"
+
+#: dictionary_ui.py:81
+msgid "More options"
+msgstr "Autres options"
+
+#: dictionary_ui.py:85
+msgid "Download ZIP in browser"
+msgstr "Télécharger le ZIP dans le navigateur"
+
+#: dictionary_ui.py:106
+msgid "Downloading {file}…"
+msgstr "Téléchargement de {file}…"
+
+#: dictionary_ui.py:108
+msgid "Incomplete download."
+msgstr "Téléchargement incomplet."
+
+#: dictionary_ui.py:116 dictionary_ui.py:134
 msgid "Import Yomitan dictionaries"
 msgstr "Importer des dictionnaires Yomitan"
 
-#: dictionary_ui.py:39
+#: dictionary_ui.py:117
 msgid "Yomitan dictionaries (*.zip)"
 msgstr "Dictionnaires Yomitan (*.zip)"
 
-#: dictionary_ui.py:48
+#: dictionary_ui.py:133
 msgid "Importing…"
 msgstr "Import en cours…"
 
-#: dictionary_ui.py:56
+#: dictionary_ui.py:155
 msgid "Importing {file}…"
 msgstr "Import de {file}…"
 
-#: dictionary_ui.py:69
+#: dictionary_ui.py:163
 msgid "Import failed: {error}"
 msgstr "L'import a échoué : {error}"
 
-#: engines.py:67
+#: engines.py:76
 msgid "The {engine} engine is not available (see the messages above)."
 msgstr "Le moteur {engine} n'est pas disponible (voir les messages ci-dessus)."
 
@@ -418,11 +415,11 @@ msgstr "Autoriser l'accès à l'écran"
 msgid "Ready (Live Text of macOS)."
 msgstr "Prête (Texte en direct de macOS)."
 
-#: native/macos/ocr.py:993 native/macos/ocr.py:990 native/macos/ocr.py:992 native/windows/ocr.py:235 native/windows/ocr.py:212 native/windows/ocr.py:218 native/windows/ocr.py:215
+#: native/macos/ocr.py:993 native/macos/ocr.py:990 native/macos/ocr.py:992 native/windows/ocr.py:275 native/windows/ocr.py:266
 msgid "Text recognition"
 msgstr "Reconnaissance de texte"
 
-#: native/macos/system.py:100
+#: native/macos/system.py:101
 msgid "Ukiyomi may not see the content of the windows: in System Settings › Privacy & Security › Screen & System Audio Recording, turn on Ukiyomi (or add it with +), then restart Ukiyomi."
 msgstr "Ukiyomi n'a pas le droit de voir le contenu des fenêtres : dans Réglages Système › Confidentialité et sécurité › Enregistrement de l'écran et de l'audio système, activez Ukiyomi (ou ajoutez-le avec +), puis relancez Ukiyomi."
 
@@ -434,49 +431,73 @@ msgstr "Ukiyomi : lire le japonais à l'écran (Alt+S)"
 msgid "Warning"
 msgstr "Attention"
 
-#: native/windows/ocr.py:42
+#: native/windows/ocr.py:43
 msgid "The Snipping Tool reads text only on Windows 11."
 msgstr "L'Outil Capture ne lit le texte que sous Windows 11."
 
-#: native/windows/ocr.py:50
+#: native/windows/ocr.py:51
 msgid "Snipping Tool not found ({error})"
 msgstr "Outil Capture introuvable ({error})"
 
-#: native/windows/ocr.py:53
+#: native/windows/ocr.py:54
 msgid "Ukiyomi reads the screen with the text recognition of Windows' Snipping Tool, which is not installed: install “Snipping Tool” from the Microsoft Store, then restart Ukiyomi."
 msgstr "Ukiyomi lit l'écran avec la reconnaissance de texte de l'Outil Capture de Windows, qui n'est pas installé : installez « Outil Capture » depuis le Microsoft Store, puis relancez Ukiyomi."
 
-#: native/windows/ocr.py:56
+#: native/windows/ocr.py:57
 msgid "This version of Snipping Tool has no text recognition yet: update it in the Microsoft Store (Library › Get updates), then restart Ukiyomi."
 msgstr "Cette version de l'Outil Capture n'a pas encore la reconnaissance de texte : mettez-la à jour dans le Microsoft Store (Bibliothèque › Obtenir les mises à jour), puis relancez Ukiyomi."
 
-#: native/windows/ocr.py:63
+#: native/windows/ocr.py:64
 msgid "The files of Snipping Tool could not be copied: {error}"
 msgstr "Les fichiers de l'Outil Capture n'ont pas pu être copiés : {error}"
 
-#: native/windows/ocr.py:80
+#: native/windows/ocr.py:85
 msgid "OneOCR could not start: {error}"
 msgstr "OneOCR n'a pas pu démarrer : {error}"
 
-#: native/windows/ocr.py:118
+#: native/windows/ocr.py:123
 msgid "Windows text recognition is not available ({error})."
 msgstr "La reconnaissance de texte de Windows n'est pas disponible ({error})."
 
-#: native/windows/ocr.py:120
+#: native/windows/ocr.py:125
 msgid "Windows' Japanese text recognition is not installed: in Windows settings, add the Japanese language with its “Optical character recognition” feature."
 msgstr "La reconnaissance de texte japonais de Windows n'est pas installée : dans les paramètres de Windows, ajoutez la langue japonaise avec sa fonctionnalité « Reconnaissance optique de caractères »."
 
-#: native/windows/ocr.py:201
+#: native/windows/ocr.py:208
+msgid "The OCR test text was not recognized."
+msgstr "Le moteur n’a pas reconnu le texte de test."
+
+#: native/windows/ocr.py:220
+msgid "Installing Japanese OCR…"
+msgstr "Installation de l’OCR japonais…"
+
+#: native/windows/ocr.py:235
+msgid "Restart Windows to finish installing Japanese OCR."
+msgstr "Redémarrez Windows pour terminer l’installation de l’OCR japonais."
+
+#: native/windows/ocr.py:237
+msgid "Installation failed or was cancelled (code {code})."
+msgstr "Installation annulée ou en échec (code {code})."
+
+#: native/windows/ocr.py:252
 msgid "Using Windows' text recognition, which is less accurate. For better results, install Snipping Tool from the Microsoft Store, then restart Ukiyomi."
 msgstr "Ukiyomi utilise la reconnaissance de texte de Windows, moins précise. Pour de meilleurs résultats, installez l'Outil Capture depuis le Microsoft Store, puis relancez Ukiyomi."
 
-#: native/windows/ocr.py:222
-msgid "Language settings"
-msgstr "Paramètres de langue"
-
-#: native/windows/ocr.py:237
+#: native/windows/ocr.py:268
 msgid "Get Snipping Tool"
 msgstr "Obtenir l'Outil Capture"
+
+#: native/windows/ocr.py:270
+msgid "Japanese Windows OCR"
+msgstr "OCR japonais de Windows"
+
+#: native/windows/ocr.py:272
+msgid "Install Japanese OCR"
+msgstr "Installer l’OCR japonais"
+
+#: native/windows/ocr.py:273
+msgid "Language settings"
+msgstr "Paramètres de langue"
 
 #: picker.py:109
 msgid "Draw the area to read (for example the dialogue box) · Esc or right-click to cancel"
@@ -521,10 +542,6 @@ msgstr "Lecture"
 #: settings_ui.py:123
 msgid "Mouse"
 msgstr "Souris"
-
-#: settings_ui.py:124
-msgid "Dictionary"
-msgstr "Dictionnaire"
 
 #: settings_ui.py:125 settings_ui.py:476
 msgid "Card"
@@ -730,7 +747,7 @@ msgstr "Yomitan : l'extension du navigateur, qui doit rester ouvert. Intégré :
 msgid "Source of the words"
 msgstr "Source des mots"
 
-#: settings_ui.py:321 setup_check.py:72
+#: settings_ui.py:321 setup_check.py:76
 msgid "The built-in dictionary cannot be read: {error}"
 msgstr "Le dictionnaire intégré est illisible : {error}"
 
@@ -942,89 +959,121 @@ msgstr "Touches identiques"
 msgid "The key to copy must be different from the key to look up."
 msgstr "La touche pour copier doit être différente de celle pour chercher."
 
-#: setup_check.py:45
+#: setup_check.py:46
 msgid "The browser is open and Yomitan's API answers."
 msgstr "Le navigateur est ouvert et l'API Yomitan répond."
 
-#: setup_check.py:51
+#: setup_check.py:52
 msgid "The bridge could not be installed: {error}"
 msgstr "Le pont n'a pas pu être installé : {error}"
 
-#: setup_check.py:52
+#: setup_check.py:53
 msgid "Bridge installed. Restart your browser, then check “Enable Yomitan API” in Yomitan's settings."
 msgstr "Pont installé. Relancez le navigateur, puis cochez « Enable Yomitan API » dans les paramètres de Yomitan."
 
-#: setup_check.py:54
+#: setup_check.py:55
 msgid "Get Yomitan"
 msgstr "Obtenir Yomitan"
 
-#: setup_check.py:57
+#: setup_check.py:58
 msgid "The bridge is installed, but Yomitan's API does not answer: open your browser, and in Yomitan's settings check “Enable Yomitan API”."
 msgstr "Le pont est installé, mais l'API Yomitan ne répond pas : ouvrez le navigateur et, dans les paramètres de Yomitan, cochez « Enable Yomitan API »."
 
-#: setup_check.py:59
+#: setup_check.py:60
 msgid "Reinstall the bridge"
 msgstr "Réinstaller le pont"
 
-#: setup_check.py:61
+#: setup_check.py:62
 msgid "Ukiyomi looks words up with the Yomitan extension of your browser, through a small bridge that is not installed yet (Firefox, Zen, Chrome, Edge, Brave)."
 msgstr "Ukiyomi cherche les mots avec l'extension Yomitan du navigateur, par un petit pont qui n'est pas encore installé (Firefox, Zen, Chrome, Edge, Brave)."
 
-#: setup_check.py:63
+#: setup_check.py:64
 msgid "Install the bridge"
 msgstr "Installer le pont"
 
-#: setup_check.py:81 setup_check.py:76 setup_check.py:72
+#: setup_check.py:72 setup_check.py:287
+msgid "Import a ZIP file…"
+msgstr "Importer un fichier ZIP…"
+
+#: setup_check.py:81
+msgid "Choose a recommended vocabulary dictionary to start looking up words offline."
+msgstr "Choisissez un dictionnaire de vocabulaire recommandé pour consulter les mots hors ligne."
+
+#: setup_check.py:84 setup_check.py:80 setup_check.py:76
 msgid "Dictionaries"
 msgstr "Dictionnaires"
 
-#: setup_check.py:82
+#: setup_check.py:85
 msgid "{count} imported: {names}. Words are looked up without the browser."
 msgstr "{count} importés : {names}. Les mots sont cherchés sans le navigateur."
 
-#: setup_check.py:90
+#: setup_check.py:99
+msgid "Code copied. Restart Anki after installation."
+msgstr "Code copié. Relancez Anki après l’installation."
+
+#: setup_check.py:102
+msgid "In Anki, open Tools → Add-ons → Get Add-ons, paste 2055492159 and restart Anki."
+msgstr "Dans Anki, ouvrez Outils → Greffons → Acquérir des greffons, collez 2055492159 puis relancez Anki."
+
+#: setup_check.py:103 setup_check.py:222
+msgid "Copy add-on code"
+msgstr "Copier le code du greffon"
+
+#: setup_check.py:103
 msgid "Get AnkiConnect"
 msgstr "Obtenir AnkiConnect"
 
-#: setup_check.py:95
+#: setup_check.py:106
 msgid "Anki and AnkiConnect answer; the “{model}” note type is ready."
 msgstr "Anki et AnkiConnect répondent ; le type de note « {model} » est prêt."
 
-#: setup_check.py:104 setup_check.py:88 setup_check.py:94
+#: setup_check.py:115 setup_check.py:101 setup_check.py:105
 msgid "Anki (optional)"
 msgstr "Anki (facultatif)"
 
-#: setup_check.py:105
+#: setup_check.py:116
 msgid "Anki answers; the “Ukiyomi” note type will be created at the first card, or now."
 msgstr "Anki répond ; le type de note « Ukiyomi » sera créé à la première carte, ou dès maintenant."
 
-#: setup_check.py:106
+#: setup_check.py:117
 msgid "Create the note type"
 msgstr "Créer le type de note"
 
-#: setup_check.py:113
+#: setup_check.py:124
 msgid "Read the screen: {read} · Look up: {look} · Add to Anki: {anki} · Close: {close}"
 msgstr "Lire l'écran : {read} · Chercher : {look} · Ajouter à Anki : {anki} · Fermer : {close}"
 
-#: setup_check.py:121
+#: setup_check.py:132
 msgid "Keys"
 msgstr "Touches"
 
-#: setup_check.py:121
+#: setup_check.py:132
 msgid "Change…"
 msgstr "Modifier…"
 
-#: setup_check.py:162
+#: setup_check.py:184
 msgid "Ukiyomi — Setup check"
 msgstr "Ukiyomi — Vérification de l'installation"
 
-#: setup_check.py:168
+#: setup_check.py:196
 msgid "Ukiyomi needs these pieces. Each one can be repaired from here."
 msgstr "Ukiyomi a besoin de ces éléments. Chacun peut être réparé d'ici."
 
-#: setup_check.py:171
+#: setup_check.py:201
 msgid "Check again"
 msgstr "Vérifier à nouveau"
+
+#: setup_check.py:203
+msgid "Finish setup"
+msgstr "Terminer la configuration"
+
+#: setup_check.py:245
+msgid "Checking…"
+msgstr "Vérification…"
+
+#: setup_check.py:252
+msgid "Setup check"
+msgstr "Vérification de l'installation"
 
 #: yomitan.py:45
 msgid "Yomitan does not answer in time: the browser may be busy. Try again."
@@ -1041,21 +1090,3 @@ msgstr "L'API Yomitan a répondu par une erreur ({error})."
 #: yomitan.py:66
 msgid "Yomitan's API sent an unreadable answer: {error}"
 msgstr "L'API Yomitan a envoyé une réponse illisible : {error}"
-
-msgid "The OCR test text was not recognized."
-msgstr "Le moteur n’a pas reconnu le texte de test."
-
-msgid "Installing Japanese OCR…"
-msgstr "Installation de l’OCR japonais…"
-
-msgid "Restart Windows to finish installing Japanese OCR."
-msgstr "Redémarrez Windows pour terminer l’installation de l’OCR japonais."
-
-msgid "Installation failed or was cancelled (code {code})."
-msgstr "Installation annulée ou en échec (code {code})."
-
-msgid "Japanese Windows OCR"
-msgstr "OCR japonais de Windows"
-
-msgid "Install Japanese OCR"
-msgstr "Installer l’OCR japonais"

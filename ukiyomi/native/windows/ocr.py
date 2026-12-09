@@ -10,6 +10,7 @@ import os
 import shutil
 import subprocess
 import sys
+import threading
 from pathlib import Path
 from typing import Optional
 
@@ -67,17 +68,21 @@ def _quad(r: dict) -> Box:
     return Box.from_quad(r["x1"], r["y1"], r["x2"], r["y2"], r["x3"], r["y3"], r["x4"], r["y4"])
 
 
+_ONEOCR_START = threading.Lock()
+
+
 class OneOcrEngine:
     name = "oneocr"
     MIN_SIDE = 50  # OneOCR refuses smaller images
 
     def __init__(self) -> None:
-        ensure_oneocr_files()
-        import oneocr
-        try:
-            self._engine = oneocr.OcrEngine()
-        except Exception as e:  # noqa: BLE001
-            raise EngineStartError(tr("OneOCR could not start: {error}").format(error=e)) from e
+        with _ONEOCR_START:   # one start at a time (the reading engine, the setup check's test)
+            ensure_oneocr_files()
+            import oneocr
+            try:
+                self._engine = oneocr.OcrEngine()
+            except Exception as e:  # noqa: BLE001
+                raise EngineStartError(tr("OneOCR could not start: {error}").format(error=e)) from e
 
     def recognize(self, image: Image.Image) -> list[RawLine]:
         img = image.convert("RGB") if image.mode != "RGB" else image
