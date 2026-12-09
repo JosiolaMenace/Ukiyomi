@@ -13,7 +13,7 @@ import html
 import re
 from typing import Optional
 
-from .i18n import current_language
+from .i18n import N_, current_language, tr
 from .jlpt import JlptIndex, default_index
 from .kanji import is_own_kanji, section_html
 from .yomitan import Example, Sense, extract_senses, frequency_rank, inflection_rules, word_tags
@@ -30,6 +30,38 @@ LANGUAGE_DICTS = {code: re.compile(pattern, re.I) for code, pattern in {
     "it": r"italian|italiano|\(it\)", "pt": r"portuguese|português|portugues|\(pt\)", "nl": r"dutch|nederlands|\(nl\)",
     "ru": r"russian|русский|\(ru\)", "sv": r"swedish|svenska|\(sv\)", "hu": r"hungarian|magyar|\(hu\)",
 }.items()}
+
+
+# Conjugation rules found by the deinflection (Yomitan's names), shown briefly on the card: 読んだ ← past
+INFLECTION_LABELS = {
+    "-た": N_("past"), "negative": N_("negative"), "volitional": N_("volitional"),
+    "volitional slang": N_("volitional (casual)"), "-まい": N_("negative volitional"),
+    "-ます": N_("polite"), "-て": N_("te-form"), "-ば": N_("conditional (-ba)"),
+    "-ゃ": N_("conditional (casual)"), "-たら": N_("conditional (-tara)"), "-たり": N_("listing (-tari)"),
+    "-たい": N_("wanting to"), "-そう": N_("looks like"), "-すぎる": N_("too much"), "-過ぎる": N_("too much"),
+    "potential": N_("potential"), "passive": N_("passive"), "potential or passive": N_("potential or passive"),
+    "causative": N_("causative"), "short causative": N_("causative (short)"), "imperative": N_("imperative"),
+    "imperative negative slang": N_("negative imperative (casual)"), "-なさい": N_("polite command"),
+    "continuative": N_("stem"), "-ちゃう": N_("completed (casual)"), "-ちまう": N_("completed (casual)"),
+    "-しまう": N_("completed"), "-ちゃ": N_("-te wa (casual)"), "-おく": N_("done in advance"),
+    "-いる": N_("ongoing"), "-ず": N_("without"), "-ぬ": N_("negative (literary)"), "-ん": N_("negative (casual)"),
+    "-ざる": N_("negative (literary)"), "-ねば": N_("must"), "-んばかり": N_("as if about to"),
+    "-んとする": N_("about to"), "-む": N_("volitional (archaic)"), "-く": N_("adverb"), "-さ": N_("noun (-sa)"),
+    "-げ": N_("seeming"), "-がる": N_("showing signs of"), "-やがる": N_("contemptuous"),
+    "-やしない": N_("emphatic negative"), "-やしません": N_("emphatic negative"), "-え": N_("imperative (casual)"),
+    "n-slang": N_("casual"), "kansai-ben": N_("Kansai dialect"), "-き": N_("attributive (archaic)"),
+    "-ふ": N_("archaic"),
+}
+
+
+def inflection_text(rules: list[str]) -> str:
+    """"past · negative": the rules from the dictionary form to the form read, each named once in a row."""
+    out: list[str] = []
+    for name in rules:
+        label = tr(INFLECTION_LABELS[name]) if name in INFLECTION_LABELS else name
+        if not out or out[-1] != label:
+            out.append(label)
+    return " · ".join(out)
 
 
 def dictionary_language(name: str) -> str:
@@ -279,7 +311,7 @@ def card_html(entries: list[dict], jlpt: Optional[JlptIndex] = None,
                  f"{right}</tr></table></td></tr></table>")
     rules = inflection_rules(e)
     if original and original != term:
-        chain = " · ".join(rules) if rules else ""
+        chain = inflection_text(rules) if rules else ""
         parts.append(f"<div class='infl'>{html.escape(original)}"
                      f"{' ← ' + html.escape(chain) if chain else ''}</div>")
     if kanji:  # readings of the word's kanji (opened by a click on a kanji)

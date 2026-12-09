@@ -108,7 +108,7 @@ def test_minimal_card_order_and_content():
                              {"dictionary": "JMdict (French) [2025-03-17]", "entries": ["se <nourrir>"]}]}
     other = {"headwords": [{"term": "食", "reading": "しょく"}], "definitions": []}
     h = card_html([entry, other])
-    order = [h.index(x) for x in ["食べる", "news13k", "BCCWJ 199", "食べた ← -た", "to eat; to dine; to feed; …",
+    order = [h.index(x) for x in ["食べる", "news13k", "BCCWJ 199", "食べた ← passé", "to eat; to dine; to feed; …",
                                   "You should eat more fruit.", "manger · se &lt;nourrir&gt;", "食 しょく"]]
     assert order == sorted(order)
     assert "[1]" not in h and "くだ" not in h  # neither source reference nor furigana in the example

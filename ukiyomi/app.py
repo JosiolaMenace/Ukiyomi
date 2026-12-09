@@ -884,7 +884,7 @@ class App:
     def _close_by_click(self) -> None:
         """A click outside the card closed the overlay; with the option, the same area is read again a moment
         later (visual novels: the click has shown the next line)."""
-        rect = self.cap_rect
+        rect = getattr(self, "cap_rect", None)
         self.close_overlay()
         if self.s.click_reread_s and rect and rect[2] > 0:
             self._click_reread_rect = tuple(rect)
