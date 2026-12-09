@@ -474,6 +474,13 @@ class SettingsDialog(QDialog):
         looks.addRow(tr("Background opacity:"), opacity_row)
         looks.addRow(tr("Meanings shown:"), self.card_senses)
         looks.addRow(tr("Theme:"), self.card_theme)
+        self.card_reset = QPushButton(tr("Default appearance"))
+        self.card_reset.setToolTip(tr("Text size, width, opacity, meanings and theme as they were at first."))
+        self.card_reset.clicked.connect(self._reset_card_looks)
+        reset_row = QHBoxLayout()
+        reset_row.addStretch(1)
+        reset_row.addWidget(self.card_reset)
+        looks.addRow(reset_row)
         looks.addRow(self._card_preview())
         form = QFormLayout()
         form.addRow(tr("Dictionary for the meanings:"), self.main_dict)
@@ -637,6 +644,15 @@ class SettingsDialog(QDialog):
         col.addWidget(QLabel(tr("Preview:")))
         col.addWidget(self.preview_area)
         return box
+
+    def _reset_card_looks(self) -> None:
+        """Appearance of the card back to the defaults (as before these settings existed); taken with OK or Apply."""
+        d = Settings()
+        self.card_scale.setValue(d.card_scale)
+        self.card_width.setValue(d.card_width)
+        self.card_opacity.setValue(d.card_opacity)
+        self.card_senses.setCurrentIndex(max(self.card_senses.findData(d.card_senses), 0))
+        self.card_theme.setCurrentIndex(max(self.card_theme.findData(d.card_theme), 0))
 
     def _update_preview(self) -> None:
         from .card import card_html

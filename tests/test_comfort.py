@@ -181,6 +181,14 @@ def test_card_appearance_width_opacity_and_meanings(tmp_path):
     dlg.card_width.setValue(150)
     dlg.card_senses.setCurrentIndex(dlg.card_senses.findData(1))
     assert dlg.preview.width() == round(POPUP_WIDTH * 1.5) and "to live on" not in dlg.preview.html  # live preview
+    dlg.card_theme.setCurrentIndex(dlg.card_theme.findData("light"))
+    dlg.card_reset.click()                                                 # back to the original look
+    assert (dlg.card_scale.value(), dlg.card_width.value(), dlg.card_opacity.value(),
+            dlg.card_senses.currentData(), dlg.card_theme.currentData()) == (100, 100, 100, 3, "dark")
+    assert dlg.preview.width() == POPUP_WIDTH
+    dlg.card_width.setValue(120)
+    dlg.card_opacity.setValue(80)
+    dlg.card_senses.setCurrentIndex(dlg.card_senses.findData(5))
     path = tmp_path / "s.json"
     path.write_text('{"card_width": 33, "card_opacity": 80, "card_senses": 9}', encoding="utf-8")
     s = Settings.load(path)

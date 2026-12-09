@@ -727,7 +727,7 @@ msgstr "Lecture"
 msgid "Mouse"
 msgstr "Souris"
 
-#: settings_ui.py:138 settings_ui.py:518
+#: settings_ui.py:138 settings_ui.py:525
 msgid "Card"
 msgstr "Fiche"
 
@@ -1051,147 +1051,155 @@ msgstr "Sens affichés :"
 msgid "Theme:"
 msgstr "Thème :"
 
-#: settings_ui.py:479
+#: settings_ui.py:477
+msgid "Default appearance"
+msgstr "Apparence par défaut"
+
+#: settings_ui.py:478
+msgid "Text size, width, opacity, meanings and theme as they were at first."
+msgstr "Taille du texte, largeur, opacité, sens et thème comme à l'origine."
+
+#: settings_ui.py:486
 msgid "Dictionary for the meanings:"
 msgstr "Dictionnaire des sens :"
 
-#: settings_ui.py:480
+#: settings_ui.py:487
 msgid "Second language line:"
 msgstr "Ligne en seconde langue :"
 
-#: settings_ui.py:481
+#: settings_ui.py:488
 msgid "No dictionary imported yet (Dictionary tab)."
 msgstr "Aucun dictionnaire importé pour l'instant (onglet Dictionnaire)."
 
-#: settings_ui.py:483
+#: settings_ui.py:490
 msgid "Incomplete list: the browser (Yomitan API) is closed."
 msgstr "Liste incomplète : le navigateur (API Yomitan) est fermé."
 
-#: settings_ui.py:484
+#: settings_ui.py:491
 msgid "The card and the Anki cards created by Ukiyomi use these dictionaries; if the chosen dictionary does not know the word, the automatic choice takes over."
 msgstr "La fiche et les cartes Anki créées par Ukiyomi utilisent ces dictionnaires ; si le dictionnaire choisi ne connaît pas le mot, le choix automatique prend le relais."
 
-#: settings_ui.py:489
+#: settings_ui.py:496
 msgid "Appearance"
 msgstr "Apparence"
 
-#: settings_ui.py:489
+#: settings_ui.py:496
 msgid "Content"
 msgstr "Contenu"
 
-#: settings_ui.py:499
+#: settings_ui.py:506
 msgid "Read the screen:"
 msgstr "Lire l'écran :"
 
-#: settings_ui.py:500
+#: settings_ui.py:507
 msgid "Choose the fixed area:"
 msgstr "Choisir la zone fixe :"
 
-#: settings_ui.py:502
+#: settings_ui.py:509
 msgid "Add the word to Anki:"
 msgstr "Ajouter le mot à Anki :"
 
-#: settings_ui.py:503
+#: settings_ui.py:510
 msgid "Card: shorten the word:"
 msgstr "Fiche : raccourcir le mot :"
 
-#: settings_ui.py:504
+#: settings_ui.py:511
 msgid "Card: lengthen the word:"
 msgstr "Fiche : rallonger le mot :"
 
-#: settings_ui.py:507
+#: settings_ui.py:514
 msgid "To change a shortcut: click in the field, then press the key combination you want. Shorten / lengthen follow the lookup key (Reading tab): {shift_k} becomes {ctrl_k} if you look up with {ctrl}, and {k} alone with simple hover; they are only taken while a card is shown, like the wheel. Emptied field (cross): no shortcut, for example if these keys are already used in a game (the wheel stays)."
 msgstr "Pour changer un raccourci : cliquez dans le champ puis appuyez sur la combinaison voulue. Raccourcir / rallonger suivent la touche de recherche (onglet Lecture) : {shift_k} devient {ctrl_k} si vous cherchez avec {ctrl}, et {k} tout seul en simple survol ; ils ne sont pris que pendant qu'une fiche est affichée, comme la molette. Champ vidé (croix) : pas de raccourci, par exemple si ces touches servent déjà dans un jeu (la molette reste)."
 
-#: settings_ui.py:513
+#: settings_ui.py:520
 msgid "To change a shortcut: click in the field, then press the key combination you want. Shorten / lengthen follow the lookup key (Reading tab): {shift_k} becomes {ctrl_k} if you look up with {ctrl}, and {k} alone with simple hover; they are only taken while a card is shown. Emptied field (cross): no shortcut."
 msgstr "Pour changer un raccourci : cliquez dans le champ puis appuyez sur la combinaison voulue. Raccourcir / rallonger suivent la touche de recherche (onglet Lecture) : {shift_k} devient {ctrl_k} si vous cherchez avec {ctrl}, et {k} tout seul en simple survol ; ils ne sont pris que pendant qu'une fiche est affichée. Champ vidé (croix) : pas de raccourci."
 
-#: settings_ui.py:518
+#: settings_ui.py:525
 msgid "Screen"
 msgstr "Écran"
 
-#: settings_ui.py:523
+#: settings_ui.py:530
 msgid "Ukiyomi — minimal card with kanji (recommended)"
 msgstr "Ukiyomi — carte minimaliste avec kanji (recommandé)"
 
-#: settings_ui.py:528
+#: settings_ui.py:535
 msgid "Yomitan card model “{name}”"
 msgstr "Modèle Yomitan « {name} »"
 
-#: settings_ui.py:532
+#: settings_ui.py:539
 msgid "(deck of the Yomitan card model)"
 msgstr "(paquet du modèle Yomitan)"
 
-#: settings_ui.py:546
+#: settings_ui.py:553
 msgid "Show on the card whether the word is already in Anki (all note types)"
 msgstr "Indiquer sur la fiche si le mot est déjà dans Anki (tous types de note)"
 
-#: settings_ui.py:548
+#: settings_ui.py:555
 msgid "Pronunciation of the word on Ukiyomi cards (JapanesePod101, needs Internet)"
 msgstr "Prononciation du mot sur les cartes Ukiyomi (JapanesePod101, Internet nécessaire)"
 
-#: settings_ui.py:549
+#: settings_ui.py:556
 msgid "The recording of the word is downloaded from JapanesePod101 (Yomitan's default audio source) into the Audio field of the card. The first time, Ukiyomi adds this field to the Ukiyomi note type: Anki may ask you to confirm, then to do a full sync. Yomitan card models use Yomitan's own audio."
 msgstr "L'enregistrement du mot est téléchargé depuis JapanesePod101 (la source audio par défaut de Yomitan) dans le champ Audio de la carte. La première fois, Ukiyomi ajoute ce champ au type de note Ukiyomi : Anki peut vous demander de confirmer, puis de faire une synchronisation complète. Les modèles de carte Yomitan utilisent l'audio de Yomitan."
 
-#: settings_ui.py:555
+#: settings_ui.py:562
 msgid "Card model:"
 msgstr "Modèle de carte :"
 
-#: settings_ui.py:556
+#: settings_ui.py:563
 msgid "Deck to add to:"
 msgstr "Paquet où ajouter :"
 
-#: settings_ui.py:560
+#: settings_ui.py:567
 msgid "Words already known: search these decks (subdecks included)"
 msgstr "Mots déjà connus : chercher dans ces paquets (sous-paquets compris)"
 
-#: settings_ui.py:563
+#: settings_ui.py:570
 msgid "Adding words"
 msgstr "Ajout des mots"
 
-#: settings_ui.py:563
+#: settings_ui.py:570
 msgid "Already in Anki"
 msgstr "Déjà dans Anki"
 
-#: settings_ui.py:573
+#: settings_ui.py:580
 msgid "No deck checked: the whole collection."
 msgstr "Aucun paquet coché : toute la collection."
 
-#: settings_ui.py:574
+#: settings_ui.py:581
 msgid "Anki search: {query}"
 msgstr "Recherche Anki : {query}"
 
-#: settings_ui.py:576
+#: settings_ui.py:583
 msgid "Anki is closed: open it to see all your decks."
 msgstr "Anki est fermé : ouvrez-le pour voir tous vos paquets."
 
-#: settings_ui.py:637
+#: settings_ui.py:644
 msgid "Preview:"
 msgstr "Aperçu :"
 
-#: settings_ui.py:732
+#: settings_ui.py:747
 msgid "Invalid shortcut"
 msgstr "Raccourci invalide"
 
-#: settings_ui.py:733
+#: settings_ui.py:748
 msgid "Choose a simple combination, for example {a} or {b}."
 msgstr "Choisissez une combinaison simple, par exemple {a} ou {b}."
 
-#: settings_ui.py:738
+#: settings_ui.py:753
 msgid "Identical shortcuts"
 msgstr "Raccourcis identiques"
 
-#: settings_ui.py:738
+#: settings_ui.py:753
 msgid "Each shortcut must be different."
 msgstr "Chaque raccourci doit être différent."
 
-#: settings_ui.py:742
+#: settings_ui.py:757
 msgid "Identical keys"
 msgstr "Touches identiques"
 
-#: settings_ui.py:743
+#: settings_ui.py:758
 msgid "The key to copy must be different from the key to look up."
 msgstr "La touche pour copier doit être différente de celle pour chercher."
 
