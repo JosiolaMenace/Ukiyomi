@@ -76,7 +76,8 @@ def make_app(up=True):
     app.hotkeys, app.anki_known = Hotkeys(), {}
     app._refresh_menu = app.notify = lambda *a, **k: None
     styles = []
-    popup = type("Popup", (), {"set_style": lambda self, scale, theme: styles.append((scale, theme))})()
+    popup = type("Popup", (), {"set_style": lambda self, scale, theme, width=1.0, opacity=1.0:
+                               styles.append((scale, theme))})()
     app.overlay = type("Overlay", (), {"popup": popup, "styles": styles})()
     app._register_hotkeys()
     return app, anki, yomitan

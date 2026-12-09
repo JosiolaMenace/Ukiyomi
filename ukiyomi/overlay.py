@@ -185,6 +185,7 @@ class CardPopup(QWidget):
         v.document().setDocumentMargin(0)
         v.anchorClicked.connect(lambda url: self.link_clicked.emit(url.toString()))
         self.scale, self.theme = 1.0, "dark"
+        self.width_ratio, self.opacity = 1.0, 1.0
         self.icon_ratio: Optional[float] = None   # screen of the card (Overlay.cover): sharpness of its buttons
 
     def _add_icons(self, doc: QTextDocument) -> None:
@@ -196,9 +197,11 @@ class CardPopup(QWidget):
             doc.addResource(QTextDocument.ResourceType.ImageResource, QUrl(ICON_SCHEME + name),
                             card_icon(name, size, float(ratio), self.theme))
 
-    def set_style(self, scale: float = 1.0, theme: str = "dark") -> None:
-        """Text size (1.15 = 115 %) and theme ("dark", "light") of the card, chosen in the settings."""
+    def set_style(self, scale: float = 1.0, theme: str = "dark", width: float = 1.0, opacity: float = 1.0) -> None:
+        """Text size (1.15 = 115 %), theme ("dark", "light"), width (1.2 = 120 %) and background opacity
+        (0.8 = 80 %: the game shows through) of the card, chosen in the settings."""
         self.scale, self.theme = scale, theme if theme in POPUP_THEMES else "dark"
+        self.width_ratio, self.opacity = width, opacity
         pal = self.view.palette()
         for group in (QPalette.ColorGroup.Active, QPalette.ColorGroup.Inactive):
             pal.setColor(group, QPalette.ColorRole.Text, POPUP_THEMES[self.theme][2])
@@ -214,7 +217,7 @@ class CardPopup(QWidget):
         if not html:
             self.hide()
             return
-        width = width or round(POPUP_WIDTH * self.scale)
+        width = width or round(POPUP_WIDTH * self.scale * self.width_ratio)
         inner = width - 2 * POPUP_PAD
         if unfolded:
             doc = QTextDocument()
@@ -264,6 +267,9 @@ class CardPopup(QWidget):
         path = QPainterPath()
         path.addRoundedRect(QRectF(self.rect()).adjusted(0.5, 0.5, -0.5, -0.5), 8, 8)
         bg, edge, _text = POPUP_THEMES[self.theme]
+        if self.opacity < 1.0:
+            bg = QColor(bg)
+            bg.setAlpha(round(bg.alpha() * self.opacity))
         p.fillPath(path, bg)
         p.setPen(QPen(edge, 1))
         p.drawPath(path)

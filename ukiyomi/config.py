@@ -58,6 +58,9 @@ CURSOR_RETURNS = {"initial": N_("Where it was before reading"), "pointer": N_("W
 AUTO_DICT, NO_DICT = "", "none"     # card dictionaries: automatic choice / none (backup line)
 CARD_SCALES = (90, 100, 115, 130, 150)              # text size of the card, in % of the original size
 CARD_THEMES = {"dark": N_("Dark"), "light": N_("Light")}
+CARD_WIDTHS = (80, 100, 120, 140)                   # width of the card, in % of the original width
+CARD_OPACITIES = (100, 90, 80, 70)                  # opacity of the card's background, in %
+CARD_SENSES = (1, 2, 3, 5)                          # meanings shown on the card
 # where to look words up: the browser's Yomitan extension, or the imported dictionaries (offline)
 DICTIONARY_SOURCES = {"yomitan": N_("Yomitan (browser)"), "builtin": N_("Built-in (offline)")}
 ALL_DECKS = "deck:*"                # already known words: the whole collection
@@ -165,6 +168,9 @@ class Settings:
     startup_notice: bool = True         # "Ready" notification at startup (errors are always reported)
     card_scale: int = 100               # text size of the card (%, see CARD_SCALES)
     card_theme: str = "dark"            # dark or light card (see CARD_THEMES)
+    card_width: int = 100               # width of the card (%, see CARD_WIDTHS)
+    card_opacity: int = 100             # opacity of its background (%, see CARD_OPACITIES): the game shows through
+    card_senses: int = 3                # meanings shown on the card (see CARD_SENSES)
     card_audio: bool = False            # ▶ button on the card: listen to the word (JapanesePod101, on click only)
 
     @classmethod
@@ -214,6 +220,10 @@ class Settings:
             s.dictionary_source = cls.dictionary_source
         if s.card_theme not in CARD_THEMES:
             s.card_theme = "dark"
+        for name, allowed in (("card_width", CARD_WIDTHS), ("card_opacity", CARD_OPACITIES),
+                              ("card_senses", CARD_SENSES)):
+            if getattr(s, name) not in allowed:
+                setattr(s, name, getattr(cls, name))
         if s.cursor_return not in CURSOR_RETURNS:
             s.cursor_return = "initial"
         if s.select_key not in SELECT_KEYS or (s.select_key == s.lookup_key and s.select_key != "none"):

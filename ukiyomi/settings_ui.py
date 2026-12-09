@@ -12,9 +12,10 @@ from PySide6.QtWidgets import (QCheckBox, QComboBox, QDialog, QDialogButtonBox, 
                                QHBoxLayout, QKeySequenceEdit, QLabel, QListWidget, QListWidgetItem, QMessageBox,
                                QPushButton, QTabWidget, QTreeWidget, QTreeWidgetItem, QVBoxLayout, QWidget)
 
-from .config import (AROUND_SIZES, AUTO_DICT, CAPTURE_MODES, CARD_SCALES, CARD_THEMES, CURSOR_RETURNS,
-                     CLICK_REREADS, DICTIONARY_SOURCES, HOVER_DELAYS, LOOKUP_KEYS, NO_DICT, SELECT_KEYS, SHORTER_KEY, TEXT_CHANGES, Settings,
-                     decks_query, follow_lookup_key, query_decks)
+from .config import (AROUND_SIZES, AUTO_DICT, CAPTURE_MODES, CARD_OPACITIES, CARD_SCALES, CARD_SENSES, CARD_THEMES,
+                     CARD_WIDTHS, CURSOR_RETURNS, CLICK_REREADS, DICTIONARY_SOURCES, HOVER_DELAYS, LOOKUP_KEYS,
+                     NO_DICT, SELECT_KEYS, SHORTER_KEY, TEXT_CHANGES, Settings, decks_query, follow_lookup_key,
+                     query_decks)
 from .i18n import AUTO_LANGUAGE, LANGUAGE_NAMES, available_languages, tr
 from .native import MouseLayer, ScrollWatcher, qt_to_spec
 from .platform_ui import IS_MAC, key_label
@@ -105,7 +106,7 @@ class SettingsDialog(QDialog):
               "main_dictionary", "backup_dictionary", "lookup_key", "select_key", "capture_mode", "around_size",
               "hover_delay_ms", "mouse_layer", "cursor_return", "close_on_click", "scroll_closes", "text_change", "click_reread_s",
               "layer_click_passes", "layer_wheel_passes",
-              "language", "startup_notice", "card_scale", "card_theme", "dictionary_source", "card_audio")
+              "language", "startup_notice", "card_scale", "card_theme", "card_width", "card_opacity", "card_senses", "dictionary_source", "card_audio")
 
     def __init__(self, settings: Settings, autostart: bool, anki_formats: Optional[list[str]] = None,
                  anki_decks: Optional[list[str]] = None, dictionaries: Optional[list[str]] = None,
@@ -444,9 +445,25 @@ class SettingsDialog(QDialog):
         for k, label in CARD_THEMES.items():
             self.card_theme.addItem(tr(label), k)
         self.card_theme.setCurrentIndex(max(self.card_theme.findData(settings.card_theme), 0))
+        self.card_width = QComboBox()
+        for pct in CARD_WIDTHS:
+            self.card_width.addItem(f"{pct} %", pct)
+        self.card_width.setCurrentIndex(max(self.card_width.findData(settings.card_width), 0))
+        self.card_opacity = QComboBox()
+        for pct in CARD_OPACITIES:
+            self.card_opacity.addItem(tr("Opaque") if pct == 100 else f"{pct} %", pct)
+        self.card_opacity.setCurrentIndex(max(self.card_opacity.findData(settings.card_opacity), 0))
+        self.card_opacity.setToolTip(tr("Below 100 %, what is behind the card shows through its background."))
+        self.card_senses = QComboBox()
+        for n in CARD_SENSES:
+            self.card_senses.addItem(str(n), n)
+        self.card_senses.setCurrentIndex(max(self.card_senses.findData(settings.card_senses), 0))
 
         looks = QFormLayout()
         looks.addRow(tr("Text size:"), self.card_scale)
+        looks.addRow(tr("Width:"), self.card_width)
+        looks.addRow(tr("Background opacity:"), self.card_opacity)
+        looks.addRow(tr("Meanings shown:"), self.card_senses)
         looks.addRow(tr("Theme:"), self.card_theme)
         form = QFormLayout()
         form.addRow(tr("Dictionary for the meanings:"), self.main_dict)
@@ -659,6 +676,9 @@ class SettingsDialog(QDialog):
         s.startup_notice = self.startup_notice.isChecked()
         s.card_scale = int(self.card_scale.currentData())
         s.card_theme = self.card_theme.currentData()
+        s.card_width = int(self.card_width.currentData())
+        s.card_opacity = int(self.card_opacity.currentData())
+        s.card_senses = int(self.card_senses.currentData())
         s.card_audio = self.card_audio.isChecked()
         s.dictionary_source = self.source.currentData()
         self.accept()

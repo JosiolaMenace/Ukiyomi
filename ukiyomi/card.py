@@ -258,7 +258,8 @@ def card_html(entries: list[dict], jlpt: Optional[JlptIndex] = None,
               anki_status: Optional[str] = None, anki_message: str = "", anki_button_shown: bool = False,
               anki_forceable: bool = False, anki_open_shown: bool = False,
               kanji_links: bool = False, kanji: Optional[dict[str, dict]] = None, alt_links: bool = False,
-              dictionaries: tuple[str, str] = ("", ""), audio_link: bool = False) -> str:
+              dictionaries: tuple[str, str] = ("", ""), audio_link: bool = False,
+              max_senses: int = MAX_SENSES) -> str:
     """`kanji_links`: the word's kanji are clickable (KANJI_LINK link); `kanji`: KANJIDIC entries
     per character, to show the readings section under the header (None: section folded);
     `dictionaries`: (main, backup) chosen in the settings (see split_dictionaries);
@@ -319,11 +320,11 @@ def card_html(entries: list[dict], jlpt: Optional[JlptIndex] = None,
 
     # 2. English
     rows = []
-    for i, s in enumerate(main[:MAX_SENSES]):
+    for i, s in enumerate(main[:max_senses]):
         num = f"<span class='num'>{CIRCLED[i]}</span> " if len(main) > 1 else ""
         rows.append(f"<div class='sense' style='margin-top:3px;'>{num}{_gloss_line(s)}</div>")
-    if len(main) > MAX_SENSES:
-        rows.append(f"<div class='more'>+ {len(main) - MAX_SENSES} more</div>")
+    if len(main) > max_senses:
+        rows.append(f"<div class='more'>+ {len(main) - max_senses} more</div>")
     parts.append("".join(rows))
 
     # 3. example

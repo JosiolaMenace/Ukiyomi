@@ -95,7 +95,8 @@ KANJI_PLACEHOLDER = {"onyomi": ["ショク", "ジキ"], "kunyomi": ["く.う", "
 
 def apply_lookup(overlay: Overlay, hit: Hit, result, anki: Optional[AnkiResult] = None,
                  kanji: Optional[dict[str, dict]] = None, dictionaries: tuple[str, str] = ("", ""),
-                 audio: bool = False, kanji_measure: Optional[dict[str, dict]] = None) -> None:
+                 audio: bool = False, kanji_measure: Optional[dict[str, dict]] = None,
+                 max_senses: int = 3) -> None:
     """Updates the overlay with a lookup result (list of entries) or an error.
     `kanji`: readings of the word's kanji to show (section opened by a click on a kanji);
     `dictionaries`: main and backup dictionaries chosen in the settings; `audio`: ▶ button;
@@ -113,7 +114,7 @@ def apply_lookup(overlay: Overlay, hit: Hit, result, anki: Optional[AnkiResult] 
                              anki_open_shown=bool(anki and anki.note_ids
                                                   and anki.status in ("present", "added", "duplicate")),
                              kanji_links=True, kanji=kanji_section, alt_links=True, dictionaries=dictionaries,
-                             audio_link=audio)
+                             audio_link=audio, max_senses=max_senses)
         # kanji section folded: the unfolded card (placeholder readings, same number of lines) tells how much room
         # it will take after a click on a kanji
         term = ((result[0].get("headwords") or [{}])[0]).get("term", "")
@@ -274,7 +275,8 @@ class App:
         self.adder.notice = self.bridge.notice.emit   # Anki asks a question during an addition…
         self.seen_dictionaries: list[str] = []   # dictionaries seen in the results (list in the settings)
         self.overlay = Overlay(settings.exclude_from_capture)
-        self.overlay.popup.set_style(settings.card_scale / 100, settings.card_theme)
+        self.overlay.popup.set_style(settings.card_scale / 100, settings.card_theme, settings.card_width / 100,
+                                     settings.card_opacity / 100)
         self.overlay.popup.link_clicked.connect(self._on_card_link)
         QTimer.singleShot(0, self._warm_up_card)   # Japanese fonts loaded at startup
         self.shown: Optional[Shown] = None
@@ -804,7 +806,8 @@ class App:
         self.adder.format_name, self.adder.deck = new.anki_format, new.anki_deck
         self.adder.audio = new.anki_audio
         self.adder.dictionaries = self._dictionaries()
-        self.overlay.popup.set_style(new.card_scale / 100, new.card_theme)
+        self.overlay.popup.set_style(new.card_scale / 100, new.card_theme, new.card_width / 100,
+                                     new.card_opacity / 100)
         if new.anki_known_query != old.anki_known_query:
             self.adder.known.query = new.anki_known_query
             self.anki_pool.submit(self._refresh_known, True)
@@ -1488,7 +1491,8 @@ class App:
         """Redraws the card shown (Anki state, kanji section)."""
         apply_lookup(self.overlay, shown.hit, shown.entries, shown.anki,
                      kanji=shown.kanji if shown.kanji_open else None, dictionaries=self._dictionaries(),
-                     audio=self.s.card_audio, kanji_measure=None if shown.kanji_open else self._cached_kanji(shown))
+                     audio=self.s.card_audio, kanji_measure=None if shown.kanji_open else self._cached_kanji(shown),
+                     max_senses=self.s.card_senses)
 
     # ------------------------------------------------------------ readings of the word's kanji
     def toggle_kanji(self) -> None:

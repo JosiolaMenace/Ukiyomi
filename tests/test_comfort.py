@@ -158,3 +158,27 @@ def test_settings_survive_wrong_values_and_are_written_in_one_go(tmp_path):
     s.save(path)
     assert Settings.load(path).region == [10, 20, 300, 200]
     assert sorted(p.name for p in tmp_path.iterdir()) == ["settings.json"]                 # no temporary file
+
+
+def test_card_appearance_width_opacity_and_meanings(tmp_path):
+    from PySide6.QtWidgets import QApplication
+
+    from ukiyomi.card import card_html
+    from ukiyomi.overlay import POPUP_WIDTH, CardPopup
+    from ukiyomi.settings_ui import SettingsDialog
+    QApplication.instance() or QApplication([])
+    entry = {"headwords": [{"term": "見る", "reading": "みる"}],
+             "definitions": [{"dictionary": "Jitendex.org", "entries": [f"sense {i}"]} for i in range(5)]}
+    popup = CardPopup(exclude_capture=False)
+    popup.set_style(1.0, "dark", width=1.4, opacity=0.8)
+    popup.set_card(card_html([entry]))
+    assert popup.width() == round(POPUP_WIDTH * 1.4) and popup.opacity == 0.8
+    one = card_html([entry], max_senses=1)
+    assert "sense 0" in one and "sense 1" not in one and "+ 4 more" in one
+
+    dlg = SettingsDialog(Settings(card_width=120, card_opacity=80, card_senses=5), autostart=False)
+    assert (dlg.card_width.currentData(), dlg.card_opacity.currentData(), dlg.card_senses.currentData()) == (120, 80, 5)
+    path = tmp_path / "s.json"
+    path.write_text('{"card_width": 33, "card_opacity": 80, "card_senses": 9}', encoding="utf-8")
+    s = Settings.load(path)
+    assert (s.card_width, s.card_opacity, s.card_senses) == (100, 80, 3)   # wrong values: the default
