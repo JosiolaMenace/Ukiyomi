@@ -940,8 +940,8 @@ msgid "Imported dictionaries (the first ones come first on the card):"
 msgstr "Dictionnaires importés (les premiers passent d'abord sur la fiche) :"
 
 #: settings_ui.py:312
-msgid "Import the .zip files of Yomitan dictionaries: Jitendex or JMdict (meanings), JMdict French (second language), KANJIDIC (kanji readings), a frequency list (BCCWJ, JPDB…). They are stored in Ukiyomi's settings folder."
-msgstr "Importez les fichiers .zip des dictionnaires Yomitan : Jitendex ou JMdict (sens), JMdict French (seconde langue), KANJIDIC (lectures des kanji), une liste de fréquence (BCCWJ, JPDB…). Ils sont rangés dans le dossier des réglages d'Ukiyomi."
+msgid "Import the .zip files of Yomitan dictionaries: Jitendex or JMdict (meanings), JMdict French (second language), KANJIDIC (kanji readings), a frequency list (BCCWJ, JPDB…), or a recommended dictionary in one click. They are stored on this computer."
+msgstr "Importez les fichiers .zip des dictionnaires Yomitan : Jitendex ou JMdict (sens), JMdict French (seconde langue), KANJIDIC (lectures des kanji), une liste de fréquence (BCCWJ, JPDB…), ou un dictionnaire recommandé en un clic. Ils sont rangés sur cet ordinateur."
 
 #: settings_ui.py:316
 msgid "Look words up with:"

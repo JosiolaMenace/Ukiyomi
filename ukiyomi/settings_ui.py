@@ -311,7 +311,7 @@ class SettingsDialog(QDialog):
         box.addWidget(self.dict_status)
         box.addWidget(_hint(tr("Import the .zip files of Yomitan dictionaries: Jitendex or JMdict (meanings), "
                                "JMdict French (second language), KANJIDIC (kanji readings), a frequency list "
-                               "(BCCWJ, JPDB…). They are stored in Ukiyomi's settings folder.")))
+                               "(BCCWJ, JPDB…), or a recommended dictionary in one click. They are stored on this computer.")))
         form = QFormLayout()
         form.addRow(tr("Look words up with:"), self.source)
         form.addRow(_hint(tr("Yomitan: the browser extension, which must stay open. Built-in: the dictionaries "

@@ -30,13 +30,14 @@ select. If you can see it on your screen, you can look it up.
 - **Reads any window, even games**: the screen is read on demand (no browser extension or text hooker needed),
   horizontal and vertical text, furigana ignored.
 - **Dictionary cards, offline**: import Yomitan dictionaries (.zip) once, no browser needed: meanings,
-  deinflection (読んだ → 読む), reading, estimated JLPT level, frequency, an example sentence, kanji readings and
+  deinflection with the conjugation named (読んだ → 読む, past), reading, estimated JLPT level, frequency, an example sentence, kanji readings and
   other possible words. Shorten or lengthen the matched word with the mouse wheel. Already a Yomitan user? Ukiyomi
   can look words up through Yomitan in your browser instead.
 - **Anki in one key**: Alt+A (or ＋) adds a clean card with the word, its reading with furigana, the meanings,
   the sentence you read it in, its kanji and, if you turn it on, its pronunciation (JapanesePod101). Words
   already in your collection are marked ✓.
-- **Made for games**: reading follows the dialogue (optional automatic re-read when the line changes); a fixed
+- **Made for games**: reading follows the dialogue (optional automatic re-read when the line changes, or a
+  moment after the click that shows the next line); a fixed
   area can be read in a fraction of a second; optionally, the game underneath stops seeing the mouse while you
   read (*Mouse on the overlay*).
 - **Copy text**: hold Alt and move over text to select and copy it.

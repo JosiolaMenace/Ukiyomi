@@ -12,6 +12,16 @@
   recognition (Windows asks for administrator permission).
 - Two screens with different scaling (for example 100 % and 150 %) on Windows: the overlay and the card now show
   on the screen that was read.
+- Setup check: the checks run in the background, so the window shows at once and never freezes (it could
+  freeze while reading its sample text or waiting for Anki).
+- Visual novels: an option reads the same area again 1 to 5 s after a click closes the overlay (the click has
+  shown the next line): **Settings › Reading › After a click closes the overlay**.
+- Card: the conjugation applied to the word read is named in plain words (食べなかった ← negative · past).
+- Card: the room kept below the word for the kanji readings (unfolded by a click on a kanji) is measured with
+  their real readings when the built-in dictionary knows them, so the card no longer jumps for kanji with many
+  readings.
+- Settings › Card: width, background opacity and number of meanings shown, besides text size and theme.
+- Settings › Dictionary: a **Recommended dictionaries…** button, as in the setup check.
 - OneOCR now and then crashed while starting, and Ukiyomi then read with Windows' less accurate recognition until
   the next restart: it now tries OneOCR once more, and goes back to it when the setup check finds it working.
 
