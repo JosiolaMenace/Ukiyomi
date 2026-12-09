@@ -756,6 +756,7 @@ class App:
         self.close_overlay()
         dlg = SettingsDialog(self.s, autostart_enabled(), *self._settings_lists())
         dlg.finished.connect(lambda result: self._on_settings_closed(dlg, result))
+        dlg.applied.connect(lambda: self._apply_settings(dlg))
         self._settings_dlg = dlg
         self._bring_front(dlg)
 
@@ -789,6 +790,14 @@ class App:
             self._apply_source()
         if result != SettingsDialog.DialogCode.Accepted:
             return
+        self._apply_settings(dlg)
+
+    def _apply_settings(self, dlg) -> None:
+        """"OK" or "Apply" in the settings: their values become Ukiyomi's, and are saved."""
+        from .settings_ui import SettingsDialog
+        if getattr(dlg, "dictionaries_changed", False) and self._settings_dlg is dlg:   # "Apply", window open
+            dlg.dictionaries_changed = False
+            self._apply_source()
         edited, autostart = dlg.result_settings()
         self.close_overlay()
         old = Settings(**vars(self.s))

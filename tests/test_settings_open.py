@@ -115,7 +115,7 @@ def test_settings_window_does_not_block_ukiyomi_and_keeps_what_changed_meanwhile
     assert {HK_READ, HK_REGION} <= app.hotkeys.on
     app.s.region = [10, 20, 300, 200]                                     # fixed area chosen meanwhile
     dlg.mode.setCurrentIndex(dlg.mode.findData("screen"))
-    dlg.card_scale.setCurrentIndex(dlg.card_scale.findData(130))
+    dlg.card_scale.setValue(130)
     dlg.card_theme.setCurrentIndex(dlg.card_theme.findData("light"))
     dlg.startup_notice.setChecked(False)
     dlg._accept()
@@ -127,7 +127,29 @@ def test_settings_window_does_not_block_ukiyomi_and_keeps_what_changed_meanwhile
 
 def test_settings_window_fields_list_matches_what_it_saves():
     from ukiyomi.settings_ui import SettingsDialog
-    src = inspect.getsource(SettingsDialog._accept)
+    src = inspect.getsource(SettingsDialog._collect)
     saved = {name for left in re.findall(r"^\s*(s\.\w+(?:,\s*s\.\w+)*)\s*=", src, re.M)
              for name in re.findall(r"s\.(\w+)", left)}
     assert saved == set(SettingsDialog.FIELDS)
+
+
+def test_apply_uses_the_settings_and_keeps_the_window_open(monkeypatch):
+    """"Apply": try the settings (a read, a card…) and come back to the same window."""
+    from PySide6.QtWidgets import QApplication
+    from ukiyomi import app as app_module
+    QApplication.instance() or QApplication([])
+    monkeypatch.setattr(app_module, "autostart_enabled", lambda: False)
+    monkeypatch.setattr(app_module, "set_autostart", lambda on: None)
+    monkeypatch.setattr(Settings, "save", lambda self, path=None: None)
+    app, _, _ = make_app()
+    app.open_settings()
+    dlg = app._settings_dlg
+    assert dlg.apply_button.text() == "Appliquer"
+    dlg.card_width.setValue(135)
+    dlg.click_reread.setCurrentIndex(dlg.click_reread.findData(2))
+    dlg.apply_button.click()
+    assert app.s.card_width == 135 and app.s.click_reread_s == 2           # taken at once…
+    assert app._settings_dlg is dlg and dlg.isVisible()                    # … the window stays open
+    dlg.card_width.setValue(90)
+    dlg.reject()                                                           # Cancel after Apply: applied stays
+    assert app._settings_dlg is None and app.s.card_width == 135

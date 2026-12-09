@@ -156,9 +156,15 @@ class CardPopup(QWidget):
     """Short card: borderless window, selectable text (Ctrl+C, right click → Copy), clickable links."""
     link_clicked = Signal(str)
 
-    def __init__(self, exclude_capture: bool = True) -> None:
-        super().__init__(None, Qt.WindowType.FramelessWindowHint | Qt.WindowType.WindowStaysOnTopHint
-                         | Qt.WindowType.Tool)
+    def __init__(self, exclude_capture: bool = True, parent: Optional[QWidget] = None) -> None:
+        """`parent`: the card drawn inside another window (preview in the settings) instead of its own window."""
+        if parent is None:
+            super().__init__(None, Qt.WindowType.FramelessWindowHint | Qt.WindowType.WindowStaysOnTopHint
+                             | Qt.WindowType.Tool)
+        else:
+            super().__init__(parent)
+            exclude_capture = False
+        self.embedded = parent is not None
         self.setAttribute(Qt.WidgetAttribute.WA_TranslucentBackground)
         self.setAttribute(Qt.WidgetAttribute.WA_ShowWithoutActivating)
         self.setAttribute(Qt.WidgetAttribute.WA_MacAlwaysShowToolWindow)   # Mac: visible, Ukiyomi never active
@@ -238,6 +244,8 @@ class CardPopup(QWidget):
 
     def showEvent(self, event) -> None:  # noqa: N802
         super().showEvent(event)
+        if self.embedded:
+            return
         keep_passive(int(self.winId()))   # when clicked, it does not take focus from the software being read
         if self.exclude_capture:
             self.excluded = exclude_from_capture(int(self.winId()), True)

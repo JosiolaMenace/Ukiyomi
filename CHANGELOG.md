@@ -20,7 +20,9 @@
 - Card: the room kept below the word for the kanji readings (unfolded by a click on a kanji) is measured with
   their real readings when the built-in dictionary knows them, so the card no longer jumps for kanji with many
   readings.
-- Settings › Card: width, background opacity and number of meanings shown, besides text size and theme.
+- Settings › Card: sliders for text size, width and background opacity, number of meanings shown, and a live
+  preview of the card.
+- Settings: an **Apply** button uses the settings at once and keeps the window open, to try them and come back.
 - Settings › Dictionary: a **Recommended dictionaries…** button, as in the setup check.
 - OneOCR now and then crashed while starting, and Ukiyomi then read with Windows' less accurate recognition until
   the next restart: it now tries OneOCR once more, and goes back to it when the setup check finds it working.

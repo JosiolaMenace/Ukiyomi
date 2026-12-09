@@ -177,7 +177,10 @@ def test_card_appearance_width_opacity_and_meanings(tmp_path):
     assert "sense 0" in one and "sense 1" not in one and "+ 4 more" in one
 
     dlg = SettingsDialog(Settings(card_width=120, card_opacity=80, card_senses=5), autostart=False)
-    assert (dlg.card_width.currentData(), dlg.card_opacity.currentData(), dlg.card_senses.currentData()) == (120, 80, 5)
+    assert (dlg.card_width.value(), dlg.card_opacity.value(), dlg.card_senses.currentData()) == (120, 80, 5)
+    dlg.card_width.setValue(150)
+    dlg.card_senses.setCurrentIndex(dlg.card_senses.findData(1))
+    assert dlg.preview.width() == round(POPUP_WIDTH * 1.5) and "to live on" not in dlg.preview.html  # live preview
     path = tmp_path / "s.json"
     path.write_text('{"card_width": 33, "card_opacity": 80, "card_senses": 9}', encoding="utf-8")
     s = Settings.load(path)

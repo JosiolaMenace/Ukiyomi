@@ -6,11 +6,12 @@ from __future__ import annotations
 import copy
 from typing import Optional
 
-from PySide6.QtCore import Qt
+from PySide6.QtCore import Qt, Signal
 from PySide6.QtGui import QKeySequence
 from PySide6.QtWidgets import (QCheckBox, QComboBox, QDialog, QDialogButtonBox, QFormLayout, QGroupBox,
                                QHBoxLayout, QKeySequenceEdit, QLabel, QListWidget, QListWidgetItem, QMessageBox,
-                               QPushButton, QTabWidget, QTreeWidget, QTreeWidgetItem, QVBoxLayout, QWidget)
+                               QPushButton, QScrollArea, QSlider, QTabWidget, QTreeWidget, QTreeWidgetItem,
+                               QVBoxLayout, QWidget)
 
 from .config import (AROUND_SIZES, AUTO_DICT, CAPTURE_MODES, CARD_OPACITIES, CARD_SCALES, CARD_SENSES, CARD_THEMES,
                      CARD_WIDTHS, CURSOR_RETURNS, CLICK_REREADS, DICTIONARY_SOURCES, HOVER_DELAYS, LOOKUP_KEYS,
@@ -91,6 +92,16 @@ class DeckTree(QTreeWidget):
         return out
 
 
+# preview of the card in the settings: a conjugated word with several meanings, over lines of a game
+PREVIEW_ENTRY = {"headwords": [{"term": "食べる", "reading": "たべる", "sources": [{"originalText": "食べなかった"}]}],
+                 "definitions": [{"dictionary": "Jitendex.org", "entries": [g]} for g in
+                                 ("to eat", "to live on (e.g. a salary)", "to bite (of insects)", "to consume",
+                                  "to make a living")],
+                 "inflectionRuleChainCandidates": [{"source": "algorithm",
+                                                    "inflectionRules": [{"name": "negative"}, {"name": "-た"}]}]}
+PREVIEW_BACKDROP = ("「ねえ、まだ何も食べなかったの？」", "「うん……お腹すいたなあ」")
+
+
 def _hint(text: str) -> QLabel:
     label = QLabel(text)
     label.setWordWrap(True)
@@ -99,6 +110,7 @@ def _hint(text: str) -> QLabel:
 
 
 class SettingsDialog(QDialog):
+    applied = Signal()   # "Apply": the settings of the window are taken, the window stays open
     # Settings changed by this window: only those are taken when it is confirmed (not the chosen fixed area,
     # nor a mode changed from the icon while it was open)
     FIELDS = ("hotkey", "region_hotkey", "anki_hotkey", "shorter_hotkey", "longer_hotkey", "wheel_adjust",
@@ -127,9 +139,15 @@ class SettingsDialog(QDialog):
         tabs.addTab(self._keys_tab(settings), tr("Shortcuts"))
         tabs.addTab(self._anki_tab(settings, anki_formats or [], anki_decks or []), "Anki")
         tabs.addTab(self._general_tab(settings, autostart), tr("General"))
-        buttons = QDialogButtonBox(QDialogButtonBox.StandardButton.Ok | QDialogButtonBox.StandardButton.Cancel)
+        buttons = QDialogButtonBox(QDialogButtonBox.StandardButton.Ok | QDialogButtonBox.StandardButton.Apply
+                                   | QDialogButtonBox.StandardButton.Cancel)
         buttons.accepted.connect(self._accept)
         buttons.rejected.connect(self.reject)
+        self.apply_button = buttons.button(QDialogButtonBox.StandardButton.Apply)
+        self.apply_button.setText(tr("Apply"))
+        self.apply_button.setToolTip(tr("Use these settings now and keep this window open, to try them and "
+                                        "come back."))
+        self.apply_button.clicked.connect(self._apply)
         layout = QVBoxLayout(self)
         layout.addWidget(tabs)
         layout.addWidget(buttons)
@@ -437,22 +455,13 @@ class SettingsDialog(QDialog):
         self.card_audio = QCheckBox(tr("▶ button to hear the word (JapanesePod101, needs Internet)"))
         self.card_audio.setToolTip(tr("The word is sent to JapanesePod101 only when you click ▶."))
         self.card_audio.setChecked(settings.card_audio)
-        self.card_scale = QComboBox()
-        for pct in CARD_SCALES:
-            self.card_scale.addItem(f"{pct} %", pct)
-        self.card_scale.setCurrentIndex(max(self.card_scale.findData(settings.card_scale), 0))
         self.card_theme = QComboBox()
         for k, label in CARD_THEMES.items():
             self.card_theme.addItem(tr(label), k)
         self.card_theme.setCurrentIndex(max(self.card_theme.findData(settings.card_theme), 0))
-        self.card_width = QComboBox()
-        for pct in CARD_WIDTHS:
-            self.card_width.addItem(f"{pct} %", pct)
-        self.card_width.setCurrentIndex(max(self.card_width.findData(settings.card_width), 0))
-        self.card_opacity = QComboBox()
-        for pct in CARD_OPACITIES:
-            self.card_opacity.addItem(tr("Opaque") if pct == 100 else f"{pct} %", pct)
-        self.card_opacity.setCurrentIndex(max(self.card_opacity.findData(settings.card_opacity), 0))
+        self.card_scale, scale_row = self._slider(CARD_SCALES, settings.card_scale)
+        self.card_width, width_row = self._slider(CARD_WIDTHS, settings.card_width)
+        self.card_opacity, opacity_row = self._slider(CARD_OPACITIES, settings.card_opacity)
         self.card_opacity.setToolTip(tr("Below 100 %, what is behind the card shows through its background."))
         self.card_senses = QComboBox()
         for n in CARD_SENSES:
@@ -460,11 +469,12 @@ class SettingsDialog(QDialog):
         self.card_senses.setCurrentIndex(max(self.card_senses.findData(settings.card_senses), 0))
 
         looks = QFormLayout()
-        looks.addRow(tr("Text size:"), self.card_scale)
-        looks.addRow(tr("Width:"), self.card_width)
-        looks.addRow(tr("Background opacity:"), self.card_opacity)
+        looks.addRow(tr("Text size:"), scale_row)
+        looks.addRow(tr("Width:"), width_row)
+        looks.addRow(tr("Background opacity:"), opacity_row)
         looks.addRow(tr("Meanings shown:"), self.card_senses)
         looks.addRow(tr("Theme:"), self.card_theme)
+        looks.addRow(self._card_preview())
         form = QFormLayout()
         form.addRow(tr("Dictionary for the meanings:"), self.main_dict)
         form.addRow(tr("Second language line:"), self.backup_dict)
@@ -567,6 +577,81 @@ class SettingsDialog(QDialog):
         self.known_label.setText(text)
 
     @staticmethod
+    def _slider(values: range, value: int) -> tuple[QSlider, QWidget]:
+        """Horizontal slider over `values` (percentages), with its value shown on its right."""
+        slider = QSlider(Qt.Orientation.Horizontal)
+        slider.setRange(values.start, values.stop - 1)
+        slider.setSingleStep(5)
+        slider.setPageStep(10)
+        slider.setValue(value)
+        label = QLabel()
+        label.setMinimumWidth(48)
+        label.setAlignment(Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter)
+
+        def show(v: int) -> None:
+            label.setText(f"{v} %")
+        slider.valueChanged.connect(show)
+        show(value)
+        row = QWidget()
+        box = QHBoxLayout(row)
+        box.setContentsMargins(0, 0, 0, 0)
+        box.addWidget(slider, 1)
+        box.addWidget(label)
+        return slider, row
+
+    def _card_preview(self) -> QWidget:
+        """Preview of the card, redrawn at each change of its appearance, over a game-like background
+        (the opacity shows)."""
+        from .overlay import CardPopup
+
+        class Backdrop(QWidget):
+            def paintEvent(self, event) -> None:  # noqa: N802
+                from PySide6.QtGui import QColor, QLinearGradient, QPainter
+                p = QPainter(self)
+                g = QLinearGradient(0, 0, self.width(), self.height())
+                g.setColorAt(0, QColor(54, 98, 140))
+                g.setColorAt(1, QColor(176, 96, 74))
+                p.fillRect(self.rect(), g)
+                p.setPen(QColor(255, 255, 255, 150))
+                font = p.font()
+                font.setPixelSize(18)
+                p.setFont(font)
+                for i, line in enumerate(PREVIEW_BACKDROP * 6):
+                    p.drawText(14, 30 + i * 30, line)
+                p.end()
+
+        self.preview_area = QScrollArea()
+        self.preview_area.setFixedHeight(240)
+        self.preview_area.setWidgetResizable(True)   # the background fills the frame; scrollbars if the card is bigger
+        self.preview_backdrop = Backdrop()
+        self.preview = CardPopup(parent=self.preview_backdrop)
+        self.preview_area.setWidget(self.preview_backdrop)
+        for slider in (self.card_scale, self.card_width, self.card_opacity):
+            slider.valueChanged.connect(lambda _v: self._update_preview())
+        for combo in (self.card_senses, self.card_theme):
+            combo.currentIndexChanged.connect(lambda _i: self._update_preview())
+        self._update_preview()
+        box = QWidget()
+        col = QVBoxLayout(box)
+        col.setContentsMargins(0, 6, 0, 0)
+        col.addWidget(QLabel(tr("Preview:")))
+        col.addWidget(self.preview_area)
+        return box
+
+    def _update_preview(self) -> None:
+        from .card import card_html
+        self.preview.set_style(self.card_scale.value() / 100, self.card_theme.currentData(),
+                               self.card_width.value() / 100, self.card_opacity.value() / 100)
+        self.preview.set_card(card_html([PREVIEW_ENTRY], max_senses=int(self.card_senses.currentData()),
+                                        kanji_links=True, anki_button_shown=True))
+        margin = 16
+        self.preview.move(margin, margin)
+        self.preview_backdrop.setMinimumSize(self.preview.width() + 2 * margin, self.preview.height() + 2 * margin)
+        self.preview.show()
+        self.preview.update()
+        self.preview_backdrop.update()
+
+    @staticmethod
     def _group(title: str, form: QFormLayout) -> QGroupBox:
         """Titled frame around settings that go together."""
         group = QGroupBox(title)
@@ -628,6 +713,15 @@ class SettingsDialog(QDialog):
         self._lookup_prev = new
 
     def _accept(self) -> None:
+        if self._collect():
+            self.accept()
+
+    def _apply(self) -> None:
+        if self._collect():
+            self.applied.emit()
+
+    def _collect(self) -> bool:
+        """Settings of the window into result_settings(); False (with a message) if a shortcut is invalid."""
         spec = self._spec
         read, region, anki = spec(self.read_key), spec(self.region_key), spec(self.anki_key)
         # shorten / lengthen may stay empty (disabled); the others are required
@@ -637,16 +731,16 @@ class SettingsDialog(QDialog):
             QMessageBox.warning(self, tr("Invalid shortcut"),
                                 tr("Choose a simple combination, for example {a} or {b}.").format(
                                     a=key_label("alt+s"), b=key_label("ctrl+alt+f1")))
-            return
+            return False
         used = [read, region, anki, self._s.close_key] + [k for k in (shorter, longer) if k]
         if len(set(used)) < len(used):
             QMessageBox.warning(self, tr("Identical shortcuts"), tr("Each shortcut must be different."))
-            return
+            return False
         lookup, select = self.lookup.currentData(), self.select.currentData()
         if select != "none" and select == lookup:
             QMessageBox.warning(self, tr("Identical keys"),
                                 tr("The key to copy must be different from the key to look up."))
-            return
+            return False
         s = self._s
         s.hotkey, s.region_hotkey, s.anki_hotkey = read, region, anki
         s.shorter_hotkey, s.longer_hotkey = shorter, longer
@@ -674,14 +768,14 @@ class SettingsDialog(QDialog):
         s.click_reread_s = int(self.click_reread.currentData())
         s.language = self.language.currentData() or AUTO_LANGUAGE
         s.startup_notice = self.startup_notice.isChecked()
-        s.card_scale = int(self.card_scale.currentData())
+        s.card_scale = self.card_scale.value()
         s.card_theme = self.card_theme.currentData()
-        s.card_width = int(self.card_width.currentData())
-        s.card_opacity = int(self.card_opacity.currentData())
+        s.card_width = self.card_width.value()
+        s.card_opacity = self.card_opacity.value()
         s.card_senses = int(self.card_senses.currentData())
         s.card_audio = self.card_audio.isChecked()
         s.dictionary_source = self.source.currentData()
-        self.accept()
+        return True
 
     def result_settings(self) -> tuple[Settings, bool]:
         return self._s, self.autostart.isChecked()

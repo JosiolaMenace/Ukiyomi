@@ -56,10 +56,10 @@ SELECT_KEYS = {k: modifier_label(k) for k in ("alt", "ctrl", "shift")} | {"none"
 # Mouse on the overlay: where the real cursor reappears when the overlay closes
 CURSOR_RETURNS = {"initial": N_("Where it was before reading"), "pointer": N_("Where Ukiyomi's pointer is")}
 AUTO_DICT, NO_DICT = "", "none"     # card dictionaries: automatic choice / none (backup line)
-CARD_SCALES = (90, 100, 115, 130, 150)              # text size of the card, in % of the original size
+CARD_SCALES = range(80, 201)                       # text size of the card, in % of the original size (slider)
 CARD_THEMES = {"dark": N_("Dark"), "light": N_("Light")}
-CARD_WIDTHS = (80, 100, 120, 140)                   # width of the card, in % of the original width
-CARD_OPACITIES = (100, 90, 80, 70)                  # opacity of the card's background, in %
+CARD_WIDTHS = range(70, 161)                       # width of the card, in % of the original width (slider)
+CARD_OPACITIES = range(40, 101)                    # opacity of the card's background, in % (slider)
 CARD_SENSES = (1, 2, 3, 5)                          # meanings shown on the card
 # where to look words up: the browser's Yomitan extension, or the imported dictionaries (offline)
 DICTIONARY_SOURCES = {"yomitan": N_("Yomitan (browser)"), "builtin": N_("Built-in (offline)")}
