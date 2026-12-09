@@ -180,3 +180,17 @@ def test_dictionaries_in_use_stay_where_they_are(tmp_path):
         assert moved_database(old, new) == old and old.is_file() and not new.exists()   # moved at a later start
     finally:
         d.store.close()
+
+
+def test_settings_offer_the_recommended_dictionaries(local, monkeypatch):
+    from PySide6.QtWidgets import QApplication
+
+    import ukiyomi.dictionary_ui as ui
+    from ukiyomi.settings_ui import SettingsDialog
+    QApplication.instance() or QApplication([])
+    asked = []
+    monkeypatch.setattr(ui, "recommended_dialog", lambda store, parent: asked.append(store) or "JMdict: importé")
+    dlg = SettingsDialog(Settings(), autostart=False, local=local)
+    assert dlg.dict_recommended.text() == "Dictionnaires recommandés…"
+    dlg.dict_recommended.click()
+    assert asked == [local] and dlg.dictionaries_changed and dlg.dict_status.text() == "JMdict: importé"

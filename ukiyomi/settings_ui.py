@@ -285,8 +285,12 @@ class SettingsDialog(QDialog):
         self.dict_list = QListWidget()
         self.dict_list.setMinimumHeight(150)
         self.dict_list.itemChanged.connect(self._on_dict_checked)
+        self.dict_recommended = QPushButton(tr("Recommended dictionaries…"))
+        self.dict_recommended.setToolTip(tr("Choose the language of the definitions and a dictionary (JMdict, "
+                                            "KANJIDIC…): Ukiyomi downloads and imports it."))
+        self.dict_recommended.clicked.connect(lambda: self._import_dictionaries(recommended=True))
         self.dict_import = QPushButton(tr("Import…"))
-        self.dict_import.clicked.connect(self._import_dictionaries)
+        self.dict_import.clicked.connect(lambda: self._import_dictionaries())
         self.dict_remove = QPushButton(tr("Remove"))
         self.dict_remove.clicked.connect(self._remove_dictionary)
         self.dict_up, self.dict_down = QPushButton(tr("Up")), QPushButton(tr("Down"))
@@ -295,7 +299,7 @@ class SettingsDialog(QDialog):
         self.dict_list.currentRowChanged.connect(lambda _row: self._sync_dict_buttons())
         self.dict_status = _hint("")
         buttons = QHBoxLayout()
-        for b in (self.dict_import, self.dict_remove, self.dict_up, self.dict_down):
+        for b in (self.dict_recommended, self.dict_import, self.dict_remove, self.dict_up, self.dict_down):
             buttons.addWidget(b)
         buttons.addStretch(1)
         self.builtin_box = QGroupBox(tr("Built-in dictionary (offline)"))
@@ -356,9 +360,10 @@ class SettingsDialog(QDialog):
         item = self.dict_list.currentItem()
         return item.data(Qt.ItemDataRole.UserRole) if item is not None else None
 
-    def _import_dictionaries(self) -> None:
-        from .dictionary_ui import import_dialog
-        report = import_dialog(self.local(), self)
+    def _import_dictionaries(self, recommended: bool = False) -> None:
+        """Import of .zip files, or (`recommended`) download and import of a recommended dictionary."""
+        from .dictionary_ui import import_dialog, recommended_dialog
+        report = (recommended_dialog if recommended else import_dialog)(self.local(), self)
         if report is None:
             return
         self.dictionaries_changed = True

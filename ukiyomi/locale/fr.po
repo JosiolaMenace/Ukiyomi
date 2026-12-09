@@ -727,7 +727,7 @@ msgstr "Lecture"
 msgid "Mouse"
 msgstr "Souris"
 
-#: settings_ui.py:125 settings_ui.py:486
+#: settings_ui.py:125 settings_ui.py:491
 msgid "Card"
 msgstr "Fiche"
 
@@ -908,94 +908,102 @@ msgid "Interface"
 msgstr "Interface"
 
 #: settings_ui.py:288
+msgid "Recommended dictionaries…"
+msgstr "Dictionnaires recommandés…"
+
+#: settings_ui.py:289
+msgid "Choose the language of the definitions and a dictionary (JMdict, KANJIDIC…): Ukiyomi downloads and imports it."
+msgstr "Choisissez la langue des définitions et un dictionnaire (JMdict, KANJIDIC…) : Ukiyomi le télécharge et l'importe."
+
+#: settings_ui.py:292
 msgid "Import…"
 msgstr "Importer…"
 
-#: settings_ui.py:290
+#: settings_ui.py:294
 msgid "Remove"
 msgstr "Retirer"
 
-#: settings_ui.py:292
+#: settings_ui.py:296
 msgid "Up"
 msgstr "Monter"
 
-#: settings_ui.py:292
+#: settings_ui.py:296
 msgid "Down"
 msgstr "Descendre"
 
-#: settings_ui.py:301
+#: settings_ui.py:305
 msgid "Built-in dictionary (offline)"
 msgstr "Dictionnaire intégré (hors ligne)"
 
-#: settings_ui.py:303
+#: settings_ui.py:307
 msgid "Imported dictionaries (the first ones come first on the card):"
 msgstr "Dictionnaires importés (les premiers passent d'abord sur la fiche) :"
 
-#: settings_ui.py:307
+#: settings_ui.py:311
 msgid "Import the .zip files of Yomitan dictionaries: Jitendex or JMdict (meanings), JMdict French (second language), KANJIDIC (kanji readings), a frequency list (BCCWJ, JPDB…). They are stored in Ukiyomi's settings folder."
 msgstr "Importez les fichiers .zip des dictionnaires Yomitan : Jitendex ou JMdict (sens), JMdict French (seconde langue), KANJIDIC (lectures des kanji), une liste de fréquence (BCCWJ, JPDB…). Ils sont rangés dans le dossier des réglages d'Ukiyomi."
 
-#: settings_ui.py:311
+#: settings_ui.py:315
 msgid "Look words up with:"
 msgstr "Chercher les mots avec :"
 
-#: settings_ui.py:312
+#: settings_ui.py:316
 msgid "Yomitan: the browser extension, which must stay open. Built-in: the dictionaries imported below, without the browser (offline)."
 msgstr "Yomitan : l'extension du navigateur, qui doit rester ouvert. Intégré : les dictionnaires importés ci-dessous, sans le navigateur (hors ligne)."
 
-#: settings_ui.py:316
+#: settings_ui.py:320
 msgid "Source of the words"
 msgstr "Source des mots"
 
-#: settings_ui.py:331 setup_check.py:76
+#: settings_ui.py:335 setup_check.py:76
 msgid "The built-in dictionary cannot be read: {error}"
 msgstr "Le dictionnaire intégré est illisible : {error}"
 
-#: settings_ui.py:332
+#: settings_ui.py:336
 msgid "words"
 msgstr "mots"
 
-#: settings_ui.py:332
+#: settings_ui.py:336
 msgid "frequency"
 msgstr "fréquence"
 
-#: settings_ui.py:332
+#: settings_ui.py:336
 msgid "kanji"
 msgstr "kanji"
 
-#: settings_ui.py:332
+#: settings_ui.py:336
 msgid "tags"
 msgstr "étiquettes"
 
-#: settings_ui.py:344
+#: settings_ui.py:348
 msgid "No dictionary imported yet."
 msgstr "Aucun dictionnaire importé pour l'instant."
 
-#: settings_ui.py:372
+#: settings_ui.py:377
 msgid "Remove a dictionary"
 msgstr "Retirer un dictionnaire"
 
-#: settings_ui.py:373
+#: settings_ui.py:378
 msgid "Remove “{title}” from the built-in dictionary? You can import its .zip file again later."
 msgstr "Retirer « {title} » du dictionnaire intégré ? Vous pourrez réimporter son fichier .zip plus tard."
 
-#: settings_ui.py:378
+#: settings_ui.py:383
 msgid "{title}: removed"
 msgstr "{title} : retiré"
 
-#: settings_ui.py:415
+#: settings_ui.py:420
 msgid "Automatic (the first in Yomitan's order)"
 msgstr "Automatique (le premier dans l'ordre de Yomitan)"
 
-#: settings_ui.py:417
+#: settings_ui.py:422
 msgid "Automatic (a dictionary in the interface language)"
 msgstr "Automatique (un dictionnaire dans la langue de l'interface)"
 
-#: settings_ui.py:418
+#: settings_ui.py:423
 msgid "No second language line"
 msgstr "Aucune"
 
-#: settings_ui.py:428
+#: settings_ui.py:433
 msgid ""
 "Always show the readings of the word's kanji\n"
 "(otherwise: click a kanji on the card)"
@@ -1003,159 +1011,159 @@ msgstr ""
 "Toujours afficher les lectures des kanji du mot\n"
 "(sinon : cliquer sur un kanji de la fiche)"
 
-#: settings_ui.py:431
+#: settings_ui.py:436
 msgid "▶ button to hear the word (JapanesePod101, needs Internet)"
 msgstr "Bouton ▶ pour écouter le mot (JapanesePod101, Internet nécessaire)"
 
-#: settings_ui.py:432
+#: settings_ui.py:437
 msgid "The word is sent to JapanesePod101 only when you click ▶."
 msgstr "Le mot n'est envoyé à JapanesePod101 que lorsque vous cliquez sur ▶."
 
-#: settings_ui.py:444
+#: settings_ui.py:449
 msgid "Text size:"
 msgstr "Taille du texte :"
 
-#: settings_ui.py:445
+#: settings_ui.py:450
 msgid "Theme:"
 msgstr "Thème :"
 
-#: settings_ui.py:447
+#: settings_ui.py:452
 msgid "Dictionary for the meanings:"
 msgstr "Dictionnaire des sens :"
 
-#: settings_ui.py:448
+#: settings_ui.py:453
 msgid "Second language line:"
 msgstr "Ligne en seconde langue :"
 
-#: settings_ui.py:449
+#: settings_ui.py:454
 msgid "No dictionary imported yet (Dictionary tab)."
 msgstr "Aucun dictionnaire importé pour l'instant (onglet Dictionnaire)."
 
-#: settings_ui.py:451
+#: settings_ui.py:456
 msgid "Incomplete list: the browser (Yomitan API) is closed."
 msgstr "Liste incomplète : le navigateur (API Yomitan) est fermé."
 
-#: settings_ui.py:452
+#: settings_ui.py:457
 msgid "The card and the Anki cards created by Ukiyomi use these dictionaries; if the chosen dictionary does not know the word, the automatic choice takes over."
 msgstr "La fiche et les cartes Anki créées par Ukiyomi utilisent ces dictionnaires ; si le dictionnaire choisi ne connaît pas le mot, le choix automatique prend le relais."
 
-#: settings_ui.py:457
+#: settings_ui.py:462
 msgid "Appearance"
 msgstr "Apparence"
 
-#: settings_ui.py:457
+#: settings_ui.py:462
 msgid "Content"
 msgstr "Contenu"
 
-#: settings_ui.py:467
+#: settings_ui.py:472
 msgid "Read the screen:"
 msgstr "Lire l'écran :"
 
-#: settings_ui.py:468
+#: settings_ui.py:473
 msgid "Choose the fixed area:"
 msgstr "Choisir la zone fixe :"
 
-#: settings_ui.py:470
+#: settings_ui.py:475
 msgid "Add the word to Anki:"
 msgstr "Ajouter le mot à Anki :"
 
-#: settings_ui.py:471
+#: settings_ui.py:476
 msgid "Card: shorten the word:"
 msgstr "Fiche : raccourcir le mot :"
 
-#: settings_ui.py:472
+#: settings_ui.py:477
 msgid "Card: lengthen the word:"
 msgstr "Fiche : rallonger le mot :"
 
-#: settings_ui.py:475
+#: settings_ui.py:480
 msgid "To change a shortcut: click in the field, then press the key combination you want. Shorten / lengthen follow the lookup key (Reading tab): {shift_k} becomes {ctrl_k} if you look up with {ctrl}, and {k} alone with simple hover; they are only taken while a card is shown, like the wheel. Emptied field (cross): no shortcut, for example if these keys are already used in a game (the wheel stays)."
 msgstr "Pour changer un raccourci : cliquez dans le champ puis appuyez sur la combinaison voulue. Raccourcir / rallonger suivent la touche de recherche (onglet Lecture) : {shift_k} devient {ctrl_k} si vous cherchez avec {ctrl}, et {k} tout seul en simple survol ; ils ne sont pris que pendant qu'une fiche est affichée, comme la molette. Champ vidé (croix) : pas de raccourci, par exemple si ces touches servent déjà dans un jeu (la molette reste)."
 
-#: settings_ui.py:481
+#: settings_ui.py:486
 msgid "To change a shortcut: click in the field, then press the key combination you want. Shorten / lengthen follow the lookup key (Reading tab): {shift_k} becomes {ctrl_k} if you look up with {ctrl}, and {k} alone with simple hover; they are only taken while a card is shown. Emptied field (cross): no shortcut."
 msgstr "Pour changer un raccourci : cliquez dans le champ puis appuyez sur la combinaison voulue. Raccourcir / rallonger suivent la touche de recherche (onglet Lecture) : {shift_k} devient {ctrl_k} si vous cherchez avec {ctrl}, et {k} tout seul en simple survol ; ils ne sont pris que pendant qu'une fiche est affichée. Champ vidé (croix) : pas de raccourci."
 
-#: settings_ui.py:486
+#: settings_ui.py:491
 msgid "Screen"
 msgstr "Écran"
 
-#: settings_ui.py:491
+#: settings_ui.py:496
 msgid "Ukiyomi — minimal card with kanji (recommended)"
 msgstr "Ukiyomi — carte minimaliste avec kanji (recommandé)"
 
-#: settings_ui.py:496
+#: settings_ui.py:501
 msgid "Yomitan card model “{name}”"
 msgstr "Modèle Yomitan « {name} »"
 
-#: settings_ui.py:500
+#: settings_ui.py:505
 msgid "(deck of the Yomitan card model)"
 msgstr "(paquet du modèle Yomitan)"
 
-#: settings_ui.py:514
+#: settings_ui.py:519
 msgid "Show on the card whether the word is already in Anki (all note types)"
 msgstr "Indiquer sur la fiche si le mot est déjà dans Anki (tous types de note)"
 
-#: settings_ui.py:516
+#: settings_ui.py:521
 msgid "Pronunciation of the word on Ukiyomi cards (JapanesePod101, needs Internet)"
 msgstr "Prononciation du mot sur les cartes Ukiyomi (JapanesePod101, Internet nécessaire)"
 
-#: settings_ui.py:517
+#: settings_ui.py:522
 msgid "The recording of the word is downloaded from JapanesePod101 (Yomitan's default audio source) into the Audio field of the card. The first time, Ukiyomi adds this field to the Ukiyomi note type: Anki may ask you to confirm, then to do a full sync. Yomitan card models use Yomitan's own audio."
 msgstr "L'enregistrement du mot est téléchargé depuis JapanesePod101 (la source audio par défaut de Yomitan) dans le champ Audio de la carte. La première fois, Ukiyomi ajoute ce champ au type de note Ukiyomi : Anki peut vous demander de confirmer, puis de faire une synchronisation complète. Les modèles de carte Yomitan utilisent l'audio de Yomitan."
 
-#: settings_ui.py:523
+#: settings_ui.py:528
 msgid "Card model:"
 msgstr "Modèle de carte :"
 
-#: settings_ui.py:524
+#: settings_ui.py:529
 msgid "Deck to add to:"
 msgstr "Paquet où ajouter :"
 
-#: settings_ui.py:528
+#: settings_ui.py:533
 msgid "Words already known: search these decks (subdecks included)"
 msgstr "Mots déjà connus : chercher dans ces paquets (sous-paquets compris)"
 
-#: settings_ui.py:531
+#: settings_ui.py:536
 msgid "Adding words"
 msgstr "Ajout des mots"
 
-#: settings_ui.py:531
+#: settings_ui.py:536
 msgid "Already in Anki"
 msgstr "Déjà dans Anki"
 
-#: settings_ui.py:541
+#: settings_ui.py:546
 msgid "No deck checked: the whole collection."
 msgstr "Aucun paquet coché : toute la collection."
 
-#: settings_ui.py:542
+#: settings_ui.py:547
 msgid "Anki search: {query}"
 msgstr "Recherche Anki : {query}"
 
-#: settings_ui.py:544
+#: settings_ui.py:549
 msgid "Anki is closed: open it to see all your decks."
 msgstr "Anki est fermé : ouvrez-le pour voir tous vos paquets."
 
-#: settings_ui.py:615
+#: settings_ui.py:620
 msgid "Invalid shortcut"
 msgstr "Raccourci invalide"
 
-#: settings_ui.py:616
+#: settings_ui.py:621
 msgid "Choose a simple combination, for example {a} or {b}."
 msgstr "Choisissez une combinaison simple, par exemple {a} ou {b}."
 
-#: settings_ui.py:621
+#: settings_ui.py:626
 msgid "Identical shortcuts"
 msgstr "Raccourcis identiques"
 
-#: settings_ui.py:621
+#: settings_ui.py:626
 msgid "Each shortcut must be different."
 msgstr "Chaque raccourci doit être différent."
 
-#: settings_ui.py:625
+#: settings_ui.py:630
 msgid "Identical keys"
 msgstr "Touches identiques"
 
-#: settings_ui.py:626
+#: settings_ui.py:631
 msgid "The key to copy must be different from the key to look up."
 msgstr "La touche pour copier doit être différente de celle pour chercher."
 
