@@ -95,10 +95,12 @@ KANJI_PLACEHOLDER = {"onyomi": ["ショク", "ジキ"], "kunyomi": ["く.う", "
 
 def apply_lookup(overlay: Overlay, hit: Hit, result, anki: Optional[AnkiResult] = None,
                  kanji: Optional[dict[str, dict]] = None, dictionaries: tuple[str, str] = ("", ""),
-                 audio: bool = False) -> None:
+                 audio: bool = False, kanji_measure: Optional[dict[str, dict]] = None) -> None:
     """Updates the overlay with a lookup result (list of entries) or an error.
     `kanji`: readings of the word's kanji to show (section opened by a click on a kanji);
-    `dictionaries`: main and backup dictionaries chosen in the settings; `audio`: ▶ button."""
+    `dictionaries`: main and backup dictionaries chosen in the settings; `audio`: ▶ button;
+    `kanji_measure`: the real readings of the word's kanji when already known (section still folded), to measure
+    the room the unfolded card will take; otherwise typical readings are used."""
     if isinstance(result, Exception):
         overlay.set_hover(hit.char, [], message_html(str(result), error=True), hit.block.vertical)
     elif not result:
@@ -115,7 +117,8 @@ def apply_lookup(overlay: Overlay, hit: Hit, result, anki: Optional[AnkiResult] 
         # kanji section folded: the unfolded card (placeholder readings, same number of lines) tells how much room
         # it will take after a click on a kanji
         term = ((result[0].get("headwords") or [{}])[0]).get("term", "")
-        unfolded = card({c: KANJI_PLACEHOLDER for c in kanji_chars(term)}) if not kanji and kanji_chars(term) else None
+        measure = kanji_measure or {c: KANJI_PLACEHOLDER for c in kanji_chars(term)}
+        unfolded = card(measure) if not kanji and kanji_chars(term) else None
         overlay.set_hover(hit.char, hit.block.span(hit.offset, match_length(result)), card(kanji),
                           hit.block.vertical, unfolded=unfolded)
 
@@ -1464,7 +1467,7 @@ class App:
         """Redraws the card shown (Anki state, kanji section)."""
         apply_lookup(self.overlay, shown.hit, shown.entries, shown.anki,
                      kanji=shown.kanji if shown.kanji_open else None, dictionaries=self._dictionaries(),
-                     audio=self.s.card_audio)
+                     audio=self.s.card_audio, kanji_measure=None if shown.kanji_open else self._cached_kanji(shown))
 
     # ------------------------------------------------------------ readings of the word's kanji
     def toggle_kanji(self) -> None:
@@ -1693,12 +1696,31 @@ class App:
             except Exception as e:  # noqa: BLE001 — unexpected answer: shown, never cached
                 log.exception("Yomitan lookup")
                 res = e
-            self.bridge.lookup_done.emit(req, (hit, text), res)
+            self.bridge.lookup_done.emit(req, (hit, text, self._kanji_for_room(res)), res)
 
         self.lookup_pool.submit(task)
 
+    def _kanji_for_room(self, res) -> dict[str, Optional[dict]]:
+        """Lookup thread, built-in dictionary: readings of the found word's kanji, read at once (a few ms from the
+        local dictionary) so that the card is placed where it still fits once a click on a kanji unfolds them.
+        With Yomitan (the browser), typical readings are used instead: no extra requests at each hover."""
+        if not (isinstance(res, list) and res and getattr(self.yomitan, "builtin", False)):
+            return {}
+        term = ((res[0].get("headwords") or [{}])[0]).get("term", "")
+        found: dict[str, Optional[dict]] = {}
+        for c in kanji_chars(term):
+            if c in self.kanji_cache:
+                continue
+            try:
+                entries = self.yomitan.kanji_entries(c)
+            except Exception:  # noqa: BLE001 — no kanji dictionary, unreadable…: typical readings instead
+                return {}
+            found[c] = entries[0] if entries else None
+        return found
+
     def _on_lookup_done(self, req: int, payload, res) -> None:
-        hit, text = payload
+        hit, text, kanji = payload
+        self.kanji_cache.update(kanji)
         if isinstance(res, YomitanError):
             self._yomitan_down_until = time.monotonic() + 3.0
             self._yomitan_error = res

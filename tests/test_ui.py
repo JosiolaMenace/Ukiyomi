@@ -260,3 +260,27 @@ def test_popup_stays_out_of_the_taskbar():
     assert r.bottom() <= 500                          # above the word, not under the taskbar
     ov._usable = None
     assert ov.popup_rect().top() == 538               # whole screen: the card would fit below
+
+
+def test_room_below_is_measured_with_the_real_kanji_readings_when_known():
+    """A kanji with many readings (生) takes more room than the typical readings: when they are known, the
+    room kept below the word is measured with them, so that a click on the kanji never lacks room."""
+    from types import SimpleNamespace
+
+    from PySide6.QtWidgets import QApplication
+
+    from ukiyomi.app import apply_lookup
+    QApplication.instance() or QApplication([])
+    seen = []
+    overlay = SimpleNamespace(set_hover=lambda *a, unfolded=None: seen.append(unfolded))
+    block = SimpleNamespace(span=lambda offset, n: [], vertical=False)
+    hit = SimpleNamespace(char=None, block=block, offset=0)
+    entry = {"headwords": [{"term": "生", "reading": "せい"}], "maxOriginalTextLength": 1,
+             "definitions": [{"dictionary": "Jitendex.org", "entries": ["life"]}]}
+    many = {"生": {"onyomi": ["セイ", "ショウ"], "definitions": ["life", "genuine", "birth"],
+                   "kunyomi": ["い.きる", "い.かす", "い.ける", "う.まれる", "う.まれ", "うまれ", "う.む", "お.う",
+                               "は.える", "は.やす", "き", "なま", "なま-", "な.る", "な.す", "む.す", "-う"]}}
+    apply_lookup(overlay, hit, [entry])
+    apply_lookup(overlay, hit, [entry], kanji_measure=many)
+    typical, real = seen
+    assert "genuine" in real and "genuine" not in typical and len(real) > len(typical)   # the real readings
