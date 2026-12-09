@@ -1,18 +1,18 @@
 # Version information of Ukiyomi.exe (Properties › Details; name shown by Windows instead of "Python").
 # Keep the version in line with pyproject.toml.
 VSVersionInfo(
-  ffi=FixedFileInfo(filevers=(1, 0, 0, 0), prodvers=(1, 0, 0, 0), mask=0x3f, flags=0x0, OS=0x40004,
+  ffi=FixedFileInfo(filevers=(1, 1, 0, 0), prodvers=(1, 1, 0, 0), mask=0x3f, flags=0x0, OS=0x40004,
                     fileType=0x1, subtype=0x0, date=(0, 0)),
   kids=[
     StringFileInfo([StringTable("040904B0", [
       StringStruct("CompanyName", "JosiolaMenace"),
       StringStruct("FileDescription", "Ukiyomi"),
-      StringStruct("FileVersion", "1.0.0"),
+      StringStruct("FileVersion", "1.1.0"),
       StringStruct("InternalName", "Ukiyomi"),
       StringStruct("LegalCopyright", "Copyright (C) 2026 JosiolaMenace, GPL-3.0-or-later"),
       StringStruct("OriginalFilename", "Ukiyomi.exe"),
       StringStruct("ProductName", "Ukiyomi"),
-      StringStruct("ProductVersion", "1.0.0"),
+      StringStruct("ProductVersion", "1.1.0"),
     ])]),
     VarFileInfo([VarStruct("Translation", [0x0409, 1200])]),
   ],

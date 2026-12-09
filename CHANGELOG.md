@@ -1,5 +1,20 @@
 # Changelog
 
+## 1.1.0 (2026-12-09)
+
+- Setup check, dictionaries: a **Recommended dictionaries** button downloads and imports a dictionary in one
+  click (JMdict in English, French, German, Spanish and other languages; KANJIDIC; JMnedict), from the
+  jmdict-yomitan project. Importing your own `.zip` files (Jitendex, frequency lists…) is still there.
+- Setup check, Anki: a button copies AnkiConnect's add-on code, and the line turns green by itself once Anki
+  answers; Ukiyomi now checks that AnkiConnect really answers, not only that its port is open.
+- Setup check, text recognition: Ukiyomi tests it by reading a sample text. On Windows 10 (or when the Snipping
+  Tool's recognition is unavailable), an **Install Japanese OCR** button installs Windows' Japanese text
+  recognition (Windows asks for administrator permission).
+- Two screens with different scaling (for example 100 % and 150 %) on Windows: the overlay and the card now show
+  on the screen that was read.
+
+Thanks to @Beurreboule for these three contributions.
+
 ## 1.0.0 (2026-12-04)
 
 First public version. Out of the box: English interface, plain hover (the card appears when the mouse rests

@@ -1,6 +1,6 @@
 ﻿; Ukiyomi's installer (Inno Setup 6): from the dist\app\Ukiyomi folder built by PyInstaller.
 ;
-;     ISCC.exe /DAppVersion=1.0.0 packaging\ukiyomi.iss      (packaging\build.ps1 does it)
+;     ISCC.exe /DAppVersion=1.1.0 packaging\ukiyomi.iss      (packaging\build.ps1 does it)
 ;
 ; Installs for the current user only (no administrator rights) in %LOCALAPPDATA%\Programs\Ukiyomi;
 ; Start menu shortcut carrying Ukiyomi's notification identity; desktop shortcut and start with Windows
@@ -8,7 +8,7 @@
 ; the imported dictionaries (AppData\Local\Ukiyomi).
 
 #ifndef AppVersion
-  #define AppVersion "1.0.0"
+  #define AppVersion "1.1.0"
 #endif
 #define Root ".."
 

@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "ukiyomi"
-version = "1.0.0"
+version = "1.1.0"
 description = "Read Japanese anywhere on your screen with a hover dictionary and one-key Anki cards"
 requires-python = ">=3.11"
 license = "GPL-3.0-or-later"   # full text: LICENSE; third-party components: THIRD_PARTY.md
