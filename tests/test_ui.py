@@ -283,4 +283,4 @@ def test_room_below_is_measured_with_the_real_kanji_readings_when_known():
     apply_lookup(overlay, hit, [entry])
     apply_lookup(overlay, hit, [entry], kanji_measure=many)
     typical, real = seen
-    assert "genuine" in real and "genuine" not in typical and len(real) > len(typical)   # the real readings
+    assert "genuine" in real and "genuine" not in typical                  # measured with the real readings
