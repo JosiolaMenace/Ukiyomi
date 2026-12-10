@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.1.0 (2026-12-09)
+## 1.1.0 (2026-12-10)
 
 - Setup check, dictionaries: a **Recommended dictionaries** button downloads and imports a dictionary in one
   click (JMdict in English, French, German, Spanish and other languages; KANJIDIC; JMnedict), from the
