@@ -12,6 +12,6 @@ ReleaseDate: 2026-12-10
 Installers:
   - Architecture: x64
     InstallerUrl: https://github.com/JosiolaMenace/Ukiyomi/releases/download/v1.1.0/Ukiyomi-1.1.0-setup.exe
-    InstallerSha256: 0DE4796C173D7641CA66D8CEB9539151E282960880397F8B505D1F06F211E1DE
+    InstallerSha256: 051BA090D2160741E8E5180E82F8D71262C819B62CF02021FDE1DEAA7FAC8E08
 ManifestType: installer
 ManifestVersion: 1.10.0
