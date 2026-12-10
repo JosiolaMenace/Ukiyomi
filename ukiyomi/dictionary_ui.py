@@ -3,16 +3,21 @@ the import (about a minute for Jitendex) runs in a separate thread, the interfac
 from __future__ import annotations
 
 import logging
-import threading
 import tempfile
-import urllib.request
+import threading
 import webbrowser
 from pathlib import Path
 from typing import Callable, Optional
 
+from . import web
 from .i18n import tr
 
 log = logging.getLogger(__name__)
+_abandoned: list = []   # relays of cancelled downloads: their thread may still be waiting for the network
+
+
+class Cancelled(Exception):
+    """The Cancel button, seen by the download or the import in its thread (a half-done import is undone)."""
 
 
 def run_imports(local, paths: list[str], on_progress: Callable[[str, int, int], None]) -> list[str]:
@@ -24,6 +29,8 @@ def run_imports(local, paths: list[str], on_progress: Callable[[str, int, int], 
         name = Path(path).name
         try:
             info = local.store.import_zip(Path(path), progress=lambda i, n, name=name: on_progress(name, i, n))
+        except Cancelled:
+            raise
         except Exception as e:  # noqa: BLE001 — damaged or unexpected file: reported, and the next ones are imported
             if not isinstance(e, (DictionaryImportError, OSError)):
                 log.warning("import of %s: %r", name, e)
@@ -40,7 +47,12 @@ LANGUAGES = {"English": "english", "Français": "french", "Deutsch": "german",
 
 
 def recommended_dictionaries(language):
+    """(label, files to download, separated by a space). JMdict knows far fewer words in the other languages than
+    in English: it is first offered with the English one, which answers for the words it lacks."""
     choices = [(tr("JMdict — vocabulary"), f"JMdict_{language}.zip")]
+    if language != "english":
+        choices.insert(0, (tr("JMdict — vocabulary, with English for the missing words"),
+                           f"JMdict_{language}.zip JMdict_english.zip"))
     if language == "english":
         choices.append((tr("JMdict — vocabulary with examples"), "JMdict_english_with_examples.zip"))
     if language in {"english", "french", "spanish"}:
@@ -83,7 +95,8 @@ def recommended_dialog(local, parent=None):
     tools.setPopupMode(QToolButton.ToolButtonPopupMode.InstantPopup)
     menu = QMenu(tools)
     direct = menu.addAction(tr("Download ZIP in browser"))
-    direct.triggered.connect(lambda: webbrowser.open(DICTIONARY_BASE + dictionary.currentData()))
+    direct.triggered.connect(lambda: [webbrowser.open(DICTIONARY_BASE + name)
+                                      for name in dictionary.currentData().split()])
     tools.setMenu(menu)
     footer = QHBoxLayout()
     footer.addWidget(tools)
@@ -91,13 +104,13 @@ def recommended_dialog(local, parent=None):
     footer.addWidget(buttons)
     layout.addLayout(footer)
     if dialog.exec():
-        return progress_dialog(local, [], parent, dictionary.currentData())
+        return progress_dialog(local, [], parent, dictionary.currentData().split())
     return None
 
 
 def download_dictionary(name, folder, progress):
     path = Path(folder) / name
-    with urllib.request.urlopen(DICTIONARY_BASE + name, timeout=30) as response, path.open("wb") as target:
+    with web.urlopen(DICTIONARY_BASE + name, timeout=30) as response, path.open("wb") as target:
         total = int(response.headers.get("Content-Length", 0))
         received = 0
         while chunk := response.read(256 * 1024):
@@ -121,7 +134,9 @@ def import_dialog(local, parent=None) -> Optional[str]:
     return progress_dialog(local, paths, parent)
 
 
-def progress_dialog(local, paths, parent, download=None):
+def progress_dialog(local, paths, parent, download=()):
+    """Imports `paths`, or the recommended dictionaries `download` (file names) once they are all downloaded, with
+    a progress window that can be cancelled. Returns the report."""
     from PySide6.QtCore import QEventLoop, QObject, Qt, Signal
     from PySide6.QtWidgets import QProgressDialog
 
@@ -130,16 +145,19 @@ def progress_dialog(local, paths, parent, download=None):
         done = Signal()
 
     relay = Relay()
-    box = QProgressDialog(tr("Importing…"), "", 0, 0, parent)
+    box = QProgressDialog(tr("Importing…"), tr("Cancel"), 0, 0, parent)
     box.setWindowTitle(tr("Import Yomitan dictionaries"))
     box.setAutoClose(False)
     box.setAutoReset(False)
-    box.setCancelButton(None)   # a half-done import cancels itself (transaction): no button
     box.setWindowModality(Qt.WindowModality.ApplicationModal)
     box.setMinimumDuration(0)
     box.setMinimumWidth(420)
 
+    cancelled, importing_now = threading.Event(), threading.Event()
+
     def show(name: str, i: int, n: int) -> None:
+        if cancelled.is_set():
+            return
         box.setLabelText(name)
         box.setMaximum(n)
         box.setValue(i)
@@ -149,16 +167,48 @@ def progress_dialog(local, paths, parent, download=None):
     relay.done.connect(loop.quit)
     result: list[str] = []
 
+    def cancel() -> None:
+        cancelled.set()
+        if importing_now.is_set():   # the import stops at its next step and undoes what it had written: waited for
+            box.setCancelButton(None)
+            box.setLabelText(tr("Cancelling…"))
+            box.setMaximum(0)
+            box.show()
+        else:                        # download: nothing to undo, no need to wait for a slow network
+            _abandoned.append(relay)
+            loop.quit()
+
+    box.canceled.connect(cancel, Qt.ConnectionType.QueuedConnection)   # after the window has reacted to its button
+
+    def report(label: str, i: int, n: int) -> None:
+        if cancelled.is_set():
+            raise Cancelled
+        relay.progress.emit(label, i, n)
+
+    def import_all(files: list[str]) -> None:
+        importing_now.set()   # before looking at `cancelled`: cancel() sets it, then looks at importing_now
+        for file in files:
+            if cancelled.is_set():
+                raise Cancelled
+            result.extend(run_imports(local, [file], lambda name, i, n: report(
+                tr("Importing {file}…").format(file=name), i, n)))
+
     def work() -> None:
         try:
-            def importing(name, i, n):
-                relay.progress.emit(tr("Importing {file}…").format(file=name), i, n)
             if download:
                 with tempfile.TemporaryDirectory() as folder:
-                    path = download_dictionary(download, folder, relay.progress.emit)
-                    result.extend(run_imports(local, [path], importing))
+                    try:
+                        files = [download_dictionary(name, folder, report) for name in download]
+                    except OSError as e:   # no internet, GitHub unreachable, full disk…
+                        log.warning("dictionary download: %r", e)
+                        result.append(tr("The download failed. Check your Internet connection, or use More options › "
+                                         "Download ZIP in browser. ({error})").format(error=e))
+                        return
+                    import_all(files)
             else:
-                result.extend(run_imports(local, paths, importing))
+                import_all(paths)
+        except Cancelled:
+            pass
         except Exception as e:  # noqa: BLE001 — locked database, full disk…: reported, never a crash
             result.append(tr("Import failed: {error}").format(error=e))
         finally:
@@ -168,6 +218,7 @@ def progress_dialog(local, paths, parent, download=None):
     box.show()
     threading.Thread(target=work, name="import", daemon=True).start()
     loop.exec()
+    box.canceled.disconnect(cancel)   # closing the window also says "canceled"
     box.close()
     box.deleteLater()
-    return "\n".join(result)
+    return "\n".join(result + ([tr("Cancelled.")] if cancelled.is_set() else []))

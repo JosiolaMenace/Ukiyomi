@@ -1,5 +1,6 @@
 # Exact versions of the libraries inside the release builds (.github/workflows/release.yml): those of the
-# v1.0.0 build. Change them on purpose, then build and try the app before tagging a new version:
+# v1.0.0 build, and truststore since 1.1.0. Change them on purpose, then build and try the app before
+# tagging a new version:
 #     pip install -e ".[dev,build]" -c packaging/constraints.txt
 # The Tests workflow keeps using the latest versions, so that a coming problem shows there first.
 
@@ -11,6 +12,9 @@ shiboken6==6.12.1
 pillow==13.0.0
 numpy==2.4.6
 mss==10.2.0
+
+# HTTPS certificates checked by the system
+truststore==0.10.5
 
 # Windows: Snipping Tool OCR, Windows OCR and notifications
 oneocr==1.0.12

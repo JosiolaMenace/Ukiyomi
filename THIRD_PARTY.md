@@ -14,6 +14,7 @@ version, in a `licenses` folder: `_internal\licenses` in the Ukiyomi folder on W
 | [Qt](https://www.qt.io/) and [PySide6](https://pypi.org/project/PySide6-Essentials/) (Qt for Python, with shiboken6) | Interface: overlay, card, settings, icon | LGPL-3.0 (`licenses/LGPL-3.0.txt`, with the GNU GPL in `LICENSE`). Qt's libraries are separate files that can be replaced. Source code: [download.qt.io](https://download.qt.io/official_releases/QtForPython/pyside6/) (`PySide6-<version>-src`) |
 | [Pillow](https://pypi.org/project/pillow/) | Images; embeds libjpeg-turbo, libpng, libwebp, FreeType, HarfBuzz, LittleCMS, OpenJPEG, zlib… | MIT-CMU; the embedded libraries' licenses are in Pillow's license file |
 | [NumPy](https://pypi.org/project/numpy/) | Image computations; embeds OpenBLAS | BSD-3-Clause and others (in its license files) |
+| [truststore](https://pypi.org/project/truststore/) | Secure connections checked with the certificates of Windows or macOS | MIT |
 | [oneocr](https://pypi.org/project/oneocr/) | Calls the Snipping Tool's text recognition (Windows) | MIT |
 | [mss](https://pypi.org/project/mss/) | Screen capture (Windows) | MIT |
 | [winrt](https://pypi.org/project/winrt-runtime/) | Windows notifications and Windows' own text recognition | MIT |
@@ -38,11 +39,12 @@ Ukiyomi's Yomitan API bridge (`ukiyomi/bridge.py`) speaks the same protocol as
 [yomitan-api](https://github.com/yomidevs/yomitan-api) (GPL-3.0). It is a separate implementation written for
 Ukiyomi.
 
-## Online service
+## Online services
 
 | Service | Role |
 |---|---|
 | [JapanesePod101](https://www.japanesepod101.com/) | Recordings of words (the ▶ button and, if turned on, the Audio field of Anki cards), the same source Yomitan uses by default. Fetched only when asked; the recordings are not distributed with Ukiyomi. |
+| [jmdict-yomitan](https://github.com/yomidevs/jmdict-yomitan) | The **Recommended dictionaries**, downloaded from its GitHub releases only when asked and not distributed with Ukiyomi: JMdict, JMnedict and KANJIDIC, the property of the [Electronic Dictionary Research and Development Group](https://www.edrdg.org/), used under its [licence](https://www.edrdg.org/edrdg/licence.html) (CC BY-SA 4.0). |
 
 ## Code adapted from other projects
 
@@ -59,8 +61,8 @@ Ukiyomi.
   [yomitan-jlpt-vocab](https://github.com/stephenmk/yomitan-jlpt-vocab) by stephenmk (CC BY-SA 4.0).
   These files keep their own license. There is no official JLPT list: the level shown is an estimate.
 - **Dictionaries** (JMdict, Jitendex, KANJIDIC, frequency lists…) are not included: they come from the user's
-  own Yomitan installation, or from the .zip files the user imports into the built-in dictionary, under their
-  own licenses.
+  own Yomitan installation, from the .zip files the user imports into the built-in dictionary, or from
+  jmdict-yomitan (see Online services), under their own licenses.
 
 ## Images
 

@@ -99,7 +99,8 @@ def anki_row(adder) -> Row:
             return tr("Code copied. Restart Anki after installation.")
 
         return Row("anki", WARN, tr("Anki (optional)"),
-                   tr("In Anki, open Tools → Add-ons → Get Add-ons, paste 2055492159 and restart Anki."),
+                   tr("Anki does not answer. If AnkiConnect is already installed, just open Anki. Otherwise, in Anki, "
+                      "open Tools → Add-ons → Get Add-ons, paste 2055492159 and restart Anki."),
                    [(tr("Copy add-on code"), copy_code), (tr("Get AnkiConnect"), lambda: open_link(ANKICONNECT_PAGE))])
     if adder.model_name in names:
         return Row("anki", OK, tr("Anki (optional)"),
@@ -115,6 +116,12 @@ def anki_row(adder) -> Row:
     return Row("anki", WARN, tr("Anki (optional)"),
                tr("Anki answers; the “Ukiyomi” note type will be created at the first card, or now."),
                [(tr("Create the note type"), create)])
+
+
+def waits_for_anki(rows: list[Row]) -> bool:
+    """True if the Anki line says that Anki does not answer (closed, or without AnkiConnect)."""
+    return any(r.key == "anki" and r.state == WARN and any(label == tr("Copy add-on code") for label, _ in r.actions)
+               for r in rows)
 
 
 def keys_row(settings, open_settings: Callable[[], None]) -> Row:
@@ -218,9 +225,7 @@ def SetupDialog(make_rows: Callable[[], list[Row]], parent=None, anki_connected=
         def check_anki(self):
             """AnkiConnect just installed: the line turns green by itself once Anki answers (asked in the
             background, Anki may take a moment)."""
-            if self.checking or self._anki_asking or not self.isActiveWindow() or not any(
-                    r.key == "anki" and r.state == WARN and any(label == tr("Copy add-on code") for label, _ in r.actions)
-                    for r in self.rows):
+            if self.checking or self._anki_asking or not self.isActiveWindow() or not waits_for_anki(self.rows):
                 return
             self._anki_asking = True
 
@@ -267,6 +272,8 @@ def SetupDialog(make_rows: Callable[[], list[Row]], parent=None, anki_connected=
                 if w is not None:
                     w.setParent(None)   # removed right away (otherwise still found until it is destroyed)
                     w.deleteLater()
+            if waits_for_anki(self.rows) and not waits_for_anki(rows):
+                self.message.pop("anki", None)   # "Code copied. Restart Anki…": done
             self.rows = rows
             for i, row in enumerate(self.rows):
                 mark, color = STATE_MARKS[row.state]

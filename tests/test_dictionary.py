@@ -276,3 +276,12 @@ def test_import_refuses_oversized_files_and_keeps_going_after_a_bad_one(tmp_path
     lines = run_imports(d, [str(broken), str(good)], lambda *a: None)
     assert "broken.zip" in lines[0] and lines[1].startswith("Good")
     d.store.close()
+
+
+def test_a_newer_edition_replaces_the_older_one_in_its_place(tmp_path):
+    d = LocalDictionary(tmp_path / "dict.sqlite")
+    for i, title in enumerate(("JMdict [2026-12-09]", "JMdict (French) [2026-12-09]", "Names [English]",
+                               "Names [French]", "KANJIDIC [2026-343]", "JMdict [2027-01-15]", "KANJIDIC [2027-015]")):
+        d.store.import_zip(make_zip(tmp_path / f"{i}.zip", title, TERMS))
+    assert [x.title for x in d.dictionaries()] == ["JMdict [2027-01-15]", "JMdict (French) [2026-12-09]",
+                                                   "Names [English]", "Names [French]", "KANJIDIC [2027-015]"]

@@ -105,7 +105,8 @@ where they are displayed). Translations live in `ukiyomi/locale/<language>.po`, 
 - **After changing texts in the code**: run `.venv\Scripts\python tools/update_po.py`, then fill in the new empty
   `msgstr`. A test fails while a text has no translation, or when its `{fields}` differ from the English.
 
-The dictionary card itself stays in English, like the dictionaries it shows.
+On the dictionary card, the names of the conjugations (past, negative…) and the messages are translated too; the
+meanings stay in the language of the dictionaries.
 
 ## Building the installer and the Mac app
 

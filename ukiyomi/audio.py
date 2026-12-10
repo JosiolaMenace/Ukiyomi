@@ -20,6 +20,7 @@ import urllib.request
 from pathlib import Path
 from typing import Optional
 
+from . import web
 from .textutil import is_kana
 
 log = logging.getLogger(__name__)
@@ -58,7 +59,7 @@ def download(term: str, reading: str, timeout: float = 6.0, opener=None) -> tupl
         return MISSING, None
     req = urllib.request.Request(jpod_url(term, reading), headers={"User-Agent": "Ukiyomi"})
     try:
-        with (opener or urllib.request.urlopen)(req, timeout=timeout) as r:
+        with (opener or web.urlopen)(req, timeout=timeout) as r:
             data = r.read(MAX_BYTES + 1)
     except (urllib.error.URLError, TimeoutError, ConnectionError, OSError, ValueError) as e:
         log.warning("word audio unavailable (%s): %s", SOURCE_NAME, e)

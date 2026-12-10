@@ -27,3 +27,10 @@ def test_every_rule_of_the_deinflector_has_a_label():
     assert names <= set(INFLECTION_LABELS), names - set(INFLECTION_LABELS)
     found = [c for c in default_deinflector().deinflect("食べさせられなかった") if c.text == "食べる"]
     assert any(inflection_text(list(c.rules)) == "causatif · potentiel ou passif · négatif · passé" for c in found)
+
+
+def test_slang_sound_changes_are_not_called_imperative():
+    for text, word, label in (("すげえ", "すごい", "prononciation familière"),
+                              ("知らねえ", "知る", "négatif · prononciation familière")):
+        found = [inflection_text(list(c.rules)) for c in default_deinflector().deinflect(text) if c.text == word]
+        assert label in found, found

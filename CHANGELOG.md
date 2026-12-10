@@ -4,7 +4,11 @@
 
 - Setup check, dictionaries: a **Recommended dictionaries** button downloads and imports a dictionary in one
   click (JMdict in English, French, German, Spanish and other languages; KANJIDIC; JMnedict), from the
-  jmdict-yomitan project. Importing your own `.zip` files (Jitendex, frequency lists…) is still there.
+  jmdict-yomitan project. Languages other than English know fewer words: they are offered together with the
+  English JMdict, which answers for the missing ones. Importing your own `.zip` files (Jitendex, frequency
+  lists…) is still there.
+- Importing a newer edition of a dictionary (the date in its name changes) replaces the older one instead of
+  adding a second copy, and an import can be cancelled.
 - Setup check, Anki: a button copies AnkiConnect's add-on code, and the line turns green by itself once Anki
   answers; Ukiyomi now checks that AnkiConnect really answers, not only that its port is open.
 - Setup check, text recognition: Ukiyomi tests it by reading a sample text. On Windows 10 (or when the Snipping
@@ -27,7 +31,11 @@
 - OneOCR now and then crashed while starting, and Ukiyomi then read with Windows' less accurate recognition until
   the next restart: it now tries OneOCR once more, and goes back to it when the setup check finds it working.
 
-Thanks to @Beurreboule for these three contributions.
+- The pronunciation and the dictionary downloads have their secure connections checked by Windows or macOS, like a
+  browser: on some PCs, and in the Mac app, they could be refused.
+
+Thanks to @Beurreboule for the guided setup (recommended dictionaries, AnkiConnect), the Japanese OCR test and
+installation on Windows, and the two-screen fix.
 
 ## 1.0.0 (2026-12-04)
 

@@ -203,7 +203,11 @@ def probe(engine_type) -> str:
             font = ImageFont.load_default(size=48)
             expected = "12345"
         ImageDraw.Draw(sample).text((12, 12), expected, font=font, fill="black")
-        lines = engine_type().recognize(sample)
+        try:
+            engine = engine_type()
+        except EngineStartError:   # OneOCR now and then crashes while starting: once more, as open_engine() does
+            engine = engine_type()
+        lines = engine.recognize(sample)
         if not any(expected in line.text.replace(" ", "") for line in lines):
             return tr("The OCR test text was not recognized.")
     except Exception as error:
@@ -228,12 +232,15 @@ def install_japanese_ocr() -> str:
                "-ArgumentList '/Online','/Add-Capability','/CapabilityName:Language.OCR~~~ja-JP~0.0.1.0' "
                "-WorkingDirectory ([Environment]::SystemDirectory) -Verb RunAs -Wait -PassThru; exit $p.ExitCode")
     process.start(POWERSHELL, ["-NoProfile", "-NonInteractive", "-Command", command])
-    progress.show()
-    loop.exec()
+    if process.state() != QProcess.ProcessState.NotRunning:   # refused at once (PowerShell blocked): no wait
+        progress.show()
+        loop.exec()
     progress.close()
+    if process.error() == QProcess.ProcessError.FailedToStart:
+        return tr("Windows PowerShell could not start. Add Japanese from “Language settings” instead.")
     if process.exitCode() == 3010:
         return tr("Restart Windows to finish installing Japanese OCR.")
-    if process.error() == QProcess.ProcessError.FailedToStart or process.exitCode() != 0:
+    if process.exitCode() != 0:
         return tr("Installation failed or was cancelled (code {code}).").format(code=process.exitCode())
     return ""
 
@@ -263,11 +270,12 @@ def ocr_row():
     if snipping_tool_reads_text():
         error = probe(OneOcrEngine)
         if not error:
-            return Row("ocr", OK, tr("Text recognition"), "OneOCR: ✓")
+            return Row("ocr", OK, tr("Text recognition"),
+                       tr("Ready: a sample text was read with the Snipping Tool's recognition (OneOCR)."))
         details.append("OneOCR: " + error)
         actions.append((tr("Get Snipping Tool"), lambda: open_link(STORE_SNIPPING_TOOL)))
     error = probe(WindowsOcrEngine)
-    details.append(tr("Japanese Windows OCR") + ": " + (error or "✓"))
+    details.append(tr("Japanese Windows OCR") + ": " + (error or tr("ready")))
     if error and not windows_ocr_available():
         actions.extend([(tr("Install Japanese OCR"), install_japanese_ocr),
                         (tr("Language settings"), lambda: open_link(LANGUAGE_SETTINGS))])

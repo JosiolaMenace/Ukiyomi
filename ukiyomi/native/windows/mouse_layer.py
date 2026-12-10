@@ -231,6 +231,11 @@ class MouseLayer(threading.Thread):
             left, self.state.left = self.state.left, False
         return left
 
+    @property
+    def left_by_click(self) -> bool:
+        """After take_left(): the overlay ended on a click (False: on the wheel)."""
+        return self.state.left_click
+
     def engage(self, start: Point, bounds: Rect, hide_cursor: bool = True, timeout: float = 2.0) -> bool:
         """Holds the mouse; the virtual pointer starts at `start` and stays within `bounds`."""
         if not IS_WINDOWS or not self._tid:

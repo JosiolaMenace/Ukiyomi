@@ -45,10 +45,10 @@ INFLECTION_LABELS = {
     "continuative": N_("stem"), "-ちゃう": N_("completed (casual)"), "-ちまう": N_("completed (casual)"),
     "-しまう": N_("completed"), "-ちゃ": N_("-te wa (casual)"), "-おく": N_("done in advance"),
     "-いる": N_("ongoing"), "-ず": N_("without"), "-ぬ": N_("negative (literary)"), "-ん": N_("negative (casual)"),
-    "-ざる": N_("negative (literary)"), "-ねば": N_("must"), "-んばかり": N_("as if about to"),
+    "-ざる": N_("negative (literary)"), "-ねば": N_("negative conditional"), "-んばかり": N_("as if about to"),
     "-んとする": N_("about to"), "-む": N_("volitional (archaic)"), "-く": N_("adverb"), "-さ": N_("noun (-sa)"),
     "-げ": N_("seeming"), "-がる": N_("showing signs of"), "-やがる": N_("contemptuous"),
-    "-やしない": N_("emphatic negative"), "-やしません": N_("emphatic negative"), "-え": N_("imperative (casual)"),
+    "-やしない": N_("emphatic negative"), "-やしません": N_("emphatic negative"), "-え": N_("casual pronunciation"),
     "n-slang": N_("casual"), "kansai-ben": N_("Kansai dialect"), "-き": N_("attributive (archaic)"),
     "-ふ": N_("archaic"),
 }

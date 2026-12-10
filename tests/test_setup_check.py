@@ -241,3 +241,49 @@ def test_a_failing_check_is_shown_instead_of_crashing():
         app.processEvents()
         time.sleep(0.01)
     assert dlg.rows[0].state == BAD and "disk on fire" in dlg.findChild(QLabel, "row_error").text()
+
+
+def test_the_copied_code_note_goes_away_once_anki_answers():
+    import time
+
+    from PySide6.QtWidgets import QApplication, QLabel
+    qapp = QApplication.instance() or QApplication([])
+    adder = Adder(False, ["Ukiyomi"])
+    assert "ouvrez simplement Anki" in anki_row(adder).detail      # Anki may just be closed
+    dlg = SetupDialog(lambda: [anki_row(adder)])
+
+    def settle():
+        end = time.monotonic() + 5
+        while dlg.checking and time.monotonic() < end:
+            qapp.processEvents()
+            time.sleep(0.01)
+        return dlg.findChild(QLabel, "row_anki").text()
+    settle()
+    dlg._run("anki", dlg.rows[0].actions[0][1])
+    assert "Code copié" in settle()
+    adder.anki.up = True
+    dlg.refresh()
+    assert "Code copié" not in settle() and dlg.rows[0].state == OK
+
+
+@pytest.mark.skipif(not IS_WINDOWS, reason="Windows only")
+def test_japanese_ocr_installation_never_waits_for_a_powershell_that_cannot_start(monkeypatch, tmp_path):
+    from PySide6.QtWidgets import QApplication
+    QApplication.instance() or QApplication([])
+    monkeypatch.setattr(engines, "POWERSHELL", str(tmp_path / "missing.exe"))
+    assert "PowerShell" in engines.install_japanese_ocr()
+
+
+def test_probe_tries_an_engine_that_crashes_while_starting_once_more():
+    starts = []
+
+    class Flaky:
+        def __init__(self):
+            starts.append(1)
+            if len(starts) == 1:
+                raise engines.EngineStartError("access violation")
+
+        def recognize(self, image):
+            from types import SimpleNamespace
+            return [SimpleNamespace(text="こんにちは 12345")]
+    assert engines.probe(Flaky) == "" and len(starts) == 2

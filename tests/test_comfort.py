@@ -193,3 +193,33 @@ def test_card_appearance_width_opacity_and_meanings(tmp_path):
     path.write_text('{"card_width": 33, "card_opacity": 80, "card_senses": 9}', encoding="utf-8")
     s = Settings.load(path)
     assert (s.card_width, s.card_opacity, s.card_senses) == (100, 80, 3)   # wrong values: the default
+
+
+def test_the_widest_card_stays_within_a_small_screen():
+    from PySide6.QtCore import QRect
+    from PySide6.QtWidgets import QApplication
+
+    from ukiyomi.overlay import Overlay
+    QApplication.instance() or QApplication([])
+    overlay = Overlay()
+    overlay.cover(QRect(0, 0, 640, 480), 1.0, (0, 0))
+    overlay.popup.set_style(2.0, "dark", width=1.6)
+    overlay.popup.set_card("<div>x</div>")
+    assert overlay.popup.width() <= 640 - 16
+
+
+def test_the_settings_fit_on_a_small_screen():
+    from PySide6.QtCore import QPoint, QPointF, Qt
+    from PySide6.QtGui import QWheelEvent
+    from PySide6.QtWidgets import QApplication
+
+    from ukiyomi.config import Settings
+    from ukiyomi.settings_ui import SettingsDialog
+    QApplication.instance() or QApplication([])
+    dlg = SettingsDialog(Settings(), False)
+    assert dlg.minimumSizeHint().height() <= 600                  # 1080p at 150 %: about 670 with the title bar
+    before = dlg.card_scale.value()                               # the wheel scrolls the tab, not its sliders
+    QApplication.sendEvent(dlg.card_scale, QWheelEvent(
+        QPointF(5, 5), QPointF(5, 5), QPoint(), QPoint(0, 120), Qt.MouseButton.NoButton,
+        Qt.KeyboardModifier.NoModifier, Qt.ScrollPhase.NoScrollPhase, False))
+    assert dlg.card_scale.value() == before

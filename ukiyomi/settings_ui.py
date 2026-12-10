@@ -6,10 +6,10 @@ from __future__ import annotations
 import copy
 from typing import Optional
 
-from PySide6.QtCore import Qt, Signal
-from PySide6.QtGui import QKeySequence
-from PySide6.QtWidgets import (QCheckBox, QComboBox, QDialog, QDialogButtonBox, QFormLayout, QGroupBox,
-                               QHBoxLayout, QKeySequenceEdit, QLabel, QListWidget, QListWidgetItem, QMessageBox,
+from PySide6.QtCore import QEvent, Qt, Signal
+from PySide6.QtGui import QCursor, QGuiApplication, QKeySequence
+from PySide6.QtWidgets import (QCheckBox, QComboBox, QDialog, QDialogButtonBox, QFormLayout, QFrame,
+                               QGroupBox, QHBoxLayout, QKeySequenceEdit, QLabel, QListWidget, QListWidgetItem, QMessageBox,
                                QPushButton, QScrollArea, QSlider, QTabWidget, QTreeWidget, QTreeWidgetItem,
                                QVBoxLayout, QWidget)
 
@@ -109,6 +109,31 @@ def _hint(text: str) -> QLabel:
     return label
 
 
+class ScrollingPage(QScrollArea):
+    """A tab taller than small screens: shown whole when there is room, with a scrollbar otherwise."""
+
+    def __init__(self, page: QWidget) -> None:
+        super().__init__()
+        self.setFrameShape(QFrame.Shape.NoFrame)
+        self.setWidgetResizable(True)
+        self.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
+        self.setWidget(page)
+        page.setAutoFillBackground(False)
+        self.viewport().setAutoFillBackground(False)
+        self.setMinimumWidth(page.minimumSizeHint().width() + self.verticalScrollBar().sizeHint().width())
+        for w in page.findChildren(QComboBox) + page.findChildren(QSlider):
+            w.installEventFilter(self)
+
+    def sizeHint(self):  # noqa: N802
+        return self.widget().sizeHint()
+
+    def eventFilter(self, obj, event) -> bool:  # noqa: N802
+        if event.type() == QEvent.Type.Wheel and isinstance(obj, (QComboBox, QSlider)):
+            event.ignore()   # the wheel scrolls the page, it does not change a setting on the way
+            return True
+        return super().eventFilter(obj, event)
+
+
 class SettingsDialog(QDialog):
     applied = Signal()   # "Apply": the settings of the window are taken, the window stays open
     # Settings changed by this window: only those are taken when it is confirmed (not the chosen fixed area,
@@ -116,9 +141,11 @@ class SettingsDialog(QDialog):
     FIELDS = ("hotkey", "region_hotkey", "anki_hotkey", "shorter_hotkey", "longer_hotkey", "wheel_adjust",
               "anki_format", "anki_deck", "anki_check_duplicates", "anki_known_query", "kanji_always", "anki_audio",
               "main_dictionary", "backup_dictionary", "lookup_key", "select_key", "capture_mode", "around_size",
-              "hover_delay_ms", "mouse_layer", "cursor_return", "close_on_click", "scroll_closes", "text_change", "click_reread_s",
+              "hover_delay_ms", "mouse_layer", "cursor_return", "close_on_click", "scroll_closes", "text_change",
+              "click_reread_s",
               "layer_click_passes", "layer_wheel_passes",
-              "language", "startup_notice", "card_scale", "card_theme", "card_width", "card_opacity", "card_senses", "dictionary_source", "card_audio")
+              "language", "startup_notice", "card_scale", "card_theme", "card_width", "card_opacity", "card_senses",
+              "dictionary_source", "card_audio")
 
     def __init__(self, settings: Settings, autostart: bool, anki_formats: Optional[list[str]] = None,
                  anki_decks: Optional[list[str]] = None, dictionaries: Optional[list[str]] = None,
@@ -159,6 +186,9 @@ class SettingsDialog(QDialog):
         self.anki_format.currentIndexChanged.connect(self._sync_enabled)
         self.source.currentIndexChanged.connect(self._sync_enabled)
         self._sync_enabled()
+        screen = QGuiApplication.screenAt(QCursor.pos()) or self.screen()
+        room = screen.availableGeometry().height() - 48   # title bar
+        self.resize(self.sizeHint().width(), min(self.sizeHint().height(), room))
 
     # ------------------------------------------------------------ tabs
     def _reading_tab(self, settings: Settings) -> QWidget:
@@ -329,7 +359,8 @@ class SettingsDialog(QDialog):
         box.addWidget(self.dict_status)
         box.addWidget(_hint(tr("Import the .zip files of Yomitan dictionaries: Jitendex or JMdict (meanings), "
                                "JMdict French (second language), KANJIDIC (kanji readings), a frequency list "
-                               "(BCCWJ, JPDB…), or a recommended dictionary in one click. They are stored on this computer.")))
+                               "(BCCWJ, JPDB…), or a recommended dictionary in one click. They are stored on this "
+                               "computer.")))
         form = QFormLayout()
         form.addRow(tr("Look words up with:"), self.source)
         form.addRow(_hint(tr("Yomitan: the browser extension, which must stay open. Built-in: the dictionaries "
@@ -493,7 +524,7 @@ class SettingsDialog(QDialog):
                           + missing))
         form.addRow(self.kanji_always)
         form.addRow(self.card_audio)
-        return self._page(self._group(tr("Appearance"), looks), self._group(tr("Content"), form))
+        return ScrollingPage(self._page(self._group(tr("Appearance"), looks), self._group(tr("Content"), form)))
 
     def _keys_tab(self, settings: Settings) -> QWidget:
         K = SHORTER_KEY.upper()

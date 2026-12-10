@@ -13,6 +13,7 @@ dependencies = [
     "numpy",
     "mss>=10; sys_platform == 'win32'",   # screen capture (the Mac captures through Quartz, in Retina)
     "PySide6-Essentials>=6.8",
+    "truststore>=0.10",   # HTTPS certificates checked by Windows or macOS (pronunciation, dictionaries)
     "oneocr>=1.0.12; sys_platform == 'win32'",
     # Windows notifications in Ukiyomi's name (otherwise: icon balloons, in the name of "Python")
     "winrt-Windows.UI.Notifications>=3; sys_platform == 'win32'",
