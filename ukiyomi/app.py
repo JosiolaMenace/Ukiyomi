@@ -904,8 +904,10 @@ class App:
 
     def _reread_after_click(self) -> None:
         rect, self._click_reread_rect = self._click_reread_rect, None
-        if rect is None or self.active or self.busy:
+        if rect is None or self.active or self.busy or not self.s.click_reread_s:
             return
+        if self._picker is not None or QApplication.activeWindow() or QApplication.activePopupWidget():
+            return   # choosing an area, in the settings, the setup check or the icon's menu: not over them
         log.info("read again %d s after the click", self.s.click_reread_s)
         self._empty_reads = MAX_EMPTY_REREADS - 1   # no text (yet): nothing is shown
         self.read_screen(rect, auto=True)
@@ -1050,6 +1052,7 @@ class App:
             QTimer.singleShot(0, self.close_overlay)   # after the current event (the watch stops inside it)
 
     def close_overlay(self) -> None:
+        self.click_reread.stop()   # settings, setup check, choice of an area…: all close the overlay first
         self.active = False
         self._reading = False
         self._release_layer()  # the real cursor reappears where it was frozen
@@ -1173,7 +1176,10 @@ class App:
         if getattr(layer, "take_left", None) is not None and layer.take_left():
             # click outside the card or wheel outside the word: it went to the program underneath, the overlay goes away
             log.info("mouse left the overlay: click or wheel passed on")
-            self._close_by_click()
+            if getattr(layer, "left_by_click", True):
+                self._close_by_click()
+            else:   # wheel: no new line to wait for
+                self.close_overlay()
             return
         if layer.active:
             x, y = layer.pos

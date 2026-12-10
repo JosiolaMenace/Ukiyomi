@@ -42,6 +42,7 @@ class PointerState:
         self.keep: list[Rect] = []    # areas where clicks stay with Ukiyomi (the card)
         self.wheel_zone = False       # here, the wheel acts on the word (lengthen, shorten)
         self.left = False             # overlay ended by a click or a wheel notch that was let through
+        self.left_click = False       # … and it was a click
         # exit click to replay under the pointer (message, mouseData): Windows would send the original where the
         # real cursor was frozen, so it is held then sent again once the cursor has moved
         self.replay: Optional[tuple[int, int]] = None
@@ -108,7 +109,7 @@ class PointerState:
             if self.draining:
                 return False
             if self.pass_clicks and not self.held and not self._kept():
-                self.leave()
+                self.leave(click=True)
                 self.replay = (msg, data)
                 return True
             self.held.add(button)
@@ -127,11 +128,11 @@ class PointerState:
         x, y = self.pos
         return any(l <= x < l + w and t <= y < t + h for l, t, w, h in self.keep)
 
-    def leave(self) -> bool:
+    def leave(self, click: bool = False) -> bool:
         """The overlay ends on this event, which goes to the software underneath (a click: through `replay`). Mac: also
         called by the hook for a wheel gesture outside the word (decided by gesture, see native/macos)."""
         self.engaged = self.draining = False
-        self.left = True
+        self.left, self.left_click = True, click
         self.events.clear()
         return False
 

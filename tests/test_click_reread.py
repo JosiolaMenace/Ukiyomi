@@ -23,6 +23,7 @@ def make_app(seconds):
     app.read_screen = lambda rect=None, auto=False: app.reads.append((rect, auto))
     app.click_reread, app._click_reread_rect = Timer(), None
     app.active = app.busy = False
+    app._picker = None
     return app
 
 
@@ -51,3 +52,45 @@ def test_setting_values_are_checked(tmp_path):
     assert Settings.load(path).click_reread_s == 0
     path.write_text('{"click_reread_s": 2}', encoding="utf-8")
     assert Settings.load(path).click_reread_s == 2 and 2 in CLICK_REREADS
+
+
+def test_no_reread_over_a_window_of_ukiyomi(monkeypatch):
+    from ukiyomi import app as app_module
+    app = make_app(2)
+    app._close_by_click()
+    app._picker = object()                                        # choosing the fixed area
+    app._reread_after_click()
+    assert app.reads == []
+    app = make_app(2)
+    app._close_by_click()
+    monkeypatch.setattr(app_module.QApplication, "activeWindow", staticmethod(lambda: object()))   # settings
+    app._reread_after_click()
+    assert app.reads == []
+
+
+def test_only_a_click_starts_the_reread_not_the_wheel():
+    from ukiyomi.pointer import WM_MOUSEWHEEL, PointerState
+
+    class Layer:
+        left_by_click = False
+
+        def ack(self):
+            pass
+
+        def take_left(self):
+            return True
+
+    app = make_app(2)
+    app.layer = Layer()
+    app._on_pointer()
+    assert app.closed == 1 and app.click_reread.started is None
+    Layer.left_by_click = True
+    app._on_pointer()
+    assert app.closed == 2 and app.click_reread.started == 2000
+
+    state = PointerState()
+    state.pass_clicks = state.pass_wheel = True
+    for msg, click in ((WM_MOUSEWHEEL, False), (0x0201, True)):   # 0x0201: left button pressed
+        state.engage((5, 5), (0, 0, 100, 100))
+        state.handle(msg, (5, 5), 120 << 16)
+        assert state.left and state.left_click is click

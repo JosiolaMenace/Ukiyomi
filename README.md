@@ -18,7 +18,7 @@ select. If you can see it on your screen, you can look it up.
 
 - 🏮 **Works anywhere**: games, visual novels, manga, scanned PDFs, any window, even text in images.
 - 🔒 **100% local**: the screen is read on your PC and words are looked up in dictionaries stored on your PC. No
-  account, no cloud, no internet needed, nothing leaves your computer.
+  account, no cloud, no internet needed once a dictionary is installed, nothing leaves your computer.
 - ⚡ **Instant**: a fraction of a second from key press to card.
 
 ![Ukiyomi reading a visual-novel dialogue box: hovering words shows their dictionary cards](docs/demo.gif)
@@ -29,10 +29,10 @@ select. If you can see it on your screen, you can look it up.
 
 - **Reads any window, even games**: the screen is read on demand (no browser extension or text hooker needed),
   horizontal and vertical text, furigana ignored.
-- **Dictionary cards, offline**: import Yomitan dictionaries (.zip) once, no browser needed: meanings,
-  deinflection with the conjugation named (読んだ → 読む, past), reading, estimated JLPT level, frequency, an example sentence, kanji readings and
-  other possible words. Shorten or lengthen the matched word with the mouse wheel. Already a Yomitan user? Ukiyomi
-  can look words up through Yomitan in your browser instead.
+- **Dictionary cards, offline**: import Yomitan dictionaries (.zip) once, no browser needed: meanings, deinflection
+  with the conjugation named (読んだ → 読む, past), reading, estimated JLPT level, frequency, an example sentence, kanji
+  readings and other possible words. Shorten or lengthen the matched word with the mouse wheel. Already a Yomitan
+  user? Ukiyomi can look words up through Yomitan in your browser instead.
 - **Anki in one key**: Alt+A (or ＋) adds a clean card with the word, its reading with furigana, the meanings,
   the sentence you read it in, its kanji and, if you turn it on, its pronunciation (JapanesePod101). Words
   already in your collection are marked ✓.
@@ -319,14 +319,16 @@ or a fixed area is faster.
 
 ## Privacy
 
-Everything happens on your computer: the screen is read by the system's own text recognition, words are looked up
-in Ukiyomi's built-in dictionary (or your local Yomitan), cards go to your local Anki. Ukiyomi collects no
-statistics and never checks anything online by itself. The only thing that can be sent over the internet is a
-word's writing and reading, to JapanesePod101, to fetch its pronunciation, and only if you turn it on: the ▶
-button (**Settings › Card**) sends the word when you click it, the Anki pronunciation (**Settings › Anki**) when
-you add a card. Both are off by default. Ukiyomi's bridge to Yomitan only answers programs of your own computer,
-never web pages. Settings are in `%APPDATA%\Ukiyomi`, imported dictionaries and the log in
-`%LOCALAPPDATA%\Ukiyomi` (on a Mac, everything is in `~/Library/Application Support/Ukiyomi`).
+Everything happens on your computer: the screen is read by the system's own text recognition, words are looked up in
+Ukiyomi's built-in dictionary (or your local Yomitan), cards go to your local Anki. Ukiyomi collects no statistics
+and never checks anything online by itself. It downloads a dictionary from GitHub (the
+[jmdict-yomitan](https://github.com/yomidevs/jmdict-yomitan) project) only when you ask for one with **Recommended
+dictionaries**; nothing you read is sent. The only thing you read that can be sent over the internet is a word's
+writing and reading, to JapanesePod101, to fetch its pronunciation, and only if you turn it on: the ▶ button
+(**Settings › Card**) sends the word when you click it, the Anki pronunciation (**Settings › Anki**) when you add a
+card. Both are off by default. Ukiyomi's bridge to Yomitan only answers programs of your own computer, never web
+pages. Settings are in `%APPDATA%\Ukiyomi`, imported dictionaries and the log in `%LOCALAPPDATA%\Ukiyomi` (on a Mac,
+everything is in `~/Library/Application Support/Ukiyomi`).
 
 ## Reporting a problem
 

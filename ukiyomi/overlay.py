@@ -192,6 +192,7 @@ class CardPopup(QWidget):
         v.anchorClicked.connect(lambda url: self.link_clicked.emit(url.toString()))
         self.scale, self.theme = 1.0, "dark"
         self.width_ratio, self.opacity = 1.0, 1.0
+        self.max_width: Optional[int] = None      # widest card that fits on the screen (Overlay.cover)
         self.icon_ratio: Optional[float] = None   # screen of the card (Overlay.cover): sharpness of its buttons
 
     def _add_icons(self, doc: QTextDocument) -> None:
@@ -224,6 +225,8 @@ class CardPopup(QWidget):
             self.hide()
             return
         width = width or round(POPUP_WIDTH * self.scale * self.width_ratio)
+        if self.max_width:
+            width = min(width, self.max_width)
         inner = width - 2 * POPUP_PAD
         if unfolded:
             doc = QTextDocument()
@@ -365,6 +368,7 @@ class Overlay(QWidget):
         # which would hide it. In the overlay's frame.
         avail = screen.availableGeometry().intersected(geometry) if screen else geometry
         self._usable = QRectF(avail.translated(-geometry.topLeft())) if not avail.isEmpty() else None
+        self.popup.max_width = (avail if self._usable is not None else geometry).width() - 16
 
     def showEvent(self, event) -> None:  # noqa: N802
         super().showEvent(event)

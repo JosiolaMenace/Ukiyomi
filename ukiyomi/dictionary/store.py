@@ -40,6 +40,7 @@ CREATE TABLE IF NOT EXISTS tags (
     dict INTEGER NOT NULL, name TEXT NOT NULL, category TEXT, sort INTEGER, notes TEXT, score INTEGER);
 """
 BANK = re.compile(r"^(term_bank|term_meta_bank|kanji_bank|tag_bank)_\d+\.json$")
+DATED = re.compile(r"\s*\[v?\d[\d.\-/_]*\]\s*$")   # date or version at the end of a title
 BATCH = 5000
 MAX_BANK_BYTES = 256 * 1024 * 1024   # largest uncompressed size of a file of the .zip (Jitendex: a few MB)
 
@@ -151,8 +152,9 @@ class Store:
 
     # ------------------------------------------------------------ import
     def import_zip(self, path: Path, progress: Optional[Callable[[int, int], None]] = None) -> DictionaryInfo:
-        """Imports a Yomitan .zip; an already imported dictionary with the same title is replaced (and keeps its
-        place in the order). `progress(done, total)`: progress, in files of the .zip."""
+        """Imports a Yomitan .zip; an already imported dictionary with the same title, the date aside
+        ("JMdict [2026-12-09]" and "JMdict [2027-01-15]"), is replaced (and keeps its place in the order).
+        `progress(done, total)`: progress, in files of the .zip."""
         try:
             zf = zipfile.ZipFile(path)
         except (OSError, zipfile.BadZipFile) as e:
@@ -169,10 +171,11 @@ class Store:
             if too_big:   # a Yomitan bank is a few MB: beyond that, a booby-trapped or damaged file (memory)
                 raise DictionaryImportError(f"{too_big}: too large for a dictionary file")
             with self._transaction() as conn:
-                old = conn.execute("SELECT priority FROM dictionaries WHERE title = ?", (title,)).fetchone()
-                if old:
-                    _delete(conn, title)
-                priority = old[0] if old else (conn.execute(
+                old = [(t, p) for t, p in conn.execute("SELECT title, priority FROM dictionaries").fetchall()
+                       if undated(t) == undated(title)]
+                for old_title, _ in old:
+                    _delete(conn, old_title)
+                priority = min(p for _, p in old) if old else (conn.execute(
                     "SELECT COALESCE(MAX(priority) + 1, 0) FROM dictionaries").fetchone()[0])
                 did = conn.execute(
                     "INSERT INTO dictionaries (title, revision, priority, frequency_mode) VALUES (?, ?, ?, ?)",
@@ -252,6 +255,12 @@ def _read_index(zf: zipfile.ZipFile) -> dict:
     if version not in (1, 2, 3, "1", "2", "3"):
         raise DictionaryImportError("Unsupported dictionary format")
     return index
+
+
+def undated(title: str) -> str:
+    """Title without the date or version number at its end: "JMdict [2026-12-09]" → "JMdict". Other brackets
+    are part of the name ("Names [English]")."""
+    return DATED.sub("", title) or title
 
 
 def _bank_order(name: str) -> tuple[str, int]:

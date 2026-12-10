@@ -181,6 +181,11 @@ class MouseLayer(threading.Thread):
         return left
 
     @property
+    def left_by_click(self) -> bool:
+        """After take_left(): the overlay ended on a click (False: on the wheel)."""
+        return self.state.left_click
+
+    @property
     def follows_cursor(self) -> bool:
         """True when the real cursor is the pointer: the interface then draws none of its own (one cursor)."""
         return bool(self._follow)
