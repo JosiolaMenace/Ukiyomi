@@ -1,12 +1,14 @@
-> *"Claude: recode YomiNinja from scratch and make it better. Make no mistake."*
-
 <p align="center">
   <img src="assets/ukiyomi_512.png" alt="Ukiyomi logo: a paper lantern glowing on the water" width="96">
 </p>
 
 <h1 align="center">Ukiyomi</h1>
 
-**You're playing a Japanese game, or reading a scanned manga. A kanji you don't know appears. Now what?**
+<p align="center"><b>Yomitan for games, anime and manga.</b><br>
+A Japanese screen OCR with an offline popup dictionary and one-key Anki sentence mining, for Windows and macOS.</p>
+
+**You're playing a Japanese game, watching an anime or reading a scanned manga. A kanji you don't know appears.
+Now what?**
 Copy it? You can't, it's an image. Draw it in a handwriting app? Alt-tab out of fullscreen, lose your place, come
 back, forget the sentence…
 
@@ -16,7 +18,8 @@ key sends it to **Anki**, with the sentence you found it in.
 Think of it as **Yomitan, but everywhere**: no longer stuck in a browser tab, waiting for text a computer can
 select. If you can see it on your screen, you can look it up.
 
-- 🏮 **Works anywhere**: games, visual novels, manga, scanned PDFs, any window, even text in images.
+- 🏮 **Works anywhere**: games, visual novels, anime and films with Japanese subtitles, manga, scanned PDFs, any
+  window, even text in images.
 - 🔒 **100% local**: the screen is read on your PC and words are looked up in dictionaries stored on your PC. No
   account, no cloud, no internet needed once a dictionary is installed, nothing leaves your computer.
 - ⚡ **Instant**: a fraction of a second from key press to card.
@@ -33,13 +36,15 @@ select. If you can see it on your screen, you can look it up.
   with the conjugation named (読んだ → 読む, past), reading, estimated JLPT level, frequency, an example sentence, kanji
   readings and other possible words. Shorten or lengthen the matched word with the mouse wheel. Already a Yomitan
   user? Ukiyomi can look words up through Yomitan in your browser instead.
-- **Anki in one key**: Alt+A (or ＋) adds a clean card with the word, its reading with furigana, the meanings,
+- **Anki sentence mining in one key**: Alt+A (or ＋) adds a clean card (through AnkiConnect) with the word, its reading with furigana, the meanings,
   the sentence you read it in, its kanji and, if you turn it on, its pronunciation (JapanesePod101). Words
   already in your collection are marked ✓.
 - **Made for games**: reading follows the dialogue (optional automatic re-read when the line changes, or a
   moment after the click that shows the next line); a fixed
   area can be read in a fraction of a second; optionally, the game underneath stops seeing the mouse while you
   read (*Mouse on the overlay*).
+- **Works with video too**: any video player, in the browser or not (Netflix, YouTube, VLC, mpv…), and even
+  subtitles burned into the image (hardsubs), as long as the Japanese text is on screen.
 - **Copy text**: hold Alt and move over text to select and copy it.
 - **Optional pronunciation**: a ▶ button on the card and an audio field on Anki cards (JapanesePod101, off by
   default).
@@ -47,6 +52,43 @@ select. If you can see it on your screen, you can look it up.
   and for the pronunciation if you turn it on.
 - English and French interface (**Settings › General**), more languages welcome (see
   [CONTRIBUTING.md](CONTRIBUTING.md)).
+
+## Learn Japanese with games, anime and manga
+
+Ukiyomi is made for immersion: learning Japanese from the things you already enjoy, and turning the words you meet
+into Anki cards (sentence mining).
+
+- **Video games and visual novels**: read the dialogue box as you play, without a texthooker (Textractor and the
+  like) and without leaving fullscreen. Set a fixed area once and each new line is read in a fraction of a second.
+- **Anime, dramas and films**: turn on Japanese subtitles, pause, press Alt+S and hover the words. Hardcoded
+  subtitles work too, since Ukiyomi reads the image, not a subtitle file.
+- **Manga and scanned books**: raw manga, scans and image-only PDFs, with vertical text and furigana handled.
+- **A kanji you can't copy or type**: in a screenshot, a picture or a game menu, hover it and get its reading and
+  meaning, no handwriting input needed.
+
+## How Ukiyomi compares
+
+Many learners combine several of these tools. Here is where each one shines.
+
+| Tool | How it gets the text | Best for |
+|---|---|---|
+| **Ukiyomi** | Reads the screen on demand (system OCR), built-in offline dictionary, no browser needed | Anything visible on screen: games, video, manga, images |
+| [Yomitan](https://github.com/yomidevs/yomitan) / [10ten](https://github.com/birchill/10ten-ja-reader) | Popup dictionary in the browser, on selectable text | Web pages and text-based subtitles in the browser |
+| [YomiNinja](https://github.com/matt-m-o/YomiNinja) | Screen OCR with an overlay, looked up through a browser popup dictionary | Users who want to keep their browser setup; it inspired Ukiyomi |
+| [Textractor](https://github.com/Artikash/Textractor) and other texthookers | Reads the text from the game's memory | Visual novels it supports, with the exact text |
+| [Game Sentence Miner](https://github.com/bpwhelan/GameSentenceMiner) | Sits between the game and Anki, records audio and screenshots | Rich Anki cards with audio from games |
+| [Mokuro](https://github.com/kha-white/mokuro) | Runs OCR on whole manga volumes ahead of time | Reading full manga volumes in a browser reader |
+| [Language Reactor](https://www.languagereactor.com/) | Browser extension on streaming subtitles | Dual subtitles on supported streaming sites |
+
+Looking for a **YomiNinja alternative**, a **Textractor alternative** for games it can't hook, or a popup
+dictionary that works outside the browser? That's what Ukiyomi is for.
+
+## En français
+
+Ukiyomi existe en français (**Settings › General**). C'est un dictionnaire japonais hors ligne qui lit l'écran :
+pour apprendre le japonais avec les jeux vidéo, les animes, les mangas ou les films, il suffit de survoler un mot
+pour voir sa lecture et son sens, puis de l'envoyer dans Anki en une touche. Des dictionnaires japonais-français
+(JMdict) sont proposés dans **Recommended dictionaries**.
 
 ## What you need
 
@@ -286,6 +328,19 @@ pronunciation), **General** (language, start with Windows or open at login on a 
 
 ## FAQ
 
+**Does Ukiyomi work on Netflix, YouTube or anime streaming sites?** Yes, with Japanese subtitles turned on: pause,
+press Alt+S and hover any word. It also works in desktop players such as VLC or mpv, and on hardcoded subtitles.
+
+**How do I look up a kanji I can't copy or type?** Press Alt+S and rest the mouse on it: Ukiyomi reads it from the
+screen, so it works in games, images, screenshots and scans, with no handwriting input.
+
+**Is Ukiyomi a YomiNinja alternative?** Yes: like YomiNinja, it reads any window with OCR. The main difference: Ukiyomi
+comes with its own offline dictionary, so no browser is needed, and Anki cards are one key away. See
+[How Ukiyomi compares](#how-ukiyomi-compares).
+
+**Does it work on Mac?** Yes, on macOS 13 Ventura or later, using the Mac's own Live Text recognition (see
+[Installation on macOS](#installation-on-macos)).
+
 **The card does not appear over my game.** Games in *exclusive fullscreen* do not let any window draw over
 them: switch the game to *windowed* or *borderless fullscreen*.
 
@@ -380,3 +435,5 @@ our small way of giving back.
   the built-in dictionary, and is written in BIZ UDGothic (SIL Open Font License).
 
 All third-party components and their licenses: [THIRD_PARTY.md](THIRD_PARTY.md).
+
+> *How it started: "Claude: recode YomiNinja from scratch and make it better. Make no mistake."*
