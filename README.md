@@ -170,10 +170,17 @@ Ventura** or later. With an Intel processor, see [from the source code](#install
 Security › Accessibility**, then restart it): **On a highlighted word, the wheel changes its length**, and **Mouse
 on the overlay** (for games), both in **Settings › Mouse**. Ukiyomi's messages appear briefly under the menu bar.
 
-**Updating:** quit Ukiyomi (lantern › **Quit**), download the new `.dmg` and drag **Ukiyomi** onto
-**Applications** again (choose **Replace**). Your settings and dictionaries are kept. macOS sees each new version
-as a new app: confirm the opening again (step 3) and turn **Screen Recording** (and **Accessibility**, if you use
-it) on again, first removing the old **Ukiyomi** entry with **−**.
+**Updating.** Your settings and dictionaries are kept, but **macOS sees each new version as a new app**: the
+switches of the old one stay on in System Settings, yet they no longer count, and Ukiyomi then cannot read the
+screen (or hold the wheel on a word). Each time:
+
+1. Quit Ukiyomi (lantern › **Quit**), download the new `.dmg` and drag **Ukiyomi** onto **Applications** again
+   (choose **Replace**).
+2. In **System Settings › Privacy & Security › Screen & System Audio Recording**, select **Ukiyomi** and click
+   **−** to remove it. Do the same in **Accessibility** if Ukiyomi is there.
+3. Open Ukiyomi: confirm the opening again (step 3 above), then give the permissions again as for a new app:
+   **Allow screen access** in the setup check (or **+** › **Applications** › **Ukiyomi**), and **Accessibility**
+   when macOS asks for it. Restart Ukiyomi once they are on.
 
 **Uninstalling:** quit Ukiyomi; in **Settings › General**, turn off opening at login first if you had turned it
 on. Then move to the Trash **Ukiyomi** from **Applications**, and `~/Library/Application Support/Ukiyomi`
@@ -340,6 +347,12 @@ comes with its own offline dictionary, so no browser is needed, and Anki cards a
 
 **Does it work on Mac?** Yes, on macOS 13 Ventura or later, using the Mac's own Live Text recognition (see
 [Installation on macOS](#installation-on-macos)).
+
+**Mac: after an update, Ukiyomi no longer reads the screen** (or scrolling on a word closes the overlay), although
+Ukiyomi is still turned on in System Settings. macOS treats each new version as a new app, and the old switch no
+longer counts. In **System Settings › Privacy & Security**, remove **Ukiyomi** with **−** from **Screen & System
+Audio Recording** and from **Accessibility**, then open Ukiyomi and allow it again as a new app (see
+[Updating](#installation-on-macos) in the Mac installation).
 
 **The card does not appear over my game.** Games in *exclusive fullscreen* do not let any window draw over
 them: switch the game to *windowed* or *borderless fullscreen*.
