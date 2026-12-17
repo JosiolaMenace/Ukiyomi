@@ -33,6 +33,12 @@
 
 - The pronunciation and the dictionary downloads have their secure connections checked by Windows or macOS, like a
   browser: on some PCs, and in the Mac app, they could be refused.
+- macOS: a ready-made app, **`Ukiyomi-<version>-macOS-apple-silicon.dmg`** (Macs with an Apple chip): drag
+  Ukiyomi to Applications, nothing else to install. It is built on GitHub with each version; Intel Macs still
+  install from the source code.
+- macOS: with **On a highlighted word, the wheel changes its length** already on, a new or updated Ukiyomi never
+  asked for the Accessibility permission, and scrolling on a word silently closed the overlay. Ukiyomi now asks
+  macOS itself (its dialog adds the right app to the list), and the log says whether Accessibility is granted.
 
 Thanks to @Beurreboule for the guided setup (recommended dictionaries, AnkiConnect), the Japanese OCR test and
 installation on Windows, and the two-screen fix.
